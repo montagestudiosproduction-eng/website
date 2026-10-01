@@ -141,60 +141,99 @@ margin:auto;
 .loader{
 position:fixed;
 inset:0;
-background:#000;
+background:#000000;
 z-index:999999;
 display:flex;
 align-items:center;
 justify-content:center;
 flex-direction:column;
-transition:opacity 1s ease,visibility 1s ease;
+transition:opacity 0.5s ease,visibility 0.5s ease;
 }
 
 .loader.hide{
 opacity:0;
+pointer-events:none;
 visibility:hidden;
 }
 
-.loader-logo{
-font-family: var(--font-heading);
-font-size:64px;
-font-weight:700;
-letter-spacing:0.08em;
-text-transform:uppercase;
-color:var(--color-cream);
-animation:pulse 2s ease infinite;
+.loader-logo-wrapper {
+  text-align: center;
 }
 
-.loader-line{
-width:180px;
-height:1px;
-background:rgba(255,255,255,.12);
-margin-top:24px;
-overflow:hidden;
-position:relative;
+.loader-logo-img {
+  width: clamp(220px, 32vw, 360px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 2.5rem auto;
 }
 
-.loader-line::before{
-content:'';
-position:absolute;
-top:0;
-left:-100%;
-width:100%;
-height:100%;
-background:var(--color-accent-red);
-animation:load 2s ease infinite;
+.glitch-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-@keyframes load{
-
-0%{
-left:-100%;
+.glitch-bar-outer {
+  position: relative;
+  width: clamp(260px, 40vw, 380px);
+  height: 18px; /* Slim height */
+  background: #000000;
+  border: 1.5px solid #E9C7AF;
+  padding: 2px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  box-shadow: 
+    -2px -1px 0 rgba(255, 0, 50, 0.7),
+     2px  1px 0 rgba(0, 255, 200, 0.6);
 }
 
-100%{
-left:100%;
+.glitch-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #640508 0%, #E9C7AF 60%, #ff5e00 100%);
+  box-shadow: 0 0 12px rgba(255, 94, 0, 0.6);
+  transition: width 0.15s ease-out;
+  position: relative;
+  box-sizing: border-box;
 }
 
+/* Stepped / Pixel leading edge */
+.glitch-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #ffffff;
+  opacity: 0.9;
+}
+
+.glitch-status {
+  width: clamp(260px, 40vw, 380px);
+  margin: 0.6rem auto 0 auto;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.glitch-loading-text {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #E9C7AF;
+  text-shadow: -1px 0 #ff0033, 1px 0 #00ffff;
+  letter-spacing: 0.05em;
+}
+
+.glitch-subtext {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(233, 199, 175, 0.7);
+  letter-spacing: 0.08em;
+  margin-top: 2px;
 }
 
 @keyframes pulse{
@@ -1164,11 +1203,19 @@ padding-top: 20px;
 
 <div class="loader">
 
-<div class="loader-logo">
-RED SWITCH<sup>®</sup>
+<div class="loader-logo-wrapper">
+  <img src="assets/images/logo.png" alt="RedSwitch Studios" class="loader-logo-img">
 </div>
 
-<div class="loader-line"></div>
+<div class="glitch-loader-container">
+  <div class="glitch-bar-outer">
+    <div class="glitch-bar-fill" id="glitch-fill"></div>
+  </div>
+  <div class="glitch-status">
+    <span class="glitch-loading-text">Loading...</span>
+    <span class="glitch-subtext">Please wait</span>
+  </div>
+</div>
 
 </div>
 
@@ -1459,19 +1506,43 @@ Brands We Worked With
 
 <script>
 
-/* LOADER */
+/* LOADER (RETRO GLITCH PROGRESS) */
+(function() {
+    function startGlitchLoader() {
+        const fill = document.getElementById('glitch-fill');
+        const loader = document.querySelector('.loader');
+        const pageContent = document.querySelector('.page-content');
+        if (!fill || !loader) return;
 
-window.addEventListener('load',()=>{
+        const duration = 2000; // ~2.0s duration
+        const startTime = performance.now();
 
-setTimeout(()=>{
+        function updateProgress(currentTime) {
+            const elapsed = currentTime - startTime;
+            const rawProgress = Math.min(elapsed / duration, 1);
+            // Smooth ease-out progress curve
+            const easedProgress = 1 - Math.pow(1 - rawProgress, 2.2);
+            fill.style.width = (easedProgress * 100).toFixed(1) + '%';
 
-document.querySelector('.loader').classList.add('hide');
+            if (rawProgress < 1) {
+                requestAnimationFrame(updateProgress);
+            } else {
+                fill.style.width = '100%';
+                setTimeout(() => {
+                    loader.classList.add('hide');
+                    if (pageContent) pageContent.classList.add('show');
+                }, 180);
+            }
+        }
+        requestAnimationFrame(updateProgress);
+    }
 
-document.querySelector('.page-content').classList.add('show');
-
-},1800);
-
-});
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startGlitchLoader);
+    } else {
+        startGlitchLoader();
+    }
+})();
 
 /* SLIDESHOW */
 

@@ -132,6 +132,74 @@ body::before {
   width: 100%;
   overflow: hidden;
 }
+.loader-logo-wrapper {
+  text-align: center;
+}
+.loader-logo-img {
+  width: clamp(220px, 32vw, 360px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 2.5rem auto;
+}
+.glitch-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.glitch-bar-outer {
+  position: relative;
+  width: clamp(260px, 40vw, 380px);
+  height: 18px;
+  background: #000000;
+  border: 1.5px solid #E9C7AF;
+  padding: 2px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  box-shadow: -2px -1px 0 rgba(255, 0, 50, 0.7), 2px 1px 0 rgba(0, 255, 200, 0.6);
+}
+.glitch-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #640508 0%, #E9C7AF 60%, #ff5e00 100%);
+  box-shadow: 0 0 12px rgba(255, 94, 0, 0.6);
+  transition: width 0.15s ease-out;
+  position: relative;
+  box-sizing: border-box;
+}
+.glitch-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #ffffff;
+  opacity: 0.9;
+}
+.glitch-status {
+  width: clamp(260px, 40vw, 380px);
+  margin: 0.6rem auto 0 auto;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+.glitch-loading-text {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #E9C7AF;
+  text-shadow: -1px 0 #ff0033, 1px 0 #00ffff;
+  letter-spacing: 0.05em;
+}
+.glitch-subtext {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(233, 199, 175, 0.7);
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
 .hero-brand-logo {
   display: flex;
   justify-content: center;
