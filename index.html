@@ -354,6 +354,21 @@ max-width:1000px;
 }
 
 /* NEW-SCHOOL EDITORIAL HERO & HEADLINE SYSTEM */
+.hero-brand-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+.hero-logo-img {
+    width: 100%;
+    max-width: clamp(240px, 42vw, 500px);
+    height: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.8));
+}
 .hero-split-title {
     font-family: var(--font-heading);
     font-size: clamp(48px, 7vw, 120px);
@@ -1193,10 +1208,9 @@ RED SWITCH<sup>®</sup>
 
 <div class="hero-content">
 
-<h1 class="hero-split-title">
-    <span class="title-cream">RED SWITCH</span>
-    <span class="title-accent">STUDIOS</span>
-</h1>
+<div class="hero-brand-logo">
+    <img src="assets/images/hero-logo.png" alt="RedSwitch Studios" class="hero-logo-img">
+</div>
 
 <p class="hero-subtext">
     CULTURAL CONNECTORS &bull; HIGH-FASHION &amp; FESTIVAL CASE STUDIES &bull; CINEMATIC VISUAL SYSTEMS

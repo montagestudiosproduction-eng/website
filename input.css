@@ -103,6 +103,21 @@ body::before {
 ========================================================= */
 
 /* Typography Splits */
+.hero-brand-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+.hero-logo-img {
+  width: 100%;
+  max-width: clamp(240px, 42vw, 500px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.8));
+}
 .hero-split-title {
   font-family: var(--font-heading);
   font-size: clamp(48px, 7vw, 120px);
