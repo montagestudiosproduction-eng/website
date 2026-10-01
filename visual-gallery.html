@@ -6,51 +6,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Visual Gallery — Montage Studios</title>
+<title>Visual Gallery — RED SWITCH</title>
 
-<meta name="description" content="Cinematic Visual Gallery. A curated visual collection of cinematic moods, textures, compositions, luxury aesthetics and storytelling frames crafted by Montage Studios.">
-<link rel="canonical" href="https://themontagestudios.com/visual-gallery.html">
+<meta name="description" content="Cinematic Visual Gallery. A curated visual collection of cinematic moods, textures, compositions, luxury aesthetics and storytelling frames crafted by RED SWITCH.">
+<link rel="canonical" href="https://redswitchstudios.com/visual-gallery.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Visual Gallery — Montage Studios">
-<meta property="og:description" content="Cinematic Visual Gallery. A curated visual collection of cinematic moods, textures, compositions, luxury aesthetics and storytelling frames crafted by Montage Studios.">
-<meta property="og:url" content="https://themontagestudios.com/visual-gallery.html">
-<meta property="og:site_name" content="Montage Studios">
-<meta property="og:image" content="https://themontagestudios.com/Photo1.webp">
+<meta property="og:title" content="Visual Gallery — RED SWITCH">
+<meta property="og:description" content="Cinematic Visual Gallery. A curated visual collection of cinematic moods, textures, compositions, luxury aesthetics and storytelling frames crafted by RED SWITCH.">
+<meta property="og:url" content="https://redswitchstudios.com/visual-gallery.html">
+<meta property="og:site_name" content="RED SWITCH">
+<meta property="og:image" content="https://redswitchstudios.com/Photo1.webp">
 
 <link rel="stylesheet" href="tailwind-build.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
 
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+:root {
+    --bg-main: #000000;
+    --bg-surface: #0a0a0a;
+    --color-accent-red: #640508;
+    --color-accent-hover: #470305;
+    --color-cream: #E9C7AF;
+    --color-cream-muted: rgba(233, 199, 175, 0.75);
+    --border-subtle: rgba(233, 199, 175, 0.15);
+    --border-red: rgba(100, 5, 8, 0.6);
+    --font-heading: 'Cinzel', serif;
+    --font-serif: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
 }
 
-body{
-font-family:'Inter',sans-serif;
-background:#050505;
-color:#fff;
-overflow-x:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-a{
-text-decoration:none;
-color:inherit;
+body {
+    font-family: 'Inter', sans-serif;
+    background: 
+        radial-gradient(ellipse at 80% 15%, rgba(233, 199, 175, 0.18) 0%, rgba(100, 5, 8, 0.38) 45%, #000000 85%),
+        radial-gradient(ellipse at 15% 70%, rgba(160, 15, 25, 0.28) 0%, rgba(100, 5, 8, 0.15) 50%, #000000 100%),
+        #000000;
+    background-attachment: fixed;
+    color: #E9C7AF;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-.container{
-width:min(92%,1400px);
-margin:auto;
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9990;
+    pointer-events: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.05;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(92%, 1400px);
+    margin: auto;
+}
+
+/* =========================================================
+   GLOBAL TYPOGRAPHY UNIFICATION
+========================================================= */
+
+h1, h2, h3, h4, 
+.hero-headline {
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: -0.01em;
+}
+
+body, p, span, a, button, 
+.hero-label, 
+.filter-btn {
+    font-family: 'Inter', sans-serif !important;
 }
 
 /* =========================================================
@@ -66,7 +116,7 @@ margin:auto;
     background: rgba(5,5,5,0.65);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid rgba(233, 199, 175, 0.12);
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     z-index: 999;
 }
@@ -80,10 +130,12 @@ margin:auto;
 }
 
 .logo {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    color: #f3f0e8;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E9C7AF;
     text-decoration: none;
     transition: opacity .3s ease;
 }
@@ -104,7 +156,7 @@ margin:auto;
     font-size: 11px;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: rgba(243,240,232,0.75);
+    color: rgba(233, 199, 175, 0.75);
 }
 
 .nav-links a {
@@ -115,149 +167,156 @@ margin:auto;
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #d4af5a;
+    color: #E9C7AF;
 }
 
 .book-btn {
     padding: 12px 26px;
     border-radius: 999px;
-    border: 1px solid rgba(212,175,90,0.3);
-    background: rgba(212,175,90,0.08);
+    border: 1px solid #640508;
+    background: #640508;
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
-    color: #d4af5a;
+    color: #E9C7AF;
     text-decoration: none;
     transition: all .35s ease;
 }
 
 .book-btn:hover {
-    background: #d4af5a;
-    color: #050505;
+    background: #470305;
+    border-color: #470305;
+    color: #E9C7AF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(212,175,90,0.25);
+    box-shadow: 0 8px 25px rgba(100,5,8,0.45);
 }
 
 /* HERO */
 
-.hero{
-padding:220px 0 120px;
+.hero {
+    padding: 200px 0 90px;
 }
 
-.hero-label{
-font-size:11px;
-letter-spacing:.45em;
-text-transform:uppercase;
-color:#8f8f8f;
-margin-bottom:24px;
+.hero-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: .45em;
+    text-transform: uppercase;
+    color: #E9C7AF;
+    opacity: 0.8;
+    margin-bottom: 24px;
 }
 
-.hero h1{
-font-size:clamp(68px,10vw,180px);
-line-height:.9;
-letter-spacing:-7px;
-font-weight:800;
-max-width:1000px;
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(56px, 8.5vw, 140px);
+    line-height: .92;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: #E9C7AF;
+    max-width: 1000px;
 }
 
-.hero p{
-margin-top:28px;
-max-width:760px;
-font-size:18px;
-line-height:1.9;
-color:#c8c8c8;
+.hero p {
+    margin-top: 28px;
+    max-width: 760px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(233, 199, 175, 0.75);
 }
 
 /* FILTERS */
 
-.filter-row{
-display:flex;
-gap:14px;
-overflow-x:auto;
-padding-bottom:10px;
-margin-bottom:70px;
+.filter-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 60px;
+    scrollbar-width: none;
 }
 
-.filter-row::-webkit-scrollbar{
-display:none;
+.filter-row::-webkit-scrollbar {
+    display: none;
 }
 
-.filter-btn{
-border:1px solid rgba(255,255,255,.08);
-background:#111;
-color:#fff;
-padding:14px 24px;
-border-radius:999px;
-text-transform:uppercase;
-letter-spacing:.28em;
-font-size:10px;
-transition:.3s ease;
-cursor:pointer;
+.filter-btn {
+    white-space: nowrap;
+    border: 1px solid rgba(233, 199, 175, 0.15);
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(233, 199, 175, 0.75);
+    padding: 12px 24px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: .25em;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    transition: all .3s ease;
+    cursor: pointer;
 }
 
-.filter-btn:hover,
-.filter-btn.active{
-background:#fff;
-color:#000;
+.filter-btn:hover {
+    border-color: #640508;
+    color: #E9C7AF;
+    background: rgba(100, 5, 8, 0.3);
+    box-shadow: 0 4px 15px rgba(100, 5, 8, 0.3);
+}
+
+.filter-btn.active {
+    background: #E9C7AF;
+    color: #000000;
+    font-weight: 700;
+    border-color: #E9C7AF;
+    box-shadow: 0 4px 20px rgba(233, 199, 175, 0.25);
 }
 
 /* GALLERY */
 
-.gallery{
-padding-bottom:140px;
+.gallery {
+    padding-bottom: 140px;
 }
 
-.gallery-grid{
-columns:3 320px;
-column-gap:22px;
+.gallery-grid {
+    columns: 3 320px;
+    column-gap: 24px;
 }
 
-.gallery-item{
-position:relative;
-margin-bottom:22px;
-overflow:hidden;
-border-radius:28px;
-background:#111;
-break-inside:avoid;
-cursor:pointer;
-transition:opacity .35s ease, transform .35s ease;
+.gallery-item {
+    position: relative;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(233, 199, 175, 0.12);
+    background: rgba(10, 10, 10, 0.7);
+    break-inside: avoid;
+    cursor: pointer;
+    transition: opacity .35s ease, transform .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
 
-.gallery-item img{
-width:100%;
-display:block;
-transition:transform .7s ease;
+.gallery-item:hover {
+    border-color: rgba(100, 5, 8, 0.6);
+    box-shadow: 0 10px 30px rgba(100, 5, 8, 0.25);
+    transform: translateY(-2px);
 }
 
-.gallery-item:hover img{
-transform:scale(1.06);
+/* CRITICAL IMAGE PRESERVATION: RAW, NATURAL & UNTOUCHED FIDELITY */
+img, .gallery-item img, .photo-card img {
+    filter: none !important;
+    opacity: 1 !important;
 }
 
-.overlay{
-position:absolute;
-inset:0;
-background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.06));
-display:flex;
-align-items:flex-end;
-padding:28px;
-opacity:0;
-transition:.35s ease;
+.gallery-item img {
+    width: 100%;
+    display: block;
+    transition: transform .7s ease;
 }
 
-.gallery-item:hover .overlay{
-opacity:1;
-}
-
-.overlay h3{
-font-size:30px;
-font-weight:700;
-letter-spacing:-1px;
-}
-
-.overlay p{
-margin-top:8px;
-color:#d0d0d0;
-font-size:14px;
+.gallery-item:hover img {
+    transform: scale(1.04);
 }
 
 /* =========================================================
@@ -267,7 +326,7 @@ font-size:14px;
 .footer {
     padding: 100px 0 60px;
     background: #000;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(233, 199, 175, 0.1);
 }
 
 .footer-content {
@@ -283,17 +342,19 @@ font-size:14px;
 }
 
 .footer-logo {
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: -2px;
-    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E9C7AF;
 }
 
 .footer-statement {
     margin-top: 16px;
     font-size: 14px;
     line-height: 1.7;
-    color: #888;
+    color: rgba(233, 199, 175, 0.7);
 }
 
 .footer-nav,
@@ -308,58 +369,64 @@ font-size:14px;
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: rgba(243, 240, 232, 0.75);
+    color: rgba(233, 199, 175, 0.75);
     text-decoration: none;
     transition: color .3s ease;
 }
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #d4af5a;
+    color: #E9C7AF;
 }
 
 .footer-bottom {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(233, 199, 175, 0.08);
     font-size: 12px;
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: #555;
+    color: rgba(233, 199, 175, 0.5);
 }
 
-/* MOBILE */
+/* =========================================================
+   MOBILE & RESPONSIVE BREAKPOINTS
+========================================================= */
 
 @media(max-width:768px){
 
 .navbar { padding: 18px 0; }
-.logo { font-size: 22px; }
-.nav-links { gap: 14px; font-size: 7px; }
-.book-btn { padding: 10px 14px; font-size: 7px; }
+.logo { font-size: 20px; }
+.nav-links { gap: 14px; font-size: 8px; }
+.book-btn { padding: 10px 14px; font-size: 8px; }
 
-.hero{
-padding:170px 0 80px;
+.hero {
+    padding: 140px 0 60px;
 }
 
-.hero h1{
-font-size:72px;
-letter-spacing:-4px;
+.hero h1 {
+    font-size: clamp(38px, 8.5vw, 64px);
+    letter-spacing: -0.01em;
 }
 
-.hero p{
-font-size:15px;
+.hero p {
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-.gallery-grid{
-columns:1;
+.filter-row {
+    gap: 8px;
+    margin-bottom: 40px;
 }
 
-.overlay{
-opacity:1;
+.filter-btn {
+    padding: 10px 18px;
+    font-size: 8px;
+    letter-spacing: .2em;
 }
 
-.overlay h3{
-font-size:22px;
+.gallery-grid {
+    columns: 1;
 }
 
 .footer {
@@ -370,7 +437,7 @@ font-size:22px;
     gap: 36px;
 }
 .footer-logo {
-    font-size: 32px;
+    font-size: 28px;
 }
 .footer-bottom {
     margin-top: 40px;
@@ -391,7 +458,7 @@ font-size:22px;
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
-            Montage<sup>®</sup>
+            RED SWITCH<sup>®</sup>
         </a>
         <div class="nav-right">
             <nav class="nav-links">
@@ -421,7 +488,7 @@ Visual Gallery.
 </h1>
 
 <p>
-A curated visual collection of cinematic moods, textures, compositions, luxury aesthetics and storytelling frames crafted by Montage Studios.
+A curated visual collection of cinematic moods, textures, compositions, luxury aesthetics and storytelling frames crafted by RED SWITCH.
 </p>
 
 </div>
@@ -496,387 +563,387 @@ A curated visual collection of cinematic moods, textures, compositions, luxury a
 
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_0.webp" alt="Yash Cinematic 1 - Montage Studios">
+    <img loading="lazy" src="yash/yash_0.webp" alt="Yash Cinematic 1 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_1.webp" alt="Yash Cinematic 2 - Montage Studios">
+    <img loading="lazy" src="yash/yash_1.webp" alt="Yash Cinematic 2 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_2.webp" alt="Yash Cinematic 3 - Montage Studios">
+    <img loading="lazy" src="yash/yash_2.webp" alt="Yash Cinematic 3 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_3.webp" alt="Yash Cinematic 4 - Montage Studios">
+    <img loading="lazy" src="yash/yash_3.webp" alt="Yash Cinematic 4 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_4.webp" alt="Yash Cinematic 5 - Montage Studios">
+    <img loading="lazy" src="yash/yash_4.webp" alt="Yash Cinematic 5 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_5.webp" alt="Yash Cinematic 6 - Montage Studios">
+    <img loading="lazy" src="yash/yash_5.webp" alt="Yash Cinematic 6 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_6.webp" alt="Yash Cinematic 7 - Montage Studios">
+    <img loading="lazy" src="yash/yash_6.webp" alt="Yash Cinematic 7 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_7.webp" alt="Yash Cinematic 8 - Montage Studios">
+    <img loading="lazy" src="yash/yash_7.webp" alt="Yash Cinematic 8 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_8.webp" alt="Yash Cinematic 9 - Montage Studios">
+    <img loading="lazy" src="yash/yash_8.webp" alt="Yash Cinematic 9 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_9.webp" alt="Yash Cinematic 10 - Montage Studios">
+    <img loading="lazy" src="yash/yash_9.webp" alt="Yash Cinematic 10 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_10.webp" alt="Yash Cinematic 11 - Montage Studios">
+    <img loading="lazy" src="yash/yash_10.webp" alt="Yash Cinematic 11 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_11.webp" alt="Yash Cinematic 12 - Montage Studios">
+    <img loading="lazy" src="yash/yash_11.webp" alt="Yash Cinematic 12 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_12.webp" alt="Yash Cinematic 13 - Montage Studios">
+    <img loading="lazy" src="yash/yash_12.webp" alt="Yash Cinematic 13 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_13.webp" alt="Yash Cinematic 14 - Montage Studios">
+    <img loading="lazy" src="yash/yash_13.webp" alt="Yash Cinematic 14 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_14.webp" alt="Yash Cinematic 15 - Montage Studios">
+    <img loading="lazy" src="yash/yash_14.webp" alt="Yash Cinematic 15 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_15.webp" alt="Yash Cinematic 16 - Montage Studios">
+    <img loading="lazy" src="yash/yash_15.webp" alt="Yash Cinematic 16 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_16.webp" alt="Yash Cinematic 17 - Montage Studios">
+    <img loading="lazy" src="yash/yash_16.webp" alt="Yash Cinematic 17 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_17.webp" alt="Yash Cinematic 18 - Montage Studios">
+    <img loading="lazy" src="yash/yash_17.webp" alt="Yash Cinematic 18 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_18.webp" alt="Yash Cinematic 19 - Montage Studios">
+    <img loading="lazy" src="yash/yash_18.webp" alt="Yash Cinematic 19 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_19.webp" alt="Yash Cinematic 20 - Montage Studios">
+    <img loading="lazy" src="yash/yash_19.webp" alt="Yash Cinematic 20 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_20.webp" alt="Yash Cinematic 21 - Montage Studios">
+    <img loading="lazy" src="yash/yash_20.webp" alt="Yash Cinematic 21 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_21.webp" alt="Yash Cinematic 22 - Montage Studios">
+    <img loading="lazy" src="yash/yash_21.webp" alt="Yash Cinematic 22 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_22.webp" alt="Yash Cinematic 23 - Montage Studios">
+    <img loading="lazy" src="yash/yash_22.webp" alt="Yash Cinematic 23 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_23.webp" alt="Yash Cinematic 24 - Montage Studios">
+    <img loading="lazy" src="yash/yash_23.webp" alt="Yash Cinematic 24 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_24.webp" alt="Yash Cinematic 25 - Montage Studios">
+    <img loading="lazy" src="yash/yash_24.webp" alt="Yash Cinematic 25 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_25.webp" alt="Yash Cinematic 26 - Montage Studios">
+    <img loading="lazy" src="yash/yash_25.webp" alt="Yash Cinematic 26 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_26.webp" alt="Yash Cinematic 27 - Montage Studios">
+    <img loading="lazy" src="yash/yash_26.webp" alt="Yash Cinematic 27 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_27.webp" alt="Yash Cinematic 28 - Montage Studios">
+    <img loading="lazy" src="yash/yash_27.webp" alt="Yash Cinematic 28 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_28.webp" alt="Yash Cinematic 29 - Montage Studios">
+    <img loading="lazy" src="yash/yash_28.webp" alt="Yash Cinematic 29 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_29.webp" alt="Yash Cinematic 30 - Montage Studios">
+    <img loading="lazy" src="yash/yash_29.webp" alt="Yash Cinematic 30 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_30.webp" alt="Yash Cinematic 31 - Montage Studios">
+    <img loading="lazy" src="yash/yash_30.webp" alt="Yash Cinematic 31 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_31.webp" alt="Yash Cinematic 32 - Montage Studios">
+    <img loading="lazy" src="yash/yash_31.webp" alt="Yash Cinematic 32 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_32.webp" alt="Yash Cinematic 33 - Montage Studios">
+    <img loading="lazy" src="yash/yash_32.webp" alt="Yash Cinematic 33 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_33.webp" alt="Yash Cinematic 34 - Montage Studios">
+    <img loading="lazy" src="yash/yash_33.webp" alt="Yash Cinematic 34 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_34.webp" alt="Yash Cinematic 35 - Montage Studios">
+    <img loading="lazy" src="yash/yash_34.webp" alt="Yash Cinematic 35 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_35.webp" alt="Yash Cinematic 36 - Montage Studios">
+    <img loading="lazy" src="yash/yash_35.webp" alt="Yash Cinematic 36 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_36.webp" alt="Yash Cinematic 37 - Montage Studios">
+    <img loading="lazy" src="yash/yash_36.webp" alt="Yash Cinematic 37 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_37.webp" alt="Yash Cinematic 38 - Montage Studios">
+    <img loading="lazy" src="yash/yash_37.webp" alt="Yash Cinematic 38 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_38.webp" alt="Yash Cinematic 39 - Montage Studios">
+    <img loading="lazy" src="yash/yash_38.webp" alt="Yash Cinematic 39 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_39.webp" alt="Yash Cinematic 40 - Montage Studios">
+    <img loading="lazy" src="yash/yash_39.webp" alt="Yash Cinematic 40 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_40.webp" alt="Yash Cinematic 41 - Montage Studios">
+    <img loading="lazy" src="yash/yash_40.webp" alt="Yash Cinematic 41 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_41.webp" alt="Yash Cinematic 42 - Montage Studios">
+    <img loading="lazy" src="yash/yash_41.webp" alt="Yash Cinematic 42 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_42.webp" alt="Yash Cinematic 43 - Montage Studios">
+    <img loading="lazy" src="yash/yash_42.webp" alt="Yash Cinematic 43 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_43.webp" alt="Yash Cinematic 44 - Montage Studios">
+    <img loading="lazy" src="yash/yash_43.webp" alt="Yash Cinematic 44 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_44.webp" alt="Yash Cinematic 45 - Montage Studios">
+    <img loading="lazy" src="yash/yash_44.webp" alt="Yash Cinematic 45 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_45.webp" alt="Yash Cinematic 46 - Montage Studios">
+    <img loading="lazy" src="yash/yash_45.webp" alt="Yash Cinematic 46 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_46.webp" alt="Yash Cinematic 47 - Montage Studios">
+    <img loading="lazy" src="yash/yash_46.webp" alt="Yash Cinematic 47 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_47.webp" alt="Yash Cinematic 48 - Montage Studios">
+    <img loading="lazy" src="yash/yash_47.webp" alt="Yash Cinematic 48 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_48.webp" alt="Yash Cinematic 49 - Montage Studios">
+    <img loading="lazy" src="yash/yash_48.webp" alt="Yash Cinematic 49 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_49.webp" alt="Yash Cinematic 50 - Montage Studios">
+    <img loading="lazy" src="yash/yash_49.webp" alt="Yash Cinematic 50 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_50.webp" alt="Yash Cinematic 51 - Montage Studios">
+    <img loading="lazy" src="yash/yash_50.webp" alt="Yash Cinematic 51 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_51.webp" alt="Yash Cinematic 52 - Montage Studios">
+    <img loading="lazy" src="yash/yash_51.webp" alt="Yash Cinematic 52 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_52.webp" alt="Yash Cinematic 53 - Montage Studios">
+    <img loading="lazy" src="yash/yash_52.webp" alt="Yash Cinematic 53 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_53.webp" alt="Yash Cinematic 54 - Montage Studios">
+    <img loading="lazy" src="yash/yash_53.webp" alt="Yash Cinematic 54 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_54.webp" alt="Yash Cinematic 55 - Montage Studios">
+    <img loading="lazy" src="yash/yash_54.webp" alt="Yash Cinematic 55 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_55.webp" alt="Yash Cinematic 56 - Montage Studios">
+    <img loading="lazy" src="yash/yash_55.webp" alt="Yash Cinematic 56 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_56.webp" alt="Yash Cinematic 57 - Montage Studios">
+    <img loading="lazy" src="yash/yash_56.webp" alt="Yash Cinematic 57 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_57.webp" alt="Yash Cinematic 58 - Montage Studios">
+    <img loading="lazy" src="yash/yash_57.webp" alt="Yash Cinematic 58 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_58.webp" alt="Yash Cinematic 59 - Montage Studios">
+    <img loading="lazy" src="yash/yash_58.webp" alt="Yash Cinematic 59 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_59.webp" alt="Yash Cinematic 60 - Montage Studios">
+    <img loading="lazy" src="yash/yash_59.webp" alt="Yash Cinematic 60 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_60.webp" alt="Yash Cinematic 61 - Montage Studios">
+    <img loading="lazy" src="yash/yash_60.webp" alt="Yash Cinematic 61 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_61.webp" alt="Yash Cinematic 62 - Montage Studios">
+    <img loading="lazy" src="yash/yash_61.webp" alt="Yash Cinematic 62 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_62.webp" alt="Yash Cinematic 63 - Montage Studios">
+    <img loading="lazy" src="yash/yash_62.webp" alt="Yash Cinematic 63 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_63.webp" alt="Yash Cinematic 64 - Montage Studios">
+    <img loading="lazy" src="yash/yash_63.webp" alt="Yash Cinematic 64 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_64.webp" alt="Yash Cinematic 65 - Montage Studios">
+    <img loading="lazy" src="yash/yash_64.webp" alt="Yash Cinematic 65 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_65.webp" alt="Yash Cinematic 66 - Montage Studios">
+    <img loading="lazy" src="yash/yash_65.webp" alt="Yash Cinematic 66 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_66.webp" alt="Yash Cinematic 67 - Montage Studios">
+    <img loading="lazy" src="yash/yash_66.webp" alt="Yash Cinematic 67 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_67.webp" alt="Yash Cinematic 68 - Montage Studios">
+    <img loading="lazy" src="yash/yash_67.webp" alt="Yash Cinematic 68 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_68.webp" alt="Yash Cinematic 69 - Montage Studios">
+    <img loading="lazy" src="yash/yash_68.webp" alt="Yash Cinematic 69 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_69.webp" alt="Yash Cinematic 70 - Montage Studios">
+    <img loading="lazy" src="yash/yash_69.webp" alt="Yash Cinematic 70 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_70.webp" alt="Yash Cinematic 71 - Montage Studios">
+    <img loading="lazy" src="yash/yash_70.webp" alt="Yash Cinematic 71 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_71.webp" alt="Yash Cinematic 72 - Montage Studios">
+    <img loading="lazy" src="yash/yash_71.webp" alt="Yash Cinematic 72 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_72.webp" alt="Yash Cinematic 73 - Montage Studios">
+    <img loading="lazy" src="yash/yash_72.webp" alt="Yash Cinematic 73 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_73.webp" alt="Yash Cinematic 74 - Montage Studios">
+    <img loading="lazy" src="yash/yash_73.webp" alt="Yash Cinematic 74 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_74.webp" alt="Yash Cinematic 75 - Montage Studios">
+    <img loading="lazy" src="yash/yash_74.webp" alt="Yash Cinematic 75 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_75.webp" alt="Yash Cinematic 76 - Montage Studios">
+    <img loading="lazy" src="yash/yash_75.webp" alt="Yash Cinematic 76 - RED SWITCH">
     
 </div>
 
 <div class="gallery-item" data-category="yash">
-    <img loading="lazy" src="yash/yash_76.webp" alt="Yash Cinematic 77 - Montage Studios">
+    <img loading="lazy" src="yash/yash_76.webp" alt="Yash Cinematic 77 - RED SWITCH">
     
 </div>
 
@@ -891,7 +958,7 @@ A curated visual collection of cinematic moods, textures, compositions, luxury a
     <div class="container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
-                Montage<sup>®</sup>
+                RED SWITCH<sup>®</sup>
             </div>
             <p class="footer-statement">
                 Cinematic storytelling for modern brands.
@@ -904,42 +971,18 @@ A curated visual collection of cinematic moods, textures, compositions, luxury a
             <a href="contact.html">Contact</a>
         </div>
         <div class="footer-social">
-            <a href="https://www-fallback.instagram.com/montagestudios_official/" target="_blank" rel="noopener">Instagram</a>
-            <a href="mailto:themontagestudios@gmail.com">Email</a>
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:create@redswitchstudios.com">Email</a>
             <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </div>
     <div class="container footer-bottom">
-        <p>© 2026 Montage Studios</p>
+        <p>© 2026 RED SWITCH</p>
     </div>
 </footer>
 
 <script>
 
-const cursor=document.querySelector('.custom-cursor');
-
-document.addEventListener('mousemove',(e)=>{
-
-cursor.style.left=e.clientX+'px';
-cursor.style.top=e.clientY+'px';
-
-});
-
-const hoverElements=document.querySelectorAll(
-'a,button,img,.gallery-item'
-);
-
-hoverElements.forEach(el=>{
-
-el.addEventListener('mouseenter',()=>{
-cursor.classList.add('active');
-});
-
-el.addEventListener('mouseleave',()=>{
-cursor.classList.remove('active');
-});
-
-});
 
 // Filter Functionality
 const filterBtns = document.querySelectorAll('.filter-btn');
