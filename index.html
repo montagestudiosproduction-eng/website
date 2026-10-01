@@ -6,29 +6,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Montage Studios</title>
+<title>RED SWITCH</title>
 
-<meta name="description" content="Montage Studios creates cinematic visual systems for modern brands, artists and businesses through emotionally driven storytelling, luxury framing and premium digital-first execution.">
-<link rel="canonical" href="https://themontagestudios.com/">
+<meta name="description" content="RED SWITCH creates cinematic visual systems for modern brands, artists and businesses through emotionally driven storytelling, luxury framing and premium digital-first execution.">
+<link rel="canonical" href="https://redswitchstudios.com/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Montage Studios">
-<meta property="og:description" content="Montage Studios creates cinematic visual systems for modern brands, artists and businesses through emotionally driven storytelling, luxury framing and premium digital-first execution.">
-<meta property="og:url" content="https://themontagestudios.com/">
-<meta property="og:site_name" content="Montage Studios">
-<meta property="og:image" content="https://themontagestudios.com/Photo1.webp">
+<meta property="og:title" content="RED SWITCH">
+<meta property="og:description" content="RED SWITCH creates cinematic visual systems for modern brands, artists and businesses through emotionally driven storytelling, luxury framing and premium digital-first execution.">
+<meta property="og:url" content="https://redswitchstudios.com/">
+<meta property="og:site_name" content="RED SWITCH">
+<meta property="og:image" content="https://redswitchstudios.com/Photo1.webp">
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "Montage Studios",
-  "url": "https://themontagestudios.com/",
-  "email": "themontagestudios@gmail.com",
+  "name": "RED SWITCH",
+  "url": "https://redswitchstudios.com/",
+  "email": "create@redswitchstudios.com",
   "sameAs": [
-    "https://www-fallback.instagram.com/montagestudios_official/"
+    "https://www.instagram.com/redswitch.studios/"
   ]
 }
 </script>
@@ -38,11 +38,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Italiana&family=Montserrat:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
 
 <style>
+
+/* =========================================================
+   DESIGN TOKENS & EDITORIAL SYSTEM
+========================================================= */
+:root {
+    --bg-main: #000000;
+    --bg-surface: #0a0a0a;
+    --color-accent-red: #640508;
+    --color-accent-hover: #470305;
+    --color-cream: #E9C7AF;
+    --color-cream-muted: rgba(233, 199, 175, 0.75);
+    --border-subtle: rgba(233, 199, 175, 0.15);
+    --border-red: rgba(100, 5, 8, 0.6);
+    --divider-dotted: rgba(233, 199, 175, 0.25);
+    --line: var(--border-subtle);
+    --font-heading: 'Syne', 'Italiana', sans-serif;
+    --font-serif: 'Italiana', 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-cream);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
 
 *{
 margin:0;
@@ -55,10 +82,32 @@ scroll-behavior:smooth;
 }
 
 body{
-font-family:'Inter',sans-serif;
-background:#000;
-color:#fff;
+font-family: var(--font-body);
+line-height: 1.6;
+background-color:#000000;
+color:var(--color-cream);
 overflow-x:hidden;
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+}
+
+p{
+font-family: var(--font-body);
+line-height: 1.6;
+color: var(--color-cream-muted);
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+width:100vw;
+height:100vh;
+z-index:9990;
+pointer-events:none !important;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+mix-blend-mode:overlay;
+opacity:0.08;
 }
 
 a{
@@ -91,9 +140,12 @@ visibility:hidden;
 }
 
 .loader-logo{
-font-size:72px;
-font-weight:800;
-letter-spacing:-4px;
+font-family: var(--font-heading);
+font-size:64px;
+font-weight:700;
+letter-spacing:0.08em;
+text-transform:uppercase;
+color:var(--color-cream);
 animation:pulse 2s ease infinite;
 }
 
@@ -113,7 +165,7 @@ top:0;
 left:-100%;
 width:100%;
 height:100%;
-background:#c9a961;
+background:var(--color-accent-red);
 animation:load 2s ease infinite;
 }
 
@@ -169,10 +221,10 @@ transform:translateY(0);
     left: 0;
     width: 100%;
     padding: 22px 0;
-    background: rgba(5,5,5,0.65);
+    background: rgba(0,0,0,0.8);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid var(--border-subtle);
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     z-index: 999;
 }
@@ -186,10 +238,12 @@ transform:translateY(0);
 }
 
 .logo {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    color: #f3f0e8;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cream);
     text-decoration: none;
     transition: opacity .3s ease;
 }
@@ -210,7 +264,7 @@ transform:translateY(0);
     font-size: 11px;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: rgba(243,240,232,0.75);
+    color: rgba(233,199,175,0.75);
 }
 
 .nav-links a {
@@ -221,27 +275,28 @@ transform:translateY(0);
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #d4af5a;
+    color: var(--color-cream);
 }
 
 .book-btn {
     padding: 12px 26px;
     border-radius: 999px;
-    border: 1px solid rgba(212,175,90,0.3);
-    background: rgba(212,175,90,0.08);
+    border: 1px solid var(--border-red);
+    background: var(--color-accent-red);
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
-    color: #d4af5a;
+    color: var(--color-cream);
     text-decoration: none;
     transition: all .35s ease;
 }
 
 .book-btn:hover {
-    background: #d4af5a;
-    color: #050505;
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-cream);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(212,175,90,0.25);
+    box-shadow: 0 8px 25px rgba(100,5,8,0.45);
 }
 
 /* HERO */
@@ -282,28 +337,122 @@ padding:0 20px;
 max-width:1000px;
 }
 
-.hero h1{
-font-size:clamp(80px,10vw,180px);
-font-weight:800;
-line-height:.88;
-letter-spacing:-7px;
+/* NEW-SCHOOL EDITORIAL HERO & HEADLINE SYSTEM */
+.hero-split-title {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 7vw, 120px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 auto;
+}
+
+.section-title-split {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4.5vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.title-cream {
+    color: var(--color-cream);
+    display: block;
+}
+
+.title-accent {
+    color: var(--color-cream);
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(233, 199, 175, 0.25);
+    display: block;
+}
+
+.title-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-cream);
+    display: block;
+}
+
+.hero-subtext {
+    font-family: var(--font-body);
+    margin-top: 28px;
+    font-size: 13px;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    line-height: 1.6;
+    color: var(--color-cream-muted);
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(56px, 8vw, 140px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cream);
 }
 
 .hero p{
-margin-top:28px;
-font-size:18px;
-letter-spacing:.35em;
-text-transform:uppercase;
-line-height:1.8;
-color:#e4e4e4;
+    font-family: var(--font-body);
+    margin-top: 28px;
+    font-size: 16px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    line-height: 1.6;
+    color: var(--color-cream-muted);
+}
+
+/* ==============================
+   SILKY CREAM & RED MID-SECTION
+   ============================== */
+
+.mid-texture-wrapper {
+    position: relative;
+    overflow: hidden;
+    background-color: #000000;
+}
+
+.mid-texture-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: 
+        radial-gradient(ellipse at 70% 40%, rgba(233, 199, 175, 0.45) 0%, rgba(160, 15, 25, 0.65) 35%, rgba(100, 5, 8, 0.9) 65%, #000000 100%),
+        url('assets/images/silk-red-cream.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: contrast(1.1) brightness(0.9);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    pointer-events: none;
+}
+
+.mid-texture-noise {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilterMid'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilterMid)'/%3E%3C/svg%3E");
+    mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
 }
 
 /* ABOUT */
 
 .about{
-padding:120px 0;
-background:#fff;
-color:#000;
+position: relative;
+z-index: 2;
+padding:140px 0;
+background:transparent;
+color:var(--color-cream);
+border-top:none;
 }
 
 .about-grid{
@@ -314,26 +463,60 @@ align-items:center;
 }
 
 .about h2{
-font-size:clamp(54px,6vw,110px);
-line-height:.9;
-font-weight:800;
-letter-spacing:-4px;
+font-family: var(--font-heading);
+font-size:clamp(36px,4.5vw,76px);
+line-height:1.05;
+font-weight:700;
+letter-spacing:0.08em;
+text-transform:uppercase;
+color:var(--color-cream);
 }
 
 .about p{
-margin-top:26px;
-font-size:17px;
-line-height:1.9;
-color:#555;
+font-family: var(--font-body);
+margin-top:24px;
+font-size:16px;
+line-height:1.6;
+color:var(--color-cream-muted);
 max-width:620px;
+}
+
+/* GEOMETRIC FRAMING & EDITORIAL RETICLES */
+.slideshow-frame {
+    position: relative;
+    padding: 10px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+}
+.slideshow-frame::before {
+    content: '+';
+    position: absolute;
+    top: -9px;
+    left: -7px;
+    font-size: 14px;
+    color: var(--color-cream-muted);
+    line-height: 1;
+    font-family: monospace;
+}
+.slideshow-frame::after {
+    content: '+';
+    position: absolute;
+    bottom: -9px;
+    right: -7px;
+    font-size: 14px;
+    color: var(--color-cream-muted);
+    line-height: 1;
+    font-family: monospace;
 }
 
 .slideshow{
 position:relative;
 width:100%;
-height:760px;
-border-radius:30px;
+height:720px;
+border-radius:12px;
 overflow:hidden;
+border:1px solid var(--border-red);
 }
 
 .slide{
@@ -353,31 +536,36 @@ opacity:1;
 /* BRANDS */
 
 .brands{
-padding:90px 0;
-background:#050505;
+position: relative;
+z-index: 2;
+padding-top: 5rem;
+padding-bottom: 5rem;
+margin: 0 auto;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+background: #000000;
+width: 100%;
+overflow: hidden;
+}
+
+.brands .container{
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+width: 100%;
 }
 
 .brand-title{
+font-family: var(--font-body);
 font-size:11px;
 letter-spacing:.35em;
 text-transform:uppercase;
-color:#8f8f8f;
-margin-bottom:40px;
-text-align:center;
-}
-
-.brands{
-padding:90px 0;
-background:#050505;
-overflow:hidden;
-}
-
-.brand-title{
-font-size:11px;
-letter-spacing:.35em;
-text-transform:uppercase;
-color:#8f8f8f;
-margin-bottom:50px;
+color:var(--color-cream);
+opacity: 0.85;
+margin: 0 0 2rem 0;
 text-align:center;
 }
 
@@ -385,7 +573,9 @@ text-align:center;
 width:100%;
 overflow:hidden;
 position:relative;
-margin-top:50px;
+margin-top:0;
+display: flex;
+align-items: center;
 }
 
 .brand-row{
@@ -402,9 +592,9 @@ height:96px;
 border-radius:50%;
 object-fit:cover;
 flex-shrink:0;
-background:#111;
+background:var(--bg-surface);
 padding:6px;
-border:1px solid rgba(255,255,255,.08);
+border:1px solid var(--border-subtle);
 }
 
 @keyframes scrollBrands {
@@ -425,44 +615,8 @@ transform: translateX(-50%);
     min-height:900px;
     padding:140px 0;
     overflow:hidden;
-    background:#050505;
-    color:#f3f0e8;
-}
-
-
-/* BACKGROUND */
-
-.cinematic-hub-bg{
-    position:absolute;
-    inset:0;
-    z-index:0;
-
-    background-image:url("https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2400&q=85");
-    background-size:cover;
-    background-position:center;
-
-    transform:scale(1.04);
-
-    filter:brightness(.55) saturate(.75);
-}
-
-
-/* DARK GLASS ATMOSPHERE */
-
-.cinematic-hub-overlay{
-    position:absolute;
-    inset:0;
-    z-index:1;
-
-    background:
-        radial-gradient(
-            circle at 50% 40%,
-            rgba(255,255,255,.05),
-            transparent 55%
-        ),
-        rgba(0,0,0,.42);
-
-    backdrop-filter:blur(2px);
+    background: linear-gradient(180deg, #000000 0%, rgba(100,5,8,0.38) 50%, #000000 100%), url('assets/images/experience-bg.jpg') center/cover no-repeat;
+    color:var(--color-cream);
 }
 
 
@@ -482,41 +636,179 @@ transform: translateX(-50%);
     column-gap:48px;
 }
 
+/* EDITORIAL VIEWFINDER & TECHNICAL ACCENTS */
+.reticle-corner {
+    position: relative;
+}
+.reticle-corner::before {
+    content: '⌜';
+    position: absolute;
+    top: -4px;
+    left: 4px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--color-accent-red);
+    pointer-events: none;
+    z-index: 10;
+    font-family: serif;
+}
+.reticle-corner::after {
+    content: '⌟';
+    position: absolute;
+    bottom: -4px;
+    right: 4px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--color-accent-red);
+    pointer-events: none;
+    z-index: 10;
+    font-family: serif;
+}
+
+.crosshair-corner {
+    position: absolute;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1;
+    color: rgba(233, 199, 175, 0.4);
+    pointer-events: none;
+}
+.crosshair-tl { top: -7px; left: -6px; }
+.crosshair-tr { top: -7px; right: -6px; }
+.crosshair-bl { bottom: -7px; left: -6px; }
+.crosshair-br { bottom: -7px; right: -6px; }
+
+.dotted-divider {
+    width: 100%;
+    border: none;
+    border-top: 1px dotted rgba(233, 199, 175, 0.4);
+    margin: 40px 0;
+}
+
+.tech-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: rgba(233, 199, 175, 0.75);
+    padding: 5px 12px;
+    background: rgba(8, 8, 8, 0.85);
+    border: 1px solid rgba(233, 199, 175, 0.16);
+    border-radius: 3px;
+}
+.tech-stamp.stamp-red {
+    background: rgba(100, 5, 8, 0.35);
+    border-color: rgba(100, 5, 8, 0.75);
+    color: var(--color-cream);
+}
+.tech-stamp-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--color-accent-red);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--color-accent-red);
+}
+
+.card-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    background: var(--color-accent-red);
+    border-radius: 3px;
+    font-size: 9.5px;
+    letter-spacing: .25em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    margin-bottom: 22px;
+}
+
+.editorial-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    background: var(--color-accent-red);
+    padding: 7px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+
+/* LAYERED VISUAL ELEMENTS */
+.layered-bounding-box {
+    position: relative;
+}
+.layered-bounding-box::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border: 1px solid rgba(100, 5, 8, 0.65);
+    border-radius: 18px;
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+.layered-bounding-box:hover::before {
+    transform: translate(-3px, -3px);
+    border-color: rgba(100, 5, 8, 0.95);
+}
+
+.circular-reticle {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    border: 1px dashed rgba(233, 199, 175, 0.35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 5;
+}
+.circular-reticle::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent-red);
+    border-radius: 50%;
+}
+.circular-reticle::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: rgba(233, 199, 175, 0.2);
+}
+
 /* GLASS CARDS */
 
 .cinematic-card{
     position:relative;
-
-     width:350px;
-     height:450px;
-     flex:0 0 350px;
-
+    width:360px;
+    min-height:480px;
+    flex:0 0 360px;
     box-sizing:border-box;
-
     padding:38px;
-
     display:flex;
     flex-direction:column;
-
-    border-radius:28px;
-
-    background:rgba(255,255,255,.075);
-
-    border:1px solid rgba(255,255,255,.16);
-
-    box-shadow:
-        0 30px 80px rgba(0,0,0,.45),
-        inset 0 1px 0 rgba(255,255,255,.12);
-
-    backdrop-filter:blur(24px);
-    -webkit-backdrop-filter:blur(24px);
-
-    transition:
-        transform .45s cubic-bezier(.2,.7,.2,1),
-        background .4s ease,
-        box-shadow .4s ease;
+    border-radius:12px;
+    background:rgba(10, 10, 10, 0.7);
+    border:1px solid rgba(233, 199, 175, 0.15);
+    box-shadow:0 30px 80px rgba(0,0,0,.65);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease;
 }
-/* CARD POSITIONS */
 
 .card-screening,
 .card-gallery,
@@ -530,106 +822,77 @@ transform: translateX(-50%);
     z-index:3;
 }
 
-
-/* CARD HOVER */
-
 .cinematic-card:hover{
-    background:rgba(255,255,255,.105);
-
-    box-shadow:
-        0 40px 100px rgba(0,0,0,.55),
-        inset 0 1px 0 rgba(255,255,255,.18);
+    border-color:var(--border-red);
+    box-shadow:0 35px 90px rgba(100,5,8,.25), inset 0 0 0 1px var(--color-accent-red);
 }
-
-
-/* CARD INDEX */
 
 .card-index{
     display:none;
 }
 
-/* CARD CONTENT */
-
 .card-content{
     max-width:330px;
 }
 
-
 .card-label{
+    font-family: var(--font-body);
     display:block;
-
     margin-bottom:22px;
-
     font-size:10px;
     letter-spacing:.35em;
     text-transform:uppercase;
-
-    color:#d4af5a;
+    color:var(--color-cream);
+    opacity: 0.85;
 }
 
 .cinematic-card h2{
+    font-family: var(--font-heading);
     margin:0;
-
-    min-height:105px;
-
-    font-size:52px;
-    line-height:.92;
-    letter-spacing:-2px;
-
+    min-height:85px;
+    font-size:34px;
+    line-height:1.1;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
     font-weight:700;
-
-    color:#f3f0e8;
+    color:var(--color-cream);
 }
+
 .cinematic-card p{
-    margin:0;
-
-    min-height:78px;
-    max-width:280px;
-
-    font-size:13px;
-    line-height:1.7;
-
-    color:rgba(243,240,232,.68);
+    font-family: var(--font-body);
+    margin:12px 0 0;
+    min-height:70px;
+    max-width:290px;
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--color-cream-muted);
 }
-
 
 /* BUTTON */
 
 .cinematic-btn{
     display:inline-flex;
     align-items:center;
-
+    justify-content:center;
     margin-top:auto;
-    padding:14px 22px;
-
-    border:1px solid rgba(255,255,255,.18);
+    padding:13px 22px;
+    border:1px solid var(--border-subtle);
     border-radius:999px;
-
-    background:rgba(255,255,255,.055);
-
-    color:#f3f0e8;
-
+    background:rgba(233,199,175,.05);
+    color:var(--color-cream);
     font-size:10px;
-    letter-spacing:.18em;
+    letter-spacing:.2em;
     text-transform:uppercase;
-
     text-decoration:none;
-
-    transition:
-        background .35s ease,
-        color .35s ease,
-        border-color .35s ease,
-        transform .35s ease;
+    transition:all .35s ease;
 }
 
-
 .cinematic-btn:hover{
-    background:#d4af5a;
-    border-color:#d4af5a;
-
-    color:#050505;
-
-    transform:translateY(-3px);
+    background:var(--color-accent-red);
+    border-color:var(--color-accent-red);
+    color:var(--color-cream);
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(100,5,8,0.45);
 }
 
 
@@ -693,8 +956,8 @@ font-size:15px;
 
 .footer {
     padding: 100px 0 60px;
-    background: #000;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bg-main);
+    border-top: none;
 }
 
 .footer-content {
@@ -710,17 +973,20 @@ font-size:15px;
 }
 
 .footer-logo {
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: -2px;
-    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cream);
 }
 
 .footer-statement {
+    font-family: var(--font-body);
     margin-top: 16px;
     font-size: 14px;
-    line-height: 1.7;
-    color: #888;
+    line-height: 1.6;
+    color: var(--color-cream-muted);
 }
 
 .footer-nav,
@@ -735,24 +1001,24 @@ font-size:15px;
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: rgba(243, 240, 232, 0.75);
+    color: rgba(233, 199, 175, 0.75);
     text-decoration: none;
     transition: color .3s ease;
 }
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #d4af5a;
+    color: var(--color-cream);
 }
 
 .footer-bottom {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(233, 199, 175, 0.08);
     font-size: 12px;
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: #555;
+    color: rgba(233, 199, 175, 0.5);
 }
 
 /* TABLET */
@@ -793,6 +1059,16 @@ font-size:7px;
 .book-btn{
 padding:10px 14px;
 font-size:7px;
+}
+
+.hero-split-title {
+font-size: 54px;
+letter-spacing: -2px;
+}
+
+.section-title-split {
+font-size: 36px;
+letter-spacing: -1.5px;
 }
 
 .hero h1{
@@ -839,6 +1115,8 @@ margin-top: 40px;
 padding-top: 20px;
 }
 
+}
+
 </style>
 
 </head>
@@ -850,7 +1128,7 @@ padding-top: 20px;
 <div class="loader">
 
 <div class="loader-logo">
-Montage<sup>®</sup>
+RED SWITCH<sup>®</sup>
 </div>
 
 <div class="loader-line"></div>
@@ -865,7 +1143,7 @@ Montage<sup>®</sup>
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
-            Montage<sup>®</sup>
+            RED SWITCH<sup>®</sup>
         </a>
         <div class="nav-right">
             <nav class="nav-links">
@@ -893,20 +1171,30 @@ Montage<sup>®</sup>
 
 <div class="hero-content">
 
-<h1>
-Montage <br>
-Studios
+<div class="editorial-kicker"><span class="tech-stamp-dot"></span> EST. 2026 // VISUAL SYSTEMS // CULTURAL CONNECTORS</div>
+
+<h1 class="hero-split-title">
+    <span class="title-cream">RED SWITCH</span>
+    <span class="title-accent">STUDIOS</span>
 </h1>
 
-<p>
-Cinematic Storytelling For Modern Brands.
+<p class="hero-subtext">
+    CULTURAL CONNECTORS &bull; HIGH-FASHION &amp; FESTIVAL CASE STUDIES &bull; CINEMATIC VISUAL SYSTEMS
 </p>
 
-<a href="work.html" class="book-btn" style="display:inline-block; margin-top:36px; padding:16px 34px; font-size:11px;">View Work</a>
+<div style="margin-top: 36px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+    <a href="work.html" class="book-btn" style="display:inline-block; padding:16px 34px; font-size:11px;">View Portfolio</a>
+    <div class="tech-stamp"><span class="tech-stamp-dot"></span> REC &#9679; [00:24:18:02] // 2.39:1 // 4K 24FPS</div>
+</div>
 
 </div>
 
 </section>
+
+<!-- SILKY CREAM & RED MID-SECTION -->
+<div class="mid-texture-wrapper">
+    <div class="mid-texture-bg"></div>
+    <div class="mid-texture-noise"></div>
 
 <section class="about">
 
@@ -914,26 +1202,47 @@ Cinematic Storytelling For Modern Brands.
 
 <div>
 
-<h2>
-Crafting Cinematic Visuals.
+<div class="tech-stamp stamp-red" style="margin-bottom: 24px;"><span class="tech-stamp-dot"></span> 02 // PERSPECTIVE &bull; AUDIENCE &amp; RELEVANCE</div>
+
+<h2 class="section-title-split">
+    <span class="title-cream">CULTURAL</span>
+    <span class="title-accent">CONNECTORS</span>
 </h2>
 
 <p>
-Montage Studios creates cinematic visual systems for modern brands, artists and businesses through emotionally driven storytelling, luxury framing and premium digital-first execution.
+RED SWITCH creates cinematic visual systems for modern brands, artists and cultural events through emotionally driven storytelling, luxury framing and high-impact digital-first execution.
 </p>
+
+<div class="dotted-divider" style="margin: 28px 0;"></div>
+
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+    <span class="tech-stamp">DIRECTOR: RISHI</span>
+    <span class="tech-stamp">SEO &amp; GROWTH: BIPASHA</span>
+    <span class="tech-stamp">DIGITAL &amp; TECH: SHREDX</span>
+    <span class="tech-stamp">EST. 2026</span>
+</div>
 
 </div>
 
 <div>
 
-<div class="slideshow">
+<div class="layered-bounding-box">
+    <div class="circular-reticle" style="top: 24px; right: 24px;"></div>
+    <div class="slideshow-frame reticle-corner">
+        <span class="crosshair-corner crosshair-tl">+</span>
+        <span class="crosshair-corner crosshair-tr">+</span>
+        <span class="crosshair-corner crosshair-bl">+</span>
+        <span class="crosshair-corner crosshair-br">+</span>
+        <div class="slideshow">
 
-<img src="Photo1.webp" class="slide active" alt="Montage Studios - Luxury Fashion and Cinematic Commercial Production" loading="lazy">
-<img src="Photo2.webp" class="slide" alt="Montage Studios - Cinematic Storytelling and Brand Campaign" loading="lazy">
-<img src="Photo3.webp" class="slide" alt="Montage Studios - High-Retention Visual Production" loading="lazy">
-<img src="Photo4.webp" class="slide" alt="Montage Studios - Music Video and Creative Direction" loading="lazy">
-<img src="Photo5.webp" class="slide" alt="Montage Studios - Modern Commercial Brand Film" loading="lazy">
+        <img src="Photo1.webp" class="slide active" alt="RED SWITCH - Luxury Fashion and Cinematic Commercial Production" loading="lazy">
+        <img src="Photo2.webp" class="slide" alt="RED SWITCH - Cinematic Storytelling and Brand Campaign" loading="lazy">
+        <img src="Photo3.webp" class="slide" alt="RED SWITCH - High-Retention Visual Production" loading="lazy">
+        <img src="Photo4.webp" class="slide" alt="RED SWITCH - Music Video and Creative Direction" loading="lazy">
+        <img src="Photo5.webp" class="slide" alt="RED SWITCH - Modern Commercial Brand Film" loading="lazy">
 
+        </div>
+    </div>
 </div>
 
 </div>
@@ -941,6 +1250,7 @@ Montage Studios creates cinematic visual systems for modern brands, artists and 
 </div>
 
 </section>
+</div>
 
 <section class="brands">
 
@@ -986,24 +1296,29 @@ Brands We Worked With
 
 </div>
 
-</section>
-<!-- CINEMATIC HUB -->
+</div>
 
+</section>
+
+<!-- CINEMATIC HUB -->
 <section class="cinematic-hub">
 
-    <div class="cinematic-hub-bg"></div>
-
-    <div class="cinematic-hub-overlay"></div>
+    <div class="container" style="position: relative; z-index: 2; text-align: center; margin-bottom: 50px;">
+        <div class="tech-stamp stamp-red" style="margin-bottom: 16px;"><span class="tech-stamp-dot"></span> 04 // CULTURAL VAULT // ARCHITECTURE</div>
+        <h2 class="section-title-split">
+            <span class="title-cream">ENTER THE</span>
+            <span class="title-accent">EXPERIENCE</span>
+        </h2>
+    </div>
 
     <div class="cinematic-hub-content">
 
-        <div class="cinematic-card card-screening">
-
-            <div class="card-index">01</div>
-
+        <div class="cinematic-card card-screening reticle-corner">
+            <span class="crosshair-corner crosshair-tl">+</span>
+            <span class="crosshair-corner crosshair-br">+</span>
             <div class="card-content">
 
-                <span class="card-label">WATCH</span>
+                <div class="card-badge">01 // SCREENING</div>
 
                 <h2>
                     Screening<br>
@@ -1012,7 +1327,7 @@ Brands We Worked With
 
                 <p>
                     A selection of films, stories and visual worlds
-                    created through the Montage Studios lens.
+                    created through the RED SWITCH lens.
                 </p>
 
                 <a href="work.html" class="cinematic-btn">
@@ -1024,13 +1339,12 @@ Brands We Worked With
         </div>
 
 
-        <div class="cinematic-card card-gallery">
-
-            <div class="card-index">02</div>
-
+        <div class="cinematic-card card-gallery reticle-corner">
+            <span class="crosshair-corner crosshair-tl">+</span>
+            <span class="crosshair-corner crosshair-br">+</span>
             <div class="card-content">
 
-                <span class="card-label">EXPLORE</span>
+                <div class="card-badge">02 // GALLERY</div>
 
                 <h2>
                     Visual<br>
@@ -1051,13 +1365,12 @@ Brands We Worked With
         </div>
 
 
-        <div class="cinematic-card card-archive">
-
-            <div class="card-index">03</div>
-
+        <div class="cinematic-card card-archive reticle-corner">
+            <span class="crosshair-corner crosshair-tl">+</span>
+            <span class="crosshair-corner crosshair-br">+</span>
             <div class="card-content">
 
-                <span class="card-label">DISCOVER</span>
+                <div class="card-badge">03 // ARCHIVE</div>
 
                 <h2>
                     Archive
@@ -1085,7 +1398,7 @@ Brands We Worked With
     <div class="container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
-                Montage<sup>®</sup>
+                RED SWITCH<sup>®</sup>
             </div>
             <p class="footer-statement">
                 Cinematic storytelling for modern brands.
@@ -1098,13 +1411,13 @@ Brands We Worked With
             <a href="contact.html">Contact</a>
         </div>
         <div class="footer-social">
-            <a href="https://www-fallback.instagram.com/montagestudios_official/" target="_blank" rel="noopener">Instagram</a>
-            <a href="mailto:themontagestudios@gmail.com">Email</a>
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:create@redswitchstudios.com">Email</a>
             <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </div>
     <div class="container footer-bottom">
-        <p>© 2026 Montage Studios</p>
+        <p>© 2026 RED SWITCH</p>
     </div>
 </footer>
 
