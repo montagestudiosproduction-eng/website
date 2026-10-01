@@ -6,27 +6,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Services — Montage Studios</title>
+<title>Services — RED SWITCH</title>
 
 <meta name="description" content="Cinematic visual systems engineered for modern brands, artists and businesses. Explore what we create: Brand Films, Music Videos, and Product Campaigns.">
-<link rel="canonical" href="https://themontagestudios.com/services.html">
+<link rel="canonical" href="https://redswitchstudios.com/services.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Services — Montage Studios">
+<meta property="og:title" content="Services — RED SWITCH">
 <meta property="og:description" content="Cinematic visual systems engineered for modern brands, artists and businesses. Explore what we create: Brand Films, Music Videos, and Product Campaigns.">
-<meta property="og:url" content="https://themontagestudios.com/services.html">
-<meta property="og:site_name" content="Montage Studios">
-<meta property="og:image" content="https://themontagestudios.com/Photo3.webp">
+<meta property="og:url" content="https://redswitchstudios.com/services.html">
+<meta property="og:site_name" content="RED SWITCH">
+<meta property="og:image" content="https://redswitchstudios.com/Photo3.webp">
 
 <link rel="stylesheet" href="tailwind-build.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
 
 <style>
 
@@ -35,12 +36,49 @@
 ========================================================= */
 
 :root {
-    --bg: #080808;
-    --text: #f2f0eb;
-    --muted: #999;
-    --gold: #d4af5a;
-    --line: rgba(255,255,255,.10);
-    --glass: rgba(255,255,255,.035);
+    --bg-main: #000000;
+    --bg-surface: #0a0a0a;
+    --color-accent-red: #640508;
+    --color-accent-hover: #470305;
+    --color-cream: #E9C7AF;
+    --color-cream-muted: rgba(233, 199, 175, 0.75);
+    --border-subtle: rgba(233, 199, 175, 0.15);
+    --border-red: rgba(100, 5, 8, 0.6);
+    --divider-dotted: rgba(233, 199, 175, 0.25);
+    --font-heading: 'Cinzel', serif;
+    --font-serif: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+    --bg: var(--bg-main);
+    --text: var(--color-cream);
+    --muted: var(--color-cream-muted);
+    --accent: var(--color-accent-red);
+    --accent-hover: var(--color-accent-hover);
+    --line: var(--border-subtle);
+}
+
+/* =========================================================
+   GLOBAL TYPOGRAPHY UNIFICATION
+========================================================= */
+
+h1, h2, h3, h4, h5, h6,
+.hero-headline, 
+.section-title, 
+.page-title, 
+.card-title,
+.service-title {
+    font-family: 'Cinzel', serif !important;
+    font-weight: 700;
+    color: var(--color-cream);
+    letter-spacing: -0.01em;
+}
+
+body, p, span, a, button, input, textarea, 
+.subtext, 
+.eyebrow,
+.tag,
+.service-meta,
+.service-badge {
+    font-family: 'Inter', sans-serif !important;
 }
 
 *{
@@ -54,10 +92,39 @@ scroll-behavior:smooth;
 }
 
 body{
-font-family:'Inter',sans-serif;
-background:var(--bg);
-color:var(--text);
-overflow-x:hidden;
+font-family: var(--font-body);
+font-weight: 500;
+line-height: 1.6;
+background-color: #000000;
+background-image: 
+    radial-gradient(ellipse at 80% 20%, rgba(233, 199, 175, 0.28) 0%, rgba(100, 5, 8, 0.45) 45%, #000000 85%),
+    radial-gradient(ellipse at 20% 75%, rgba(160, 15, 25, 0.35) 0%, rgba(100, 5, 8, 0.2) 50%, #000000 100%);
+background-attachment: fixed;
+background-size: 100% 100%;
+color: var(--text);
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+width:100vw;
+height:100vh;
+z-index:9990;
+pointer-events:none !important;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+mix-blend-mode:overlay;
+opacity:0.05;
+}
+
+p{
+font-family: var(--font-body);
+font-weight: 500;
+line-height: 1.6;
+color: var(--color-cream-muted);
 }
 
 a{
@@ -80,10 +147,10 @@ top:0;
 left:0;
 width:100%;
 padding:22px 0;
-background:rgba(5,5,5,0.65);
+background:rgba(0,0,0,0.75);
 backdrop-filter:blur(24px);
 -webkit-backdrop-filter:blur(24px);
-border-bottom:1px solid rgba(255,255,255,0.12);
+border-bottom:1px solid rgba(233,199,175,0.12);
 box-shadow:0 10px 30px rgba(0,0,0,0.5);
 z-index:999;
 }
@@ -97,10 +164,12 @@ margin:auto;
 }
 
 .logo{
-font-size:28px;
-font-weight:800;
-letter-spacing:-1.5px;
-color:#f3f0e8;
+font-family: var(--font-heading);
+font-size:22px;
+font-weight:700;
+letter-spacing:0.08em;
+text-transform:uppercase;
+color:#E9C7AF;
 text-decoration:none;
 transition:opacity .3s ease;
 }
@@ -121,7 +190,7 @@ gap:36px;
 font-size:11px;
 letter-spacing:.3em;
 text-transform:uppercase;
-color:rgba(243,240,232,0.75);
+color:rgba(233,199,175,0.75);
 }
 
 .nav-links a{
@@ -132,27 +201,27 @@ transition:color .3s ease;
 
 .nav-links a:hover,
 .nav-links a.active{
-color:var(--gold);
+color:#E9C7AF;
 }
 
 .book-btn{
 padding:12px 26px;
 border-radius:999px;
-border:1px solid rgba(212,175,90,0.3);
-background:rgba(212,175,90,0.08);
+border:1px solid rgba(100,5,8,0.5);
+background:#640508;
 font-size:10px;
 letter-spacing:.28em;
 text-transform:uppercase;
-color:var(--gold);
+color:#E9C7AF;
 text-decoration:none;
 transition:all .35s ease;
 }
 
 .book-btn:hover{
-background:var(--gold);
-color:#050505;
+background:#470305;
+color:#E9C7AF;
 transform:translateY(-2px);
-box-shadow:0 8px 25px rgba(212,175,90,0.25);
+box-shadow:0 8px 25px rgba(100,5,8,0.4);
 }
 
 /* =========================================================
@@ -161,22 +230,151 @@ box-shadow:0 8px 25px rgba(212,175,90,0.25);
 
 .hero{
 padding:200px 0 120px;
-border-bottom:1px solid var(--line);
+border-bottom:1px dotted var(--divider-dotted);
+}
+/* =========================================================
+   NEW-SCHOOL EDITORIAL DESIGN SYSTEM (FESTIVAL CASE STUDY)
+========================================================= */
+
+/* Typography Splits */
+.hero-split-title {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 7vw, 110px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.section-title-split {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4.5vw, 68px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.title-cream {
+    color: var(--color-cream);
+    display: block;
+}
+
+.title-accent {
+    color: var(--color-cream);
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(233, 199, 175, 0.25);
+    display: block;
+}
+
+.title-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-cream);
+    display: block;
+}
+
+/* EDITORIAL VIEWFINDER & TECHNICAL ACCENTS */
+.reticle-corner {
+    position: relative;
+}
+.reticle-corner::before {
+    content: '⌜';
+    position: absolute;
+    top: -4px;
+    left: 4px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--color-accent-red);
+    pointer-events: none;
+    z-index: 10;
+    font-family: serif;
+}
+.reticle-corner::after {
+    content: '⌟';
+    position: absolute;
+    bottom: -4px;
+    right: 4px;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--color-accent-red);
+    pointer-events: none;
+    z-index: 10;
+    font-family: serif;
+}
+
+.crosshair-corner {
+    position: absolute;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1;
+    color: rgba(233, 199, 175, 0.4);
+    pointer-events: none;
+}
+.crosshair-tl { top: -7px; left: -6px; }
+.crosshair-tr { top: -7px; right: -6px; }
+.crosshair-bl { bottom: -7px; left: -6px; }
+.crosshair-br { bottom: -7px; right: -6px; }
+
+.dotted-divider {
+    width: 100%;
+    border: none;
+    border-top: 1px dotted rgba(233, 199, 175, 0.4);
+    margin: 40px 0;
+}
+
+.tech-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: rgba(233, 199, 175, 0.75);
+    padding: 5px 12px;
+    background: rgba(8, 8, 8, 0.85);
+    border: 1px solid rgba(233, 199, 175, 0.16);
+    border-radius: 3px;
+}
+.tech-stamp.stamp-red {
+    background: rgba(100, 5, 8, 0.35);
+    border-color: rgba(100, 5, 8, 0.75);
+    color: var(--color-cream);
+}
+.tech-stamp-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--color-accent-red);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--color-accent-red);
 }
 
 .hero-label{
+display:inline-flex;
+align-items:center;
+padding:6px 14px;
+background:var(--color-accent-red);
+border-radius:4px;
 font-size:10px;
-letter-spacing:.32em;
+letter-spacing:.35em;
 text-transform:uppercase;
-color:var(--gold);
+color:var(--color-cream);
+font-weight:700;
 margin-bottom:28px;
 }
 
 .hero h1{
-font-size:clamp(64px,8vw,120px);
-font-weight:600;
-line-height:.88;
-letter-spacing:-6px;
+font-family: var(--font-heading);
+font-size:clamp(48px,7vw,110px);
+font-weight:700;
+line-height:1.0;
+letter-spacing:0.06em;
+text-transform:uppercase;
+color:var(--color-cream);
 max-width:1000px;
 }
 
@@ -184,73 +382,130 @@ max-width:1000px;
 margin-top:38px;
 max-width:680px;
 font-size:16px;
-line-height:1.8;
+line-height:1.6;
 color:var(--muted);
 }
 
+
 /* =========================================================
-   SERVICES LIST
+   SERVICES LIST (MODULAR CARDS)
 ========================================================= */
 
 .services{
-padding:100px 0 140px;
+padding:100px 0 160px;
+background: transparent;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:32px;
 }
 
 .service-card{
-display:grid;
-grid-template-columns:180px 1fr;
-gap:80px;
-padding:70px 0;
-border-top:1px solid var(--line);
+position:relative;
+background: rgba(10, 10, 10, 0.65);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+border: 1px solid rgba(233, 199, 175, 0.15);
+border-radius:12px;
+padding:42px 34px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease;
 }
 
-.service-card:first-child{
-border-top:none;
-padding-top:0;
+.service-card:hover{
+transform:translateY(-6px);
+border-color:var(--color-accent-red);
+box-shadow:0 25px 60px rgba(0,0,0,0.7), 0 0 0 1px var(--color-accent-red);
+}
+
+.service-card-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:28px;
+padding-bottom:16px;
+border-bottom:1px dotted var(--divider-dotted);
+}
+
+.service-badge{
+display:inline-flex;
+align-items:center;
+padding:5px 12px;
+background:var(--color-accent-red);
+border-radius:4px;
+font-size:10px;
+letter-spacing:.25em;
+font-weight:700;
+text-transform:uppercase;
+color:var(--color-cream);
 }
 
 .service-number{
-font-size:14px;
-letter-spacing:.3em;
+font-family: var(--font-heading);
+font-size:13px;
+letter-spacing:.25em;
 text-transform:uppercase;
-color:var(--gold);
+color:var(--color-cream-muted);
 font-weight:600;
-padding-top:10px;
 }
 
 .service-content h2{
-font-size:clamp(48px,5vw,70px);
-line-height:.95;
-letter-spacing:-3px;
-font-weight:600;
-margin-bottom:24px;
+font-family: var(--font-heading);
+font-size:32px;
+line-height:1.05;
+letter-spacing:0.06em;
+text-transform:uppercase;
+font-weight:700;
+margin-bottom:18px;
+color:var(--color-cream);
 }
 
 .service-content p{
-max-width:720px;
-font-size:16px;
-line-height:1.8;
+font-size:15px;
+line-height:1.75;
 color:var(--muted);
 }
 
 .service-tags{
-margin-top:32px;
+margin-top:28px;
 display:flex;
 flex-wrap:wrap;
-gap:12px;
+gap:8px;
+padding-top:20px;
+border-top:1px dotted var(--divider-dotted);
+}
+
+.service-meta{
+margin-top:20px;
+font-size:9px;
+letter-spacing:.25em;
+text-transform:uppercase;
+color:var(--color-accent-red);
+font-weight:700;
 }
 
 .tag{
-padding:12px 22px;
-border:1px solid rgba(255,255,255,.10);
+padding:8px 16px;
+border:1px solid rgba(233,199,175,.15);
 border-radius:999px;
 font-size:10px;
-letter-spacing:.28em;
+letter-spacing:.2em;
 text-transform:uppercase;
-background:rgba(255,255,255,.035);
-color:rgba(243,240,232,0.85);
+background:rgba(233,199,175,.04);
+color:rgba(233,199,175,0.85);
 backdrop-filter:blur(12px);
 -webkit-backdrop-filter:blur(12px);
+}
+
+@media(max-width:1024px){
+.services-grid{
+grid-template-columns:1fr;
+gap:28px;
+}
 }
 
 /* =========================================================
@@ -259,8 +514,8 @@ backdrop-filter:blur(12px);
 
 .footer {
     padding: 100px 0 60px;
-    background: #000;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: transparent;
+    border-top: 1px solid rgba(233, 199, 175, 0.1);
 }
 
 .footer-content {
@@ -276,17 +531,21 @@ backdrop-filter:blur(12px);
 }
 
 .footer-logo {
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: -2px;
-    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E9C7AF;
 }
 
 .footer-statement {
+    font-family: var(--font-body);
+    font-weight: 500;
     margin-top: 16px;
     font-size: 14px;
-    line-height: 1.7;
-    color: #888;
+    line-height: 1.6;
+    color: var(--color-cream-muted);
 }
 
 .footer-nav,
@@ -301,24 +560,24 @@ backdrop-filter:blur(12px);
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: rgba(243, 240, 232, 0.75);
+    color: rgba(233, 199, 175, 0.75);
     text-decoration: none;
     transition: color .3s ease;
 }
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #d4af5a;
+    color: #E9C7AF;
 }
 
 .footer-bottom {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(233, 199, 175, 0.08);
     font-size: 12px;
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: #555;
+    color: rgba(233, 199, 175, 0.5);
 }
 
 /* =========================================================
@@ -327,9 +586,7 @@ backdrop-filter:blur(12px);
 
 @media(max-width:1000px){
 .service-card{
-grid-template-columns:1fr;
-gap:24px;
-padding:50px 0;
+padding:32px 24px;
 }
 }
 
@@ -350,6 +607,12 @@ font-size:7px;
 }
 .hero{
 padding:150px 0 80px;
+}
+.hero-split-title{
+font-size:52px;
+}
+.section-title-split{
+font-size:34px;
 }
 .hero h1{
 font-size:56px;
@@ -391,7 +654,7 @@ letter-spacing:-2px;
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
-            Montage<sup>®</sup>
+            RED SWITCH<sup>®</sup>
         </a>
         <div class="nav-right">
             <nav class="nav-links">
@@ -411,14 +674,21 @@ letter-spacing:-2px;
 
 <section class="hero">
     <div class="container">
-        <div class="hero-label">
-            SERVICES
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:28px;">
+            <div class="tech-stamp stamp-red">
+                <span class="tech-stamp-dot"></span>
+                <span>01 // PRODUCTION ARCHITECTURE // SEE. FEEL. REMEMBER.</span>
+            </div>
+            <div class="tech-stamp">
+                <span>REC ● 4K UHD // 2.39:1 // 24FPS</span>
+            </div>
         </div>
-        <h1>
-            What We Create.
+        <h1 class="hero-split-title">
+            <span class="title-cream">WHAT WE</span>
+            <span class="title-accent">ENGINEER.</span>
         </h1>
-        <p>
-            Cinematic visual systems engineered for modern brands, artists and businesses that want attention, emotion and retention across digital platforms.
+        <p style="margin-top:32px; max-width:680px; font-size:16px; line-height:1.8; color:var(--muted);">
+            Cinematic visual systems engineered for modern brands, artists and businesses that demand intense attention, emotional resonance and cultural retention across digital platforms.
         </p>
     </div>
 </section>
@@ -426,13 +696,19 @@ letter-spacing:-2px;
 <section class="services">
     <div class="container">
 
-        <div class="service-card">
-            <div class="service-number">
-                01
+        <div class="services-grid">
+
+        <div class="service-card reticle-corner">
+            <span class="crosshair-corner crosshair-tl">+</span>
+            <span class="crosshair-corner crosshair-br">+</span>
+            <div class="service-card-header">
+                <div class="service-badge">01 // CORE PRODUCTION</div>
+                <div class="service-number">SYS // 01</div>
             </div>
             <div class="service-content">
-                <h2>
-                    Brand Films
+                <h2 style="font-size:32px; font-weight:700; line-height:1.05; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:18px;">
+                    <span class="title-cream">BRAND</span>
+                    <span class="title-accent">FILMS</span>
                 </h2>
                 <p>
                     Premium cinematic storytelling designed to establish emotional connection, visual identity and modern brand perception across digital campaigns.
@@ -442,16 +718,21 @@ letter-spacing:-2px;
                     <div class="tag">Luxury</div>
                     <div class="tag">Campaign</div>
                 </div>
+                <div class="service-meta">FORMAT: 4K / CINEMATIC / DIGITAL-FIRST</div>
             </div>
         </div>
 
-        <div class="service-card">
-            <div class="service-number">
-                02
+        <div class="service-card reticle-corner">
+            <span class="crosshair-corner crosshair-tl">+</span>
+            <span class="crosshair-corner crosshair-br">+</span>
+            <div class="service-card-header">
+                <div class="service-badge">02 // VISUAL IDENTITY</div>
+                <div class="service-number">SYS // 02</div>
             </div>
             <div class="service-content">
-                <h2>
-                    Music Videos
+                <h2 style="font-size:32px; font-weight:700; line-height:1.05; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:18px;">
+                    <span class="title-cream">MUSIC</span>
+                    <span class="title-accent">VIDEOS</span>
                 </h2>
                 <p>
                     Atmosphere-driven visuals crafted to amplify sound, emotion and artist identity through cinematic framing and movement.
@@ -461,16 +742,21 @@ letter-spacing:-2px;
                     <div class="tag">Performance</div>
                     <div class="tag">Narrative</div>
                 </div>
+                <div class="service-meta">FORMAT: 4K / ATMOSPHERIC / NARRATIVE</div>
             </div>
         </div>
 
-        <div class="service-card">
-            <div class="service-number">
-                03
+        <div class="service-card reticle-corner">
+            <span class="crosshair-corner crosshair-tl">+</span>
+            <span class="crosshair-corner crosshair-br">+</span>
+            <div class="service-card-header">
+                <div class="service-badge">03 // DIGITAL CAMPAIGNS</div>
+                <div class="service-number">SYS // 03</div>
             </div>
             <div class="service-content">
-                <h2>
-                    Product Campaigns
+                <h2 style="font-size:32px; font-weight:700; line-height:1.05; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:18px;">
+                    <span class="title-cream">PRODUCT</span>
+                    <span class="title-accent">CAMPAIGNS</span>
                 </h2>
                 <p>
                     Social-first product visuals optimized for engagement, retention and luxury perception across reels and advertising systems.
@@ -480,11 +766,15 @@ letter-spacing:-2px;
                     <div class="tag">Reels</div>
                     <div class="tag">Ads</div>
                 </div>
+                <div class="service-meta">FORMAT: 9:16 &amp; 16:9 / HIGH-RETENTION</div>
             </div>
+        </div>
+
         </div>
 
     </div>
 </section>
+
 
 </main>
 
@@ -493,7 +783,7 @@ letter-spacing:-2px;
     <div class="container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
-                Montage<sup>®</sup>
+                RED SWITCH<sup>®</sup>
             </div>
             <p class="footer-statement">
                 Cinematic storytelling for modern brands.
@@ -506,28 +796,17 @@ letter-spacing:-2px;
             <a href="contact.html">Contact</a>
         </div>
         <div class="footer-social">
-            <a href="https://www-fallback.instagram.com/montagestudios_official/" target="_blank" rel="noopener">Instagram</a>
-            <a href="mailto:themontagestudios@gmail.com">Email</a>
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:create@redswitchstudios.com">Email</a>
             <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </div>
     <div class="container footer-bottom">
-        <p>© 2026 Montage Studios</p>
+        <p>© 2026 RED SWITCH</p>
     </div>
 </footer>
 
-<script>
-const cursor=document.querySelector('.custom-cursor');
-document.addEventListener('mousemove',(e)=>{
-    cursor.style.left=e.clientX+'px';
-    cursor.style.top=e.clientY+'px';
-});
-const hoverElements=document.querySelectorAll('a,button,.service-card');
-hoverElements.forEach(el=>{
-    el.addEventListener('mouseenter',()=>{ cursor.classList.add('active'); });
-    el.addEventListener('mouseleave',()=>{ cursor.classList.remove('active'); });
-});
-</script>
+
 
 </body>
 </html>

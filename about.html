@@ -4,27 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>About — Montage Studios</title>
+<title>About — RED SWITCH</title>
 
-<meta name="description" content="Montage Studios is a visual production studio creating films, campaigns and visual experiences through considered cinematography, storytelling and production. Built around the story.">
-<link rel="canonical" href="https://themontagestudios.com/about.html">
+<meta name="description" content="RED SWITCH is a visual production studio creating films, campaigns and visual experiences through considered cinematography, storytelling and production. Built around the story.">
+<link rel="canonical" href="https://redswitchstudios.com/about.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="About — Montage Studios">
-<meta property="og:description" content="Montage Studios is a visual production studio creating films, campaigns and visual experiences through considered cinematography, storytelling and production. Built around the story.">
-<meta property="og:url" content="https://themontagestudios.com/about.html">
-<meta property="og:site_name" content="Montage Studios">
-<meta property="og:image" content="https://themontagestudios.com/Photo2.webp">
+<meta property="og:title" content="About — RED SWITCH">
+<meta property="og:description" content="RED SWITCH is a visual production studio creating films, campaigns and visual experiences through considered cinematography, storytelling and production. Built around the story.">
+<meta property="og:url" content="https://redswitchstudios.com/about.html">
+<meta property="og:site_name" content="RED SWITCH">
+<meta property="og:image" content="https://redswitchstudios.com/Photo2.webp">
 
 <link rel="stylesheet" href="tailwind-build.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
 
 <style>
 
@@ -33,12 +34,24 @@
 ========================================================= */
 
 :root {
-    --bg: #080808;
-    --text: #f2f0eb;
-    --muted: #999;
-    --gold: #d4af5a;
-    --line: rgba(255,255,255,.10);
-    --glass: rgba(255,255,255,.035);
+    --bg-main: #000000;
+    --bg-surface: #0a0a0a;
+    --color-accent-red: #640508;
+    --color-accent-hover: #470305;
+    --color-cream: #E9C7AF;
+    --color-cream-muted: rgba(233, 199, 175, 0.75);
+    --border-subtle: rgba(233, 199, 175, 0.15);
+    --border-red: rgba(100, 5, 8, 0.6);
+    --divider-dotted: rgba(233, 199, 175, 0.25);
+    --font-heading: 'Cinzel', serif;
+    --font-serif: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+    --bg: var(--bg-main);
+    --text: var(--color-cream);
+    --muted: var(--color-cream-muted);
+    --accent: var(--color-accent-red);
+    --accent-hover: var(--color-accent-hover);
+    --line: var(--border-subtle);
 }
 
 * {
@@ -52,10 +65,60 @@ html {
 }
 
 body {
-    background: var(--bg);
+    background-color: #000000;
+    background-image: 
+        radial-gradient(ellipse at 80% 20%, rgba(233, 199, 175, 0.28) 0%, rgba(100, 5, 8, 0.45) 45%, #000000 85%),
+        radial-gradient(ellipse at 20% 75%, rgba(160, 15, 25, 0.35) 0%, rgba(100, 5, 8, 0.2) 50%, #000000 100%);
+    background-attachment: fixed;
+    background-size: 100% 100%;
     color: var(--text);
-    font-family: 'Inter', Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
+    font-weight: 500;
+    line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9990;
+    pointer-events: none !important;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.05;
+}
+
+/* =========================================================
+   GLOBAL TYPOGRAPHY UNIFICATION
+========================================================= */
+
+h1, h2, h3, h4, 
+.hero-headline, 
+.page-title, 
+.section-title, 
+.card-title,
+.workflow-title {
+    font-family: 'Cinzel', serif !important;
+    letter-spacing: -0.01em;
+}
+
+body, p, span, a, button, 
+.subtext, 
+.eyebrow, 
+.timeline-node-label {
+    font-family: 'Inter', sans-serif !important;
+}
+
+p {
+    font-family: var(--font-body);
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--color-cream-muted);
 }
 
 a {
@@ -96,10 +159,12 @@ a {
 }
 
 .logo {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    color: #f3f0e8;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #E9C7AF;
     text-decoration: none;
     transition: opacity .3s ease;
 }
@@ -120,7 +185,7 @@ a {
     font-size: 11px;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: rgba(243,240,232,0.75);
+    color: rgba(233, 199, 175, 0.75);
 }
 
 .nav-links a {
@@ -131,411 +196,573 @@ a {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #d4af5a;
+    color: #E9C7AF;
 }
 
 .book-btn {
     padding: 12px 26px;
     border-radius: 999px;
-    border: 1px solid rgba(212,175,90,0.3);
-    background: rgba(212,175,90,0.08);
+    border: 1px solid #640508;
+    background: #640508;
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
-    color: #d4af5a;
+    color: #E9C7AF;
     text-decoration: none;
     transition: all .35s ease;
 }
 
 .book-btn:hover {
-    background: #d4af5a;
-    color: #050505;
+    background: #470305;
+    border-color: #470305;
+    color: #E9C7AF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(212,175,90,0.25);
+    box-shadow: 0 8px 25px rgba(100,5,8,0.45);
 }
 
 
 /* =========================================================
-   GENERAL SECTIONS
-========================================================= */
-
-.about-section {
-    padding: 150px 0 120px;
-    border-bottom: 1px solid var(--line);
-}
-
-.section-label {
-    margin-bottom: 38px;
-    font-size: 10px;
-    letter-spacing: .32em;
-    text-transform: uppercase;
-    color: var(--gold);
-}
-
-
-/* =========================================================
-   HERO (FIXED SIDE-BY-SIDE WITH VIDEO)
+   HERO (2-COLUMN SIDE-BY-SIDE LAYOUT)
 ========================================================= */
 
 .about-hero {
-    min-height: 90vh;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
     align-items: center;
-    padding: 180px 0 120px;
-    border-bottom: 1px solid var(--line);
+    gap: 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+    min-height: 80vh;
 }
 
-.about-hero .container {
-    display: flex;
-    align-items: center;
-    gap: 80px;
-}
-
-.about-hero-content {
-    flex: 1;
-}
-
-.about-hero-video {
-    flex: 1;
-}
-
-.about-hero-video video {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 16px;
-}
-
-.about-hero h1 {
-    font-size: clamp(64px, 8vw, 120px);
-    line-height: .88;
-    letter-spacing: -6px;
-    font-weight: 600;
-}
-
-.about-hero p {
-    max-width: 650px;
-    margin-top: 38px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: #999;
-}
-
-
-/* =========================================================
-   WHO WE ARE
-========================================================= */
-
-.who-section {
-    padding: 150px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.who-grid {
-    display: grid;
-    grid-template-columns: .8fr 1.5fr;
-    gap: 80px;
-}
-
-.who-content h2 {
-    font-size: clamp(48px, 5vw, 70px);
-    line-height: .95;
-    letter-spacing: -3px;
-    font-weight: 600;
-    margin-bottom: 38px;
-}
-
-.who-content p {
-    max-width: 700px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: #999;
-}
-
-.who-content p + p {
-    margin-top: 28px;
-}
-
-
-/* =========================================================
-   WHAT WE CREATE
-========================================================= */
-
-.create-section {
-    padding: 150px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.create-heading {
-    display: grid;
-    grid-template-columns: .8fr 1.5fr;
-    gap: 80px;
-    margin-bottom: 70px;
-}
-
-.create-heading h2 {
-    font-size: clamp(48px, 5vw, 70px);
-    line-height: .95;
-    letter-spacing: -3px;
-    font-weight: 600;
-}
-
-.create-heading p {
-    max-width: 650px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: #999;
-}
-
-.create-list {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.create-item {
-    min-height: 245px;
-    padding: 30px;
+.hero-content {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    border: 1px solid rgba(255,255,255,.10);
-    background: rgba(255,255,255,.035);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: transform .35s ease, background .35s ease, border-color .35s ease;
+    justify-content: center;
 }
 
-.create-item:hover {
-    transform: translateY(-5px);
-    background: rgba(255,255,255,.055);
-    border-color: rgba(255,255,255,.20);
-}
-
-.create-title {
-    font-size: 27px;
+.hero-headline {
+    font-size: clamp(3.2rem, 5.5vw, 5.2rem);
     line-height: 1.05;
-    letter-spacing: -1px;
-    font-weight: 600;
+    font-weight: 700;
+    font-family: 'Cinzel', serif;
+    color: #E9C7AF;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+    text-transform: none;
 }
 
-.create-description {
-    margin-top: 18px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #777;
+.hero-subtext {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+    color: rgba(233, 199, 175, 0.75);
+    max-width: 480px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.hero-video-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-video {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(233, 199, 175, 0.15);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    object-fit: cover;
+    display: block;
+}
+
+
+
+
+
+/* =========================================================
+   WHO WE ARE (2-COLUMN EDITORIAL SECTION)
+========================================================= */
+
+.about-who {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 8rem 2rem 6rem;
+    align-items: start;
+}
+
+.who-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: #E9C7AF;
+    opacity: 0.75;
+    text-transform: uppercase;
+}
+
+.who-content-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.who-headline {
+    font-size: clamp(3rem, 5vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    font-family: 'Cinzel', serif;
+    color: #E9C7AF;
+    letter-spacing: -0.01em;
+    margin-bottom: 3rem;
+    text-transform: none;
+}
+
+.who-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: rgba(233, 199, 175, 0.75);
+    max-width: 680px;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.who-text:last-child {
+    margin-bottom: 0;
 }
 
 
 /* =========================================================
-   WORKFLOW TIMELINE
+   WHAT WE CREATE (EDITORIAL INTRO & 8-CARD GRID)
 ========================================================= */
 
-.workflow-section {
-    padding: 150px 0 170px;
-    overflow: hidden;
+.create-header {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+    align-items: start;
+}
+
+.create-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: #E9C7AF;
+    opacity: 0.75;
+    text-transform: uppercase;
+}
+
+.create-intro-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.create-headline {
+    font-size: clamp(3rem, 5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    font-family: 'Cinzel', serif;
+    color: #E9C7AF;
+    margin-bottom: 1.5rem;
+    text-transform: none;
+}
+
+.create-subtext {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: rgba(233, 199, 175, 0.75);
+    max-width: 700px;
+    margin-bottom: 3.5rem;
+    font-weight: 400;
+}
+
+.create-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem 8rem;
+}
+
+.create-card {
+    background: rgba(12, 12, 12, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(233, 199, 175, 0.12);
+    border-radius: 4px;
+    padding: 2.5rem 1.8rem;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.create-card:hover {
+    border-color: #640508;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.3);
+}
+
+.create-card .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #E9C7AF;
+    margin-bottom: 1rem;
+    text-transform: none;
+    transition: color 0.3s ease;
+}
+
+.create-card:hover .card-title {
+    color: #fff;
+}
+
+.create-card .card-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(233, 199, 175, 0.7);
+    margin: 0;
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   OUR WORKFLOW (CONNECTED TIMELINE)
+========================================================= */
+
+.about-workflow {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 8rem 2rem 10rem;
+    position: relative;
 }
 
 .workflow-intro {
-    max-width: 760px;
-    margin-bottom: 120px;
+    max-width: 900px;
+    margin-bottom: 6rem;
 }
 
-.workflow-intro h2 {
-    margin: 24px 0 28px;
-    font-size: clamp(48px, 6vw, 88px);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+.workflow-eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: #E9C7AF;
+    opacity: 0.75;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: inline-block;
 }
 
-.workflow-intro p {
-    max-width: 650px;
-    font-size: 16px;
+.workflow-headline {
+    font-size: clamp(3rem, 5.5vw, 4.8rem);
+    font-weight: 700;
+    line-height: 1.08;
+    font-family: 'Cinzel', serif;
+    color: #E9C7AF;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    text-transform: none;
+}
+
+.workflow-subtext {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
     line-height: 1.7;
-    opacity: 0.65;
-}
-
-.workflow-timeline {
-    position: relative;
-    width: 100%;
-    min-height: 650px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-}
-
-.workflow-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 2px;
-    background: #c9a227;
-    transform: translateY(-50%);
-    z-index: 1;
-}
-
-.workflow-end {
-    position: absolute;
-    right: -1px;
-    top: 50%;
-    width: 13px;
-    height: 13px;
-    transform: translateY(-50%) rotate(45deg);
-    border-top: 2px solid #c9a227;
-    border-right: 2px solid #c9a227;
-    z-index: 5;
-}
-
-.workflow-phase {
-    position: relative;
-    height: 650px;
-    border-left: 1px solid rgba(255,255,255,0.08);
-    z-index: 2;
-}
-
-.workflow-phase:first-of-type {
-    border-left: none;
-}
-
-.phase-title {
-    position: absolute;
-    left: 50%;
-    top: calc(50% - 24px);
-    transform: translate(-50%, -50%);
-    z-index: 6;
-    padding: 0 14px;
-    background: #080808;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    white-space: nowrap;
-    text-align: center;
-    color: rgba(255,255,255,0.88);
-}
-
-.phase-production::before,
-.phase-post::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 1px;
-    height: 44px;
-    background: rgba(255,255,255,0.28);
-    transform: translateY(-50%);
-    z-index: 4;
-}
-
-.workflow-items {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-}
-
-.workflow-item {
-    position: absolute;
-    width: 90px;
-    transform: translateX(-50%);
-    text-align: center;
-}
-
-.workflow-item h3 {
-    margin: 0;
-    font-size: 11px;
-    line-height: 1.35;
+    color: rgba(233, 199, 175, 0.75);
+    max-width: 720px;
+    margin-bottom: 0;
     font-weight: 400;
-    color: rgba(255,255,255,0.72);
 }
 
-.workflow-item.item-top { top: 28px; }
-.workflow-item.item-bottom { bottom: 28px; }
-
-.workflow-branch {
-    position: absolute;
-    left: 50%;
-    width: 1px;
-    height: 75px;
-    background: rgba(255,255,255,0.25);
-    transform: translateX(-50%);
+.workflow-scroll-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2.5rem;
+    -webkit-overflow-scrolling: touch;
 }
 
-.item-top .workflow-branch { top: 100%; }
-.item-bottom .workflow-branch { bottom: 100%; }
+.workflow-scroll-wrap::-webkit-scrollbar {
+    height: 6px;
+}
 
-.workflow-dot {
+.workflow-scroll-wrap::-webkit-scrollbar-track {
+    background: rgba(233, 199, 175, 0.05);
+    border-radius: 3px;
+}
+
+.workflow-scroll-wrap::-webkit-scrollbar-thumb {
+    background: rgba(233, 199, 175, 0.25);
+    border-radius: 3px;
+}
+
+.workflow-scroll-wrap::-webkit-scrollbar-thumb:hover {
+    background: #640508;
+}
+
+.timeline-canvas {
+    min-width: 1260px;
+    position: relative;
+    padding: 1rem 0;
+}
+
+.timeline-stages-bar {
+    display: grid;
+    grid-template-columns: 7fr 8fr 7fr;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(233, 199, 175, 0.15);
+}
+
+.stage-title {
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    color: #E9C7AF;
+    padding-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.timeline-stages-bar .stage-title-pre,
+.timeline-stages-bar .stage-title-prod {
+    border-right: 1px solid rgba(233, 199, 175, 0.2);
+    padding-right: 1.5rem;
+}
+
+.timeline-stages-grid {
+    display: grid;
+    grid-template-columns: 7fr 8fr 7fr;
+    gap: 3rem;
+    position: relative;
+    min-height: 420px;
+}
+
+.timeline-axis-line {
     position: absolute;
-    left: 50%;
+    top: 50%;
+    left: 0;
+    right: 14px;
+    height: 1px;
+    background: rgba(233, 199, 175, 0.45);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.timeline-axis-arrow {
+    position: absolute;
+    right: 0;
+    top: calc(50% - 6px);
+    width: 14px;
+    height: 12px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.stage-group {
+    position: relative;
+    display: grid;
+    height: 100%;
+}
+
+.stage-group.stage-pre {
+    grid-template-columns: repeat(7, 1fr);
+    border-right: 1px solid rgba(233, 199, 175, 0.2);
+    padding-right: 1.5rem;
+}
+
+.stage-group.stage-prod {
+    grid-template-columns: repeat(8, 1fr);
+    border-right: 1px solid rgba(233, 199, 175, 0.2);
+    padding-right: 1.5rem;
+}
+
+.stage-group.stage-post {
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.timeline-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 100%;
+    z-index: 2;
+    padding: 0 4px;
+    transition: all 0.3s ease;
+}
+
+.col-upper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+}
+
+.col-center {
+    height: 0;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.col-lower {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+}
+
+.node-axis-dot {
     width: 5px;
     height: 5px;
+    background: #E9C7AF;
     border-radius: 50%;
-    background: #f4f1ea;
+    position: absolute;
+    top: -2.5px;
+    left: 50%;
     transform: translateX(-50%);
-    z-index: 4;
+    transition: all 0.3s ease;
 }
 
-.item-top .workflow-dot { top: calc(100% + 75px); }
-.item-bottom .workflow-dot { bottom: calc(100% + 75px); }
+.node-stem {
+    width: 1px;
+    background: rgba(233, 199, 175, 0.35);
+    transition: background 0.3s ease;
+}
 
-/* Spacing Configuration */
-.phase-pre .workflow-item:nth-child(1) { left: 8%; }
-.phase-pre .workflow-item:nth-child(2) { left: 23%; }
-.phase-pre .workflow-item:nth-child(3) { left: 38%; }
-.phase-pre .workflow-item:nth-child(4) { left: 51%; }
-.phase-pre .workflow-item:nth-child(5) { left: 68%; }
-.phase-pre .workflow-item:nth-child(6) { left: 83%; }
-.phase-pre .workflow-item:nth-child(7) { left: 92%; }
+.node-dot {
+    width: 5px;
+    height: 5px;
+    background: #E9C7AF;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
 
-.phase-production .workflow-item:nth-child(1) { left: 7%; }
-.phase-production .workflow-item:nth-child(2) { left: 20%; }
-.phase-production .workflow-item:nth-child(3) { left: 33%; }
-.phase-production .workflow-item:nth-child(4) { left: 46%; }
-.phase-production .workflow-item:nth-child(5) { left: 59%; }
-.phase-production .workflow-item:nth-child(6) { left: 72%; }
-.phase-production .workflow-item:nth-child(7) { left: 81%; width: 95px; }
-.phase-production .workflow-item:nth-child(8) { left: 92%; width: 95px; }
+.node-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: rgba(233, 199, 175, 0.8);
+    text-align: center;
+    max-width: 110px;
+    transition: color 0.3s ease;
+    user-select: none;
+}
 
-.phase-post .workflow-item:nth-child(1) { left: 6%; }
-.phase-post .workflow-item:nth-child(2) { left: 21%; }
-.phase-post .workflow-item:nth-child(3) { left: 36%; }
-.phase-post .workflow-item:nth-child(4) { left: 51%; }
-.phase-post .workflow-item:nth-child(5) { left: 66%; }
-.phase-post .workflow-item:nth-child(6) { left: 81%; }
-.phase-post .workflow-item:nth-child(7) { left: 96%; }
+.col-upper .node-label {
+    margin-bottom: 8px;
+}
+
+.col-lower .node-label {
+    margin-top: 8px;
+}
+
+.timeline-col:hover .node-dot {
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(233, 199, 175, 0.9);
+    transform: scale(1.3);
+}
+
+.timeline-col:hover .node-axis-dot {
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(233, 199, 175, 0.9);
+    transform: translateX(-50%) scale(1.3);
+}
+
+.timeline-col:hover .node-stem {
+    background: rgba(233, 199, 175, 0.9);
+}
+
+.timeline-col:hover .node-label {
+    color: #ffffff;
+}
 
 
 /* =========================================================
-   COMMITMENT
+   OUR COMMITMENT
 ========================================================= */
 
-.commitment-section {
-    padding: 150px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.commitment-grid {
+.about-commitment {
     display: grid;
-    grid-template-columns: .8fr 1.5fr;
-    gap: 80px;
+    grid-template-columns: 280px 1fr;
+    gap: 5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 8rem 2rem 10rem;
+    align-items: start;
+    position: relative;
 }
 
-.commitment-statement {
-    max-width: 850px;
-    font-size: clamp(48px, 5vw, 76px);
-    line-height: .95;
-    letter-spacing: -3.5px;
+.commitment-eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
+    color: #E9C7AF;
+    opacity: 0.75;
+    text-transform: uppercase;
 }
 
-.commitment-copy {
-    max-width: 700px;
-    margin-top: 45px;
-    font-size: 15px;
-    line-height: 1.8;
-    color: #999;
+.commitment-content {
+    display: flex;
+    flex-direction: column;
 }
 
-.commitment-copy p + p {
-    margin-top: 25px;
+.commitment-headline {
+    font-size: clamp(3rem, 5.2vw, 4.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    font-family: 'Cinzel', serif;
+    color: #E9C7AF;
+    letter-spacing: -0.01em;
+    margin-bottom: 3.5rem;
+    text-transform: none;
+}
+
+.commitment-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: rgba(233, 199, 175, 0.75);
+    max-width: 680px;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.commitment-text:last-child {
+    margin-bottom: 0;
 }
 
 
@@ -545,8 +772,8 @@ a {
 
 .footer {
     padding: 100px 0 60px;
-    background: #000;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: transparent;
+    border-top: 1px solid rgba(233, 199, 175, 0.1);
 }
 
 .footer-content {
@@ -562,17 +789,19 @@ a {
 }
 
 .footer-logo {
+    font-family: var(--font-heading);
     font-size: 42px;
     font-weight: 800;
-    letter-spacing: -2px;
-    color: #fff;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #E9C7AF;
 }
 
 .footer-statement {
     margin-top: 16px;
     font-size: 14px;
     line-height: 1.7;
-    color: #888;
+    color: rgba(233, 199, 175, 0.65);
 }
 
 .footer-nav,
@@ -587,24 +816,24 @@ a {
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: rgba(243, 240, 232, 0.75);
+    color: rgba(233, 199, 175, 0.75);
     text-decoration: none;
     transition: color .3s ease;
 }
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #d4af5a;
+    color: #E9C7AF;
 }
 
 .footer-bottom {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid rgba(233, 199, 175, 0.08);
     font-size: 12px;
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: #555;
+    color: rgba(233, 199, 175, 0.4);
 }
 
 
@@ -612,45 +841,135 @@ a {
    RESPONSIVE MEDIA QUERIES
 ========================================================= */
 
-@media (max-width: 1000px) {
-    .create-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .who-grid,
-    .create-heading,
-    .commitment-grid {
+@media (max-width: 992px) {
+    .about-hero {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 3rem;
+        padding: 6rem 1.5rem 3rem;
+        min-height: auto;
     }
-}
-
-@media (max-width: 900px) {
-    .workflow-section { padding: 100px 0; }
-    .workflow-intro { margin-bottom: 80px; }
-    .workflow-timeline { display: block; min-height: auto; padding-left: 28px; }
-    .workflow-line { left: 28px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform: none; }
-    .workflow-phase { height: auto; min-height: 400px; border-left: none; padding: 80px 0; }
-    .phase-title { position: relative; left: 28px; top: auto; transform: none; display: inline-block; margin-bottom: 55px; padding: 0 10px; }
-    .workflow-items { position: relative; inset: auto; }
-    .workflow-item,
-    .workflow-item.item-top,
-    .workflow-item.item-bottom {
-        position: relative; top: auto; bottom: auto; left: auto !important; width: auto; margin: 0 0 35px; padding-left: 45px; text-align: left; transform: none;
+    .hero-headline {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        margin-bottom: 1.5rem;
     }
-    .workflow-branch { left: 0; top: 50%; bottom: auto; width: 35px; height: 1px; transform: none; }
-    .workflow-dot { left: -3px; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
-    .workflow-end { display: none; }
+    .hero-subtext {
+        max-width: 100%;
+    }
+    .hero-video {
+        max-width: 100%;
+    }
+    .about-who {
+        grid-template-columns: 220px 1fr;
+        gap: 3.5rem;
+        padding: 6rem 1.5rem 4rem;
+    }
+    .who-headline {
+        font-size: clamp(2.5rem, 6vw, 3.8rem);
+        margin-bottom: 2rem;
+    }
+    .create-header {
+        grid-template-columns: 220px 1fr;
+        gap: 3.5rem;
+        padding: 5rem 1.5rem 3rem;
+    }
+    .create-headline {
+        font-size: clamp(2.5rem, 6vw, 3.8rem);
+    }
+    .create-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        padding: 0 1.5rem 6rem;
+    }
+    .about-workflow {
+        padding: 6rem 1.5rem 6rem;
+    }
+    .workflow-intro {
+        margin-bottom: 4rem;
+    }
+    .workflow-headline {
+        font-size: clamp(2.5rem, 6vw, 3.8rem);
+    }
+    .about-commitment {
+        grid-template-columns: 220px 1fr;
+        gap: 3.5rem;
+        padding: 6rem 1.5rem 6rem;
+    }
+    .commitment-headline {
+        font-size: clamp(2.5rem, 6vw, 3.8rem);
+        margin-bottom: 2.5rem;
+    }
 }
 
 @media (max-width: 768px) {
     .navbar { padding: 18px 0; }
-    .logo { font-size: 22px; }
+    .logo { font-size: 20px; }
     .nav-links { gap: 14px; font-size: 7px; }
     .book-btn { padding: 10px 14px; font-size: 7px; }
-    .about-hero { min-height: 80vh; padding: 150px 0 90px; }
-    .about-hero .container { flex-direction: column; gap: 40px; }
-    .about-hero h1 { font-size: 56px; letter-spacing: -3px; }
-    .create-list { grid-template-columns: 1fr; }
+    .about-hero {
+        padding: 5rem 1.25rem 2.5rem;
+    }
+    .about-who {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 4rem 1.25rem 3rem;
+    }
+    .who-headline {
+        font-size: clamp(2.2rem, 7vw, 3.2rem);
+        margin-bottom: 1.5rem;
+    }
+    .who-text {
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+    }
+    .create-header {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 4rem 1.25rem 2.5rem;
+    }
+    .create-headline {
+        font-size: clamp(2.2rem, 7vw, 3.2rem);
+        margin-bottom: 1rem;
+    }
+    .create-subtext {
+        font-size: 1.05rem;
+        margin-bottom: 2.5rem;
+    }
+    .create-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 0 1.25rem 5rem;
+    }
+    .create-card {
+        padding: 2rem 1.5rem;
+        min-height: auto;
+    }
+    .about-workflow {
+        padding: 4rem 1.25rem 5rem;
+    }
+    .workflow-intro {
+        margin-bottom: 3rem;
+    }
+    .workflow-headline {
+        font-size: clamp(2.2rem, 7vw, 3.2rem);
+        margin-bottom: 1rem;
+    }
+    .workflow-subtext {
+        font-size: 1.05rem;
+        margin-bottom: 2.5rem;
+    }
+    .about-commitment {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 4rem 1.25rem 5rem;
+    }
+    .commitment-headline {
+        font-size: clamp(2.2rem, 7vw, 3.2rem);
+        margin-bottom: 1.5rem;
+    }
+    .commitment-text {
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+    }
     .footer {
         padding: 70px 0 40px;
     }
@@ -678,7 +997,7 @@ a {
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
-            Montage<sup>®</sup>
+            RED SWITCH<sup>®</sup>
         </a>
         <div class="nav-right">
             <nav class="nav-links">
@@ -696,229 +1015,405 @@ a {
 
 <main>
 
-<!-- HERO SECTION WITH VIDEO BESIDE TEXT -->
+<!-- HERO SECTION (2-COLUMN SIDE-BY-SIDE LAYOUT) -->
 <section class="about-hero">
-    <div class="container">
-        <div class="about-hero-content">
-            <h1>
-                Storytelling,<br>
-                crafted with<br>
-                intent.
-            </h1>
-            <p>
-                Montage Studios is a visual production studio creating films,
-                campaigns and visual experiences through considered cinematography,
-                storytelling and production.
+    <div class="hero-content">
+        <h1 class="hero-headline">
+            Storytelling,<br>
+            crafted with<br>
+            intent.
+        </h1>
+        <p class="hero-subtext">
+            RedSwitch Studios is a visual production studio creating films, campaigns and visual experiences through considered cinematography, storytelling and production.
+        </p>
+    </div>
+
+    <div class="hero-video-column">
+        <video
+            class="hero-video"
+            src="About%201.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata">
+        </video>
+    </div>
+</section>
+
+<!-- WHO WE ARE SECTION (2-COLUMN EDITORIAL LAYOUT) -->
+<section class="about-who">
+    <div class="who-label-col">
+        <span class="who-eyebrow">WHO WE ARE</span>
+    </div>
+
+    <div class="who-content-col">
+        <h2 class="who-headline">Built around the story.</h2>
+        <p class="who-text">
+            RedSwitch Studios is a visual production studio focused on cinematic storytelling and thoughtful image-making.
+        </p>
+        <p class="who-text">
+            We work across music, brands, fashion, commercial, corporate, product, events and spaces — bringing together direction, cinematography and post-production to create visual work with a clear point of view.
+        </p>
+    </div>
+</section>
+
+<!-- WHAT WE CREATE SECTION (EDITORIAL INTRO & 8-CARD GRID) -->
+<section class="about-create">
+    <div class="create-header">
+        <div class="create-label-col">
+            <span class="create-eyebrow">WHAT WE CREATE</span>
+        </div>
+
+        <div class="create-intro-col">
+            <h2 class="create-headline">Different formats.<br>One visual language.</h2>
+            <p class="create-subtext">
+                From performance-driven films to commercial campaigns, we create visual work shaped around the story, audience and purpose behind every project.
             </p>
         </div>
+    </div>
 
-        <div class="about-hero-video">
-            <video
-                src="About%201.mp4"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata">
-            </video>
+    <div class="create-grid">
+        <a href="services.html#music-videos" class="create-card">
+            <h3 class="card-title">Music Videos</h3>
+            <p class="card-desc">Performance, atmosphere and story.</p>
+        </a>
+
+        <a href="services.html#brand-films" class="create-card">
+            <h3 class="card-title">Brand Films</h3>
+            <p class="card-desc">Stories built around the brand.</p>
+        </a>
+
+        <a href="services.html#fashion" class="create-card">
+            <h3 class="card-title">Fashion</h3>
+            <p class="card-desc">Editorials, campaigns and visual identity.</p>
+        </a>
+
+        <a href="services.html#commercial" class="create-card">
+            <h3 class="card-title">Commercial</h3>
+            <p class="card-desc">Products turned into visual experiences.</p>
+        </a>
+
+        <a href="services.html#corporate" class="create-card">
+            <h3 class="card-title">Corporate</h3>
+            <p class="card-desc">People, purpose and the business behind it.</p>
+        </a>
+
+        <a href="services.html#events" class="create-card">
+            <h3 class="card-title">Events</h3>
+            <p class="card-desc">Moments worth remembering.</p>
+        </a>
+
+        <a href="services.html#product" class="create-card">
+            <h3 class="card-title">Product</h3>
+            <p class="card-desc">Detail, texture and desire.</p>
+        </a>
+
+        <a href="services.html#hospitality" class="create-card">
+            <h3 class="card-title">Real Estate / Hospitality</h3>
+            <p class="card-desc">Spaces designed to be experienced.</p>
+        </a>
+    </div>
+</section>
+
+<!-- OUR WORKFLOW SECTION -->
+<section class="about-workflow">
+    <div class="workflow-intro">
+        <span class="workflow-eyebrow">OUR WORKFLOW</span>
+        <h2 class="workflow-headline">From the first idea<br>to the final frame.</h2>
+        <p class="workflow-subtext">Every project moves through a carefully connected process — from developing the first idea to delivering the finished film.</p>
+    </div>
+
+    <div class="workflow-scroll-wrap">
+        <div class="timeline-canvas">
+            <!-- Central Horizontal Axis Line with Arrow -->
+            <div class="timeline-axis-line"></div>
+            <svg class="timeline-axis-arrow" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 1L12 6L0 11V1Z" fill="#E9C7AF"/>
+            </svg>
+
+            <!-- Stage Titles Bar -->
+            <div class="timeline-stages-bar">
+                <div class="stage-title stage-title-pre">PRE-PRODUCTION</div>
+                <div class="stage-title stage-title-prod">PRODUCTION</div>
+                <div class="stage-title stage-title-post">POST-PRODUCTION</div>
+            </div>
+
+            <!-- Staggered Timeline Nodes Grid -->
+            <div class="timeline-stages-grid">
+                <!-- PRE-PRODUCTION (7 Columns) -->
+                <div class="stage-group stage-pre">
+                    <!-- Col 1: Concept Development (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Concept Development</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 50px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 2: Scriptwriting & Storyboarding (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 70px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Scriptwriting &amp; Storyboarding</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 3: Visual Direction (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Visual Direction</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 100px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 4: Casting (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 45px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Casting</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 5: Location & Production Planning (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Location &amp; Production Planning</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 60px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 6: Budgeting & Scheduling (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 90px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Budgeting &amp; Scheduling</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 7: Crew & Equipment Planning (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Crew &amp; Equipment Planning</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 110px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTION (8 Columns) -->
+                <div class="stage-group stage-prod">
+                    <!-- Col 8: Direction (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 50px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Direction</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 9: Cinematography (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Cinematography</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 80px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 10: Lighting (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 95px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Lighting</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 11: Sound Recording (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Sound Recording</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 50px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 12: Set Management (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 65px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Set Management</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 13: Production Management (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Production Management</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 105px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 14: Quality Control (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 85px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Quality Control</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 15: Drone & Specialised Shooting (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Drone &amp; Specialised Shooting</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 65px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+                </div>
+
+                <!-- POST-PRODUCTION (7 Columns) -->
+                <div class="stage-group stage-post">
+                    <!-- Col 16: Editing (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Editing</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 60px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 17: Colour Correction & Grading (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 95px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Colour Correction &amp; Grading</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 18: VFX & Motion Graphics (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">VFX &amp; Motion Graphics</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 110px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 19: VO & Narration (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 50px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">VO &amp; Narration</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 20: Sound Design & Mixing (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Sound Design &amp; Mixing</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 75px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+
+                    <!-- Col 21: Music Selection & Licensing (Bottom) -->
+                    <div class="timeline-col">
+                        <div class="col-upper"></div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower">
+                            <div class="node-stem" style="height: 90px;"></div>
+                            <div class="node-dot"></div>
+                            <span class="node-label">Music Selection &amp; Licensing</span>
+                        </div>
+                    </div>
+
+                    <!-- Col 22: Final Output & Mastering (Top) -->
+                    <div class="timeline-col">
+                        <div class="col-upper">
+                            <span class="node-label">Final Output &amp; Mastering</span>
+                            <div class="node-dot"></div>
+                            <div class="node-stem" style="height: 115px;"></div>
+                        </div>
+                        <div class="col-center"><div class="node-axis-dot"></div></div>
+                        <div class="col-lower"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="who-section">
-    <div class="container">
-        <div class="who-grid">
-            <div class="section-label">
-                WHO WE ARE
-            </div>
-            <div class="who-content">
-                <h2>
-                    Built around the story.
-                </h2>
-                <p>
-                    Montage Studios is a visual production studio focused on
-                    cinematic storytelling and thoughtful image-making.
-                </p>
-                <p>
-                    We work across music, brands, fashion, commercial,
-                    corporate, product, events and spaces — bringing together
-                    direction, cinematography and post-production to create
-                    visual work with a clear point of view.
-                </p>
-            </div>
-        </div>
+<!-- OUR COMMITMENT SECTION -->
+<section class="about-commitment">
+    <div class="commitment-eyebrow">
+        OUR COMMITMENT
     </div>
-</section>
-
-<section class="create-section">
-    <div class="container">
-        <div class="create-heading">
-            <div class="section-label">
-                WHAT WE CREATE
-            </div>
-            <div>
-                <h2>
-                    Different formats.<br>
-                    One visual language.
-                </h2>
-                <p>
-                    From performance-driven films to commercial campaigns,
-                    we create visual work shaped around the story, audience
-                    and purpose behind every project.
-                </p>
-            </div>
-        </div>
-
-        <div class="create-list">
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Music Videos</div>
-                    <div class="create-description">Performance, atmosphere and story.</div>
-                </div>
-            </a>
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Brand Films</div>
-                    <div class="create-description">Stories built around the brand.</div>
-                </div>
-            </a>
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Fashion</div>
-                    <div class="create-description">Editorials, campaigns and visual identity.</div>
-                </div>
-            </a>
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Commercial</div>
-                    <div class="create-description">Products turned into visual experiences.</div>
-                </div>
-            </a>
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Corporate</div>
-                    <div class="create-description">People, purpose and the business behind it.</div>
-                </div>
-            </a>
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Events</div>
-                    <div class="create-description">Moments worth remembering.</div>
-                </div>
-            </a>
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Product</div>
-                    <div class="create-description">Detail, texture and desire.</div>
-                </div>
-            </a>
-            <a href="work.html" class="create-item">
-                <div>
-                    <div class="create-title">Real Estate / Hospitality</div>
-                    <div class="create-description">Spaces designed to be experienced.</div>
-                </div>
-            </a>
-        </div>
-    </div>
-</section>
-
-<section class="workflow-section">
-    <div class="container">
-        <div class="workflow-intro">
-            <div class="section-label">
-                OUR WORKFLOW
-            </div>
-            <h2>
-                From the first idea<br>
-                to the final frame.
-            </h2>
-            <p>
-                Every project moves through a carefully connected process —
-                from developing the first idea to delivering the finished film.
-            </p>
-        </div>
-
-        <div class="workflow-timeline">
-            <div class="workflow-line"></div>
-
-            <!-- PRE-PRODUCTION -->
-            <div class="workflow-phase phase-pre">
-                <div class="phase-title">PRE-PRODUCTION</div>
-                <div class="workflow-items">
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Concept Development</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Scriptwriting &amp; Storyboarding</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Visual Direction</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Casting</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Location &amp; Production Planning</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Budgeting &amp; Scheduling</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Crew &amp; Equipment Planning</h3></div>
-                </div>
-            </div>
-
-            <!-- PRODUCTION -->
-            <div class="workflow-phase phase-production">
-                <div class="phase-title">PRODUCTION</div>
-                <div class="workflow-items">
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Direction</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Cinematography</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Lighting</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Sound Recording</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Set Management</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Production Management</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Quality Control</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Drone &amp; Specialised Shooting</h3></div>
-                </div>
-            </div>
-
-            <!-- POST-PRODUCTION -->
-            <div class="workflow-phase phase-post">
-                <div class="phase-title">POST-PRODUCTION</div>
-                <div class="workflow-items">
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Editing</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Colour Correction &amp; Grading</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>VFX &amp; Motion Graphics</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>VO &amp; Narration</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Sound Design &amp; Mixing</h3></div>
-                    <div class="workflow-item item-bottom"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Music Selection &amp; Licensing</h3></div>
-                    <div class="workflow-item item-top"><span class="workflow-dot"></span><div class="workflow-branch"></div><h3>Final Output &amp; Mastering</h3></div>
-                </div>
-            </div>
-
-            <div class="workflow-end"><span></span></div>
-        </div>
-    </div>
-</section>
-
-<section class="commitment-section">
-    <div class="container">
-        <div class="commitment-grid">
-            <div class="section-label">
-                OUR COMMITMENT
-            </div>
-            <div>
-                <div class="commitment-statement">
-                    Every frame should<br>
-                    have a reason to exist.
-                </div>
-                <div class="commitment-copy">
-                    <p>
-                        We believe good production isn't about making
-                        something look expensive. It's about making it
-                        feel intentional.
-                    </p>
-                    <p>
-                        From the first conversation to the final export,
-                        we care about the details — the story, the image,
-                        the pacing, the performance and the experience
-                        the audience takes away.
-                    </p>
-                    <p>
-                        Our commitment is simple: to approach every project
-                        with the same attention to craft, regardless of its scale.
-                    </p>
-                </div>
-            </div>
-        </div>
+    <div class="commitment-content">
+        <h2 class="commitment-headline">
+            Every frame should<br>have a reason to exist.
+        </h2>
+        <p class="commitment-text">
+            We believe good production isn't about making something look expensive. It's about making it feel intentional.
+        </p>
+        <p class="commitment-text">
+            From the first conversation to the final export, we care about the details — the story, the image, the pacing, the performance and the experience the audience takes away.
+        </p>
+        <p class="commitment-text">
+            Our commitment is simple: to approach every project with the same attention to craft, regardless of its scale.
+        </p>
     </div>
 </section>
 
@@ -929,7 +1424,7 @@ a {
     <div class="container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
-                Montage<sup>®</sup>
+                RED SWITCH<sup>®</sup>
             </div>
             <p class="footer-statement">
                 Cinematic storytelling for modern brands.
@@ -942,28 +1437,17 @@ a {
             <a href="contact.html">Contact</a>
         </div>
         <div class="footer-social">
-            <a href="https://www-fallback.instagram.com/montagestudios_official/" target="_blank" rel="noopener">Instagram</a>
-            <a href="mailto:themontagestudios@gmail.com">Email</a>
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:create@redswitchstudios.com">Email</a>
             <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
         </div>
     </div>
     <div class="container footer-bottom">
-        <p>© 2026 Montage Studios</p>
+        <p>© 2026 RED SWITCH</p>
     </div>
 </footer>
 
-<script>
-const cursor = document.querySelector('.custom-cursor');
-document.addEventListener('mousemove', (e) => {
-    cursor.style.left = e.clientX + 'px';
-    cursor.style.top = e.clientY + 'px';
-});
-const hoverElements = document.querySelectorAll('a, button, .create-item, .about-hero-video video');
-hoverElements.forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.classList.add('active'); });
-    el.addEventListener('mouseleave', () => { cursor.classList.remove('active'); });
-});
-</script>
+
 
 </body>
 </html>
