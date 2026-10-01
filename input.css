@@ -210,6 +210,12 @@ body::before {
   box-shadow: 0 0 8px #640508;
 }
 
+.rec-dot {
+  color: #ff0033;
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
 
 /* Layered Visual Accents */
 .layered-bounding-box {

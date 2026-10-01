@@ -730,6 +730,12 @@ transform: translateX(-50%);
     box-shadow: 0 0 8px var(--color-accent-red);
 }
 
+.rec-dot {
+    color: #ff0033;
+    display: inline-block;
+    animation: pulse 1.5s infinite;
+}
+
 .card-badge {
     display: inline-flex;
     align-items: center;
@@ -1187,8 +1193,6 @@ RED SWITCH<sup>®</sup>
 
 <div class="hero-content">
 
-<div class="editorial-kicker"><span class="tech-stamp-dot"></span> EST. 2026 // VISUAL SYSTEMS // CULTURAL CONNECTORS</div>
-
 <h1 class="hero-split-title">
     <span class="title-cream">RED SWITCH</span>
     <span class="title-accent">STUDIOS</span>
@@ -1200,7 +1204,7 @@ RED SWITCH<sup>®</sup>
 
 <div style="margin-top: 36px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
     <a href="work.html" class="book-btn" style="display:inline-block; padding:16px 34px; font-size:11px;">View Portfolio</a>
-    <div class="tech-stamp"><span class="tech-stamp-dot"></span> REC &#9679; [00:24:18:02] // 2.39:1 // 4K 24FPS</div>
+    <div class="tech-stamp"><span class="tech-stamp-dot"></span> <span id="hero-timecode">REC <span class="rec-dot">&#9679;</span> [00:00:00:00] // 2.39:1 // 4K 24FPS</span></div>
 </div>
 
 </div>
@@ -1470,6 +1474,19 @@ currentSlide=(currentSlide+1)%slides.length;
 slides[currentSlide].classList.add('active');
 
 },3000);
+
+/* DYNAMIC REAL-TIME TIMECODE */
+function updateLiveTimecode() {
+    const el = document.getElementById('hero-timecode');
+    if (!el) return;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    el.innerHTML = `REC <span class="rec-dot">●</span> [00:${hh}:${mm}:${ss}] // 2.39:1 // 4K 24FPS`;
+}
+setInterval(updateLiveTimecode, 1000);
+updateLiveTimecode();
 
 </script>
 
