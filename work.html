@@ -327,8 +327,25 @@ body, p, span, a, button,
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+@media(max-width: 1024px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media(max-width: 680px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
 }
 
 .project-card {
@@ -357,6 +374,8 @@ body, p, span, a, button,
     height: 100%;
     object-fit: cover;
     transition: transform .6s ease;
+    filter: none !important;
+    opacity: 1 !important;
 }
 
 .project-card:hover img {
@@ -811,6 +830,90 @@ Noir Coffee
 
 <p class="project-description">
 Social-first cinematic campaign optimized for modern reel retention.
+</p>
+
+<div class="project-link">
+Play Film
+</div>
+
+</div>
+
+</div>
+
+<div class="project-card" data-video-type="local" data-video-src="assets/videos/product2.mp4" data-category="product commercial luxury">
+
+<img loading="lazy" src="assets/images/product.jpg" alt="Vanta Goods Minimal Product Commercial">
+
+<div class="project-overlay"></div>
+
+<div class="project-content">
+
+<div class="project-category">
+Product / Commercial
+</div>
+
+<h2 class="project-title">
+Vanta Goods
+</h2>
+
+<p class="project-description">
+Minimal product storytelling crafted with precision, texture, and cinematic details
+</p>
+
+<div class="project-link">
+Play Film
+</div>
+
+</div>
+
+</div>
+
+<div class="project-card" data-video-type="local" data-video-src="assets/videos/saree2.mp4" data-category="saree fashion luxury commercial">
+
+<img loading="lazy" src="assets/images/saree.jpg" alt="Aavira Silks Contemporary Saree Campaign">
+
+<div class="project-overlay"></div>
+
+<div class="project-content">
+
+<div class="project-category">
+Saree / Campaign
+</div>
+
+<h2 class="project-title">
+Aavira Silks
+</h2>
+
+<p class="project-description">
+Heritage woven into contemporary visual storytelling for modern Indian elegance
+</p>
+
+<div class="project-link">
+Play Film
+</div>
+
+</div>
+
+</div>
+
+<div class="project-card" data-video-type="local" data-video-src="assets/videos/luxury2.mp4" data-category="luxury commercial fashion">
+
+<img loading="lazy" src="assets/images/luxury.jpg" alt="Maison Veyra Refined Luxury Campaign">
+
+<div class="project-overlay"></div>
+
+<div class="project-content">
+
+<div class="project-category">
+Luxury / Campaign
+</div>
+
+<h2 class="project-title">
+Maison Veyra
+</h2>
+
+<p class="project-description">
+Editorial aesthetic meeting high-end cinematic direction for timeless luxury brands
 </p>
 
 <div class="project-link">
