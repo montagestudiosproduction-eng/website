@@ -41,14 +41,14 @@
     overflow: visible;
     transform-origin: 2px 2px;
     transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.18s ease;
-    filter: drop-shadow(0 0 4px rgba(255, 0, 51, 0.65)) drop-shadow(0 2px 8px rgba(100, 5, 8, 0.35));
+    filter: drop-shadow(0 0 4px rgba(255, 0, 51, 0.65)) drop-shadow(0 2px 8px rgba(220, 9, 21, 0.35));
   }
 
   /* Hover Scale-up Animation on Links & Interactive Elements */
   .custom-cursor.active .cursor-svg,
   .custom-cursor.cursor-hover .cursor-svg {
     transform: scale(1.12);
-    filter: drop-shadow(0 0 6px rgba(255, 0, 51, 0.8)) drop-shadow(0 2px 12px rgba(100, 5, 8, 0.45));
+    filter: drop-shadow(0 0 6px rgba(255, 0, 51, 0.8)) drop-shadow(0 2px 12px rgba(220, 9, 21, 0.45));
   }
 
   /* Refined Ambient Red Glow (No Dark Blending Mud) */
@@ -59,7 +59,7 @@
     width: 180px;
     height: 180px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 0, 51, 0.12) 0%, rgba(100, 5, 8, 0.05) 45%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 0, 51, 0.12) 0%, rgba(220, 9, 21, 0.05) 45%, transparent 70%);
     filter: blur(14px);
     -webkit-filter: blur(14px);
     pointer-events: none !important;
@@ -78,7 +78,7 @@
   .cursor-ambient-glow.active {
     width: 220px;
     height: 220px;
-    background: radial-gradient(circle, rgba(255, 0, 51, 0.18) 0%, rgba(100, 5, 8, 0.08) 50%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 0, 51, 0.18) 0%, rgba(220, 9, 21, 0.08) 50%, transparent 70%);
   }
 
   /* Refined Red Border & Soft Shadow on Cards, Buttons, and Containers */
@@ -95,14 +95,14 @@
   .metric-card:hover,
   .team-card:hover,
   .layered-bounding-box:hover {
-    border-color: #640508 !important;
-    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.12) !important;
+    border-color: #DC0915 !important;
+    box-shadow: 0 12px 30px rgba(220, 9, 21, 0.12) !important;
   }
 
   .book-btn:hover,
   .submit-btn:hover {
-    box-shadow: 0 8px 24px rgba(100, 5, 8, 0.28), 0 0 14px rgba(255, 0, 51, 0.22) !important;
-    border-color: #640508 !important;
+    box-shadow: 0 8px 24px rgba(220, 9, 21, 0.28), 0 0 14px rgba(255, 0, 51, 0.22) !important;
+    border-color: #DC0915 !important;
   }
 }
 

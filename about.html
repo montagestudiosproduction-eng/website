@@ -40,13 +40,13 @@
     --bg-main: #FFFFFF;
     --bg-surface: #FAF6F3;
     --bg-cream: #E9C7AF;
-    --color-accent-red: #640508;
-    --color-accent-hover: #470305;
+    --color-accent-red: #DC0915;
+    --color-accent-hover: #B00711;
     --color-cream: #E9C7AF;
     --color-cream-muted: rgba(0, 0, 0, 0.65);
     --border-subtle: rgba(0, 0, 0, 0.1);
-    --border-red: rgba(100, 5, 8, 0.28);
-    --divider-dotted: rgba(100, 5, 8, 0.25);
+    --border-red: rgba(220, 9, 21, 0.28);
+    --divider-dotted: rgba(220, 9, 21, 0.25);
     --font-heading: 'Cinzel', serif;
     --font-serif: 'Cinzel', serif;
     --font-body: 'Inter', sans-serif;
@@ -193,14 +193,14 @@ a {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #640508;
+    color: #DC0915;
 }
 
 .book-btn {
     padding: 12px 26px;
     border-radius: 999px;
-    border: 1px solid #640508;
-    background: #640508;
+    border: 1px solid #DC0915;
+    background: #DC0915;
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
@@ -210,11 +210,11 @@ a {
 }
 
 .book-btn:hover {
-    background: #470305;
-    border-color: #470305;
+    background: #B00711;
+    border-color: #B00711;
     color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(100, 5, 8, 0.28);
+    box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28);
 }
 
 
@@ -339,7 +339,7 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #640508;
+    color: #DC0915;
     opacity: 1;
     text-transform: uppercase;
 }
@@ -399,7 +399,7 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #640508;
+    color: #DC0915;
     opacity: 1;
     text-transform: uppercase;
 }
@@ -440,7 +440,7 @@ a {
 
 .create-card {
     background: rgba(233, 199, 175, 0.22);
-    border: 1px solid rgba(100, 5, 8, 0.18);
+    border: 1px solid rgba(220, 9, 21, 0.18);
     border-radius: 4px;
     padding: 2.5rem 1.8rem;
     min-height: 220px;
@@ -452,10 +452,10 @@ a {
 }
 
 .create-card:hover {
-    border-color: #640508;
+    border-color: #DC0915;
     background: rgba(233, 199, 175, 0.34);
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.12);
+    box-shadow: 0 12px 30px rgba(220, 9, 21, 0.12);
 }
 
 .create-card .card-title {
@@ -469,7 +469,7 @@ a {
 }
 
 .create-card:hover .card-title {
-    color: #640508;
+    color: #DC0915;
 }
 
 .create-card .card-desc {
@@ -491,8 +491,8 @@ a {
     padding: 8rem max(2rem, calc((100% - 1360px) / 2)) 10rem;
     position: relative;
     background: rgba(233, 199, 175, 0.22);
-    border-top: 1px solid rgba(100, 5, 8, 0.12);
-    border-bottom: 1px solid rgba(100, 5, 8, 0.12);
+    border-top: 1px solid rgba(220, 9, 21, 0.12);
+    border-bottom: 1px solid rgba(220, 9, 21, 0.12);
 }
 
 .workflow-intro {
@@ -505,7 +505,7 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #640508;
+    color: #DC0915;
     opacity: 1;
     text-transform: uppercase;
     margin-bottom: 1.5rem;
@@ -550,12 +550,12 @@ a {
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar-thumb {
-    background: rgba(100, 5, 8, 0.35);
+    background: rgba(220, 9, 21, 0.35);
     border-radius: 3px;
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar-thumb:hover {
-    background: #640508;
+    background: #DC0915;
 }
 
 .timeline-canvas {
@@ -570,7 +570,7 @@ a {
     gap: 3rem;
     margin-bottom: 2.5rem;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(100, 5, 8, 0.22);
+    border-bottom: 1px solid rgba(220, 9, 21, 0.22);
 }
 
 .stage-title {
@@ -588,7 +588,7 @@ a {
 
 .timeline-stages-bar .stage-title-pre,
 .timeline-stages-bar .stage-title-prod {
-    border-right: 1px solid rgba(100, 5, 8, 0.22);
+    border-right: 1px solid rgba(220, 9, 21, 0.22);
     padding-right: 1.5rem;
 }
 
@@ -606,7 +606,7 @@ a {
     left: 0;
     right: 14px;
     height: 1.5px;
-    background: #640508;
+    background: #DC0915;
     z-index: 1;
     pointer-events: none;
 }
@@ -629,13 +629,13 @@ a {
 
 .stage-group.stage-pre {
     grid-template-columns: repeat(7, 1fr);
-    border-right: 1px solid rgba(100, 5, 8, 0.18);
+    border-right: 1px solid rgba(220, 9, 21, 0.18);
     padding-right: 1.5rem;
 }
 
 .stage-group.stage-prod {
     grid-template-columns: repeat(8, 1fr);
-    border-right: 1px solid rgba(100, 5, 8, 0.18);
+    border-right: 1px solid rgba(220, 9, 21, 0.18);
     padding-right: 1.5rem;
 }
 
@@ -684,7 +684,7 @@ a {
 .node-axis-dot {
     width: 6px;
     height: 6px;
-    background: #640508;
+    background: #DC0915;
     border-radius: 50%;
     position: absolute;
     top: -2.5px;
@@ -728,23 +728,23 @@ a {
 }
 
 .timeline-col:hover .node-dot {
-    background: #640508;
-    box-shadow: 0 0 8px rgba(100, 5, 8, 0.45);
+    background: #DC0915;
+    box-shadow: 0 0 8px rgba(220, 9, 21, 0.45);
     transform: scale(1.3);
 }
 
 .timeline-col:hover .node-axis-dot {
     background: #000000;
-    box-shadow: 0 0 8px rgba(100, 5, 8, 0.45);
+    box-shadow: 0 0 8px rgba(220, 9, 21, 0.45);
     transform: translateX(-50%) scale(1.3);
 }
 
 .timeline-col:hover .node-stem {
-    background: #640508;
+    background: #DC0915;
 }
 
 .timeline-col:hover .node-label {
-    color: #640508;
+    color: #DC0915;
     font-weight: 600;
 }
 
@@ -770,7 +770,7 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #640508;
+    color: #DC0915;
     opacity: 1;
     text-transform: uppercase;
 }
@@ -876,7 +876,7 @@ a {
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #640508;
+    color: #DC0915;
 }
 
 .footer-bottom {
@@ -1187,7 +1187,7 @@ a {
             <!-- Central Horizontal Axis Line with Arrow -->
             <div class="timeline-axis-line"></div>
             <svg class="timeline-axis-arrow" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 1L12 6L0 11V1Z" fill="#640508"/>
+                <path d="M0 1L12 6L0 11V1Z" fill="#DC0915"/>
             </svg>
 
             <!-- Stage Titles Bar -->

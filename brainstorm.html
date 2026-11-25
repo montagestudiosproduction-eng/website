@@ -20,8 +20,8 @@
 :root {
     --bg-main: #FFFFFF;
     --bg-cream: #E9C7AF;
-    --color-accent-red: #640508;
-    --color-accent-hover: #470305;
+    --color-accent-red: #DC0915;
+    --color-accent-hover: #B00711;
     --color-cream: #E9C7AF;
     --color-cream-muted: rgba(0, 0, 0, 0.65);
     --border-subtle: rgba(0, 0, 0, 0.1);
@@ -65,9 +65,9 @@ a { text-decoration:none; color:inherit; }
 .logo:hover { opacity: 0.8; }
 .nav-right { display: flex; align-items: center; gap: 32px; }
 .nav-links { display: flex; gap: 36px; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #000000; }
-.nav-links a:hover, .nav-links a.active { color: #640508; }
-.book-btn { padding: 12px 26px; border-radius: 999px; border: 1px solid #640508; background: #640508; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #FFFFFF; transition: all .35s ease; }
-.book-btn:hover { background: #470305; border-color: #470305; color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(100, 5, 8, 0.28); }
+.nav-links a:hover, .nav-links a.active { color: #DC0915; }
+.book-btn { padding: 12px 26px; border-radius: 999px; border: 1px solid #DC0915; background: #DC0915; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #FFFFFF; transition: all .35s ease; }
+.book-btn:hover { background: #B00711; border-color: #B00711; color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28); }
 
 /* WIZARD STYLES */
 .wizard-section { padding: 160px 0 100px; min-height: 100vh; display: flex; flex-direction: column; background: #FFFFFF; }
@@ -85,33 +85,33 @@ a { text-decoration:none; color:inherit; }
 
 /* Selection Cards */
 .options-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 40px; }
-.option-card { padding: 24px; border: 1px solid rgba(100, 5, 8, 0.18); border-radius: 16px; background: rgba(233, 199, 175, 0.22); cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: space-between; }
-.option-card:hover { border-color: #640508; background: rgba(233, 199, 175, 0.36); box-shadow: 0 12px 30px rgba(100, 5, 8, 0.12); }
-.option-card.selected { border-color: #640508; background: #640508; }
+.option-card { padding: 24px; border: 1px solid rgba(220, 9, 21, 0.18); border-radius: 16px; background: rgba(233, 199, 175, 0.22); cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: space-between; }
+.option-card:hover { border-color: #DC0915; background: rgba(233, 199, 175, 0.36); box-shadow: 0 12px 30px rgba(220, 9, 21, 0.12); }
+.option-card.selected { border-color: #DC0915; background: #DC0915; }
 .option-card span { font-size: 14px; font-weight: 500; letter-spacing: 0.05em; color: #000000; }
 .option-card.selected span { color: #FFFFFF; }
 
 /* Text Inputs */
 input[type="text"], input[type="email"], input[type="date"], textarea { width: 100%; padding: 20px 24px; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 12px; background: #FFFFFF; color: #000000; font-size: 15px; transition: border-color 0.3s ease; margin-bottom: 24px; font-family: 'Inter', sans-serif; }
-input:focus, textarea:focus { outline: none; border-color: #640508; box-shadow: 0 0 0 3px rgba(100, 5, 8, 0.1); }
+input:focus, textarea:focus { outline: none; border-color: #DC0915; box-shadow: 0 0 0 3px rgba(220, 9, 21, 0.1); }
 input::placeholder, textarea::placeholder { color: rgba(0, 0, 0, 0.42); }
 textarea { min-height: 160px; resize: vertical; }
 
-.reference-block { background: rgba(233, 199, 175, 0.2); padding: 24px; border-radius: 12px; border: 1px solid rgba(100, 5, 8, 0.16); margin-bottom: 16px; }
+.reference-block { background: rgba(233, 199, 175, 0.2); padding: 24px; border-radius: 12px; border: 1px solid rgba(220, 9, 21, 0.16); margin-bottom: 16px; }
 
 /* Navigation */
 .wizard-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
 .btn-nav { padding: 16px 32px; border-radius: 999px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all 0.3s ease; border: none; font-family: 'Inter', sans-serif; }
 .btn-back { background: transparent; color: rgba(0, 0, 0, 0.65); border: 1px solid rgba(0, 0, 0, 0.2); }
 .btn-back:hover { color: #000000; border-color: #000000; }
-.btn-next { background: #640508; color: #FFFFFF; }
-.btn-next:hover { background: #470305; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(100, 5, 8, 0.28); }
+.btn-next { background: #DC0915; color: #FFFFFF; }
+.btn-next:hover { background: #B00711; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28); }
 
 .progress-indicator { font-size: 12px; letter-spacing: 0.2em; color: rgba(0, 0, 0, 0.6); font-weight: 500; text-align: center; }
 
 /* Review Screen */
-.review-section { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px dashed rgba(100, 5, 8, 0.22); }
-.review-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: #640508; font-weight: 700; margin-bottom: 8px; }
+.review-section { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px dashed rgba(220, 9, 21, 0.22); }
+.review-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: #DC0915; font-weight: 700; margin-bottom: 8px; }
 .review-value { font-size: 16px; line-height: 1.6; color: #000000; }
 
 @media(max-width:768px){
@@ -231,7 +231,7 @@ textarea { min-height: 160px; resize: vertical; }
                 </div>
             </div>
             
-            <button class="btn-nav" style="background:rgba(233,199,175,0.35); color:#000000; border:1px solid rgba(100,5,8,0.22);" onclick="addReference()">+ ADD ANOTHER REFERENCE</button>
+            <button class="btn-nav" style="background:rgba(233,199,175,0.35); color:#000000; border:1px solid rgba(220, 9, 21,0.22);" onclick="addReference()">+ ADD ANOTHER REFERENCE</button>
         </div>
 
         <!-- STEP 5: DELIVERABLES -->
@@ -321,7 +321,7 @@ textarea { min-height: 160px; resize: vertical; }
             <h2 class="wizard-title">YOUR PROJECT DIRECTION</h2>
             <p class="wizard-subtitle">Review your brief below before generating the PDF and sending to RED SWITCH.</p>
             
-            <div id="review-content" style="background: rgba(233,199,175,0.22); padding: 40px; border-radius: 16px; border: 1px solid rgba(100,5,8,0.18);">
+            <div id="review-content" style="background: rgba(233,199,175,0.22); padding: 40px; border-radius: 16px; border: 1px solid rgba(220, 9, 21,0.18);">
                 <!-- Injected via JS -->
             </div>
         </div>

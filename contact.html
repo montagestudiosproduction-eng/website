@@ -55,12 +55,12 @@
     --bg-main: #FFFFFF;
     --bg-surface: #FAF6F3;
     --bg-cream: #E9C7AF;
-    --color-accent-red: #640508;
-    --color-accent-hover: #470305;
+    --color-accent-red: #DC0915;
+    --color-accent-hover: #B00711;
     --color-cream: #E9C7AF;
     --color-cream-muted: rgba(0, 0, 0, 0.65);
     --border-subtle: rgba(0, 0, 0, 0.1);
-    --border-red: rgba(100, 5, 8, 0.28);
+    --border-red: rgba(220, 9, 21, 0.28);
     --font-heading: 'Cinzel', serif;
     --font-serif: 'Cinzel', serif;
     --font-body: 'Inter', sans-serif;
@@ -209,14 +209,14 @@ a {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #640508;
+    color: #DC0915;
 }
 
 .book-btn {
     padding: 12px 26px;
     border-radius: 999px;
-    border: 1px solid #640508;
-    background: #640508;
+    border: 1px solid #DC0915;
+    background: #DC0915;
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
@@ -226,11 +226,11 @@ a {
 }
 
 .book-btn:hover {
-    background: #470305;
-    border-color: #470305;
+    background: #B00711;
+    border-color: #B00711;
     color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(100, 5, 8, 0.28);
+    box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28);
 }
 
 /* =========================================================
@@ -247,7 +247,7 @@ a {
     font-size: 11px;
     letter-spacing: .45em;
     text-transform: uppercase;
-    color: #640508;
+    color: #DC0915;
     font-weight: 600;
 }
 
@@ -291,7 +291,7 @@ a {
 
 .contact-card {
     padding: 48px;
-    border: 1px solid rgba(100, 5, 8, 0.18);
+    border: 1px solid rgba(220, 9, 21, 0.18);
     border-radius: 24px;
     background: rgba(233, 199, 175, 0.22);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
@@ -299,8 +299,8 @@ a {
 }
 
 .contact-card:hover {
-    border-color: #640508;
-    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.12);
+    border-color: #DC0915;
+    box-shadow: 0 12px 30px rgba(220, 9, 21, 0.12);
 }
 
 .contact-card h2 {
@@ -341,7 +341,7 @@ a {
 }
 
 .contact-links a:hover {
-    color: #640508;
+    color: #DC0915;
     opacity: 1;
     transform: translateX(4px);
 }
@@ -368,9 +368,9 @@ textarea {
 
 input:focus,
 textarea:focus {
-    border-color: #640508;
+    border-color: #DC0915;
     background: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(100, 5, 8, 0.1);
+    box-shadow: 0 0 0 3px rgba(220, 9, 21, 0.1);
 }
 
 input::placeholder,
@@ -393,9 +393,9 @@ textarea {
 .submit-btn {
     width: 100%;
     padding: 18px;
-    border: 1px solid #640508;
+    border: 1px solid #DC0915;
     border-radius: 999px;
-    background: #640508;
+    background: #DC0915;
     color: #FFFFFF;
     font-family: var(--font-heading);
     font-size: 11px;
@@ -404,15 +404,15 @@ textarea {
     cursor: pointer;
     transition: all .35s ease;
     font-weight: 700;
-    box-shadow: 0 8px 22px rgba(100, 5, 8, 0.22);
+    box-shadow: 0 8px 22px rgba(220, 9, 21, 0.22);
 }
 
 .submit-btn:hover {
-    background: #470305;
-    border-color: #470305;
+    background: #B00711;
+    border-color: #B00711;
     color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(100, 5, 8, 0.32);
+    box-shadow: 0 12px 28px rgba(220, 9, 21, 0.32);
 }
 
 /* =========================================================
@@ -485,7 +485,7 @@ textarea {
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #640508;
+    color: #DC0915;
 }
 
 .footer-bottom {
@@ -779,9 +779,9 @@ if (projectForm) {
 
         if (!name || !email || !message) {
             formStatus.style.display = 'block';
-            formStatus.style.color = '#640508';
-            formStatus.style.border = '1px solid rgba(100, 5, 8, 0.35)';
-            formStatus.style.background = 'rgba(100, 5, 8, 0.08)';
+            formStatus.style.color = '#DC0915';
+            formStatus.style.border = '1px solid rgba(220, 9, 21, 0.35)';
+            formStatus.style.background = 'rgba(220, 9, 21, 0.08)';
             formStatus.textContent = 'Please fill out all fields before submitting.';
             return;
         }
@@ -789,7 +789,7 @@ if (projectForm) {
         // Display editorial confirmation status
         formStatus.style.display = 'block';
         formStatus.style.color = '#000000';
-        formStatus.style.border = '1px solid rgba(100, 5, 8, 0.35)';
+        formStatus.style.border = '1px solid rgba(220, 9, 21, 0.35)';
         formStatus.style.background = 'rgba(233, 199, 175, 0.35)';
         formStatus.textContent = `Thank you, ${name}. Your inquiry has been prepared. Opening your email client to connect with RED SWITCH...`;
 
