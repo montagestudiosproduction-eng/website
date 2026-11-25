@@ -69,6 +69,16 @@
   --font-serif: 'Cinzel', serif;
   --font-body: 'Inter', sans-serif;
 }
+.brand-wordmark, .brand-red {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+}
+.brand-red {
+  color: #DC0915 !important;
+}
 .book-btn {
   background: #DC0915 !important;
   color: #FFFFFF !important;

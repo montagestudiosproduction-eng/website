@@ -24,6 +24,17 @@
 }
 
 /* RED SWITCH CTA Styles */
+.brand-wordmark,
+.brand-red {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+}
+.brand-red {
+  color: #DC0915 !important;
+}
 .book-btn { background: #DC0915 !important; color: #FFFFFF !important; border-color: #DC0915 !important; font-weight: 600; }
 .book-btn:hover { background: #B00711 !important; border-color: #B00711 !important; color: #FFFFFF !important; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28) !important; }
 .submit-btn { background: #DC0915 !important; color: #FFFFFF !important; border-color: #DC0915 !important; font-weight: 600 !important; }
