@@ -123,16 +123,115 @@ body {
   width: 100%;
   overflow: hidden;
 }
-.loader-logo-wrapper {
-  text-align: center;
+.orbital-loader-stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.loader-logo-img {
-  width: auto;
-  height: clamp(130px, 20vh, 200px);
+.switch-aura {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 9, 21, 0.65) 0%, rgba(220, 9, 21, 0.25) 50%, transparent 72%);
+  filter: blur(24px);
+  -webkit-filter: blur(24px);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  z-index: 1;
+}
+.switch-aura.pulse {
+  animation: switchAuraPulse 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes switchAuraPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  35% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+.loader-switch-wrap {
+  position: relative;
+  width: 92px;
+  height: 175px;
+  z-index: 2;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.12));
+}
+.loader-plate-img, .loader-lever-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
-  margin: 0 auto 2rem auto;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.14));
+  pointer-events: none;
+  user-select: none;
+}
+.loader-lever-img {
+  transform-origin: 52% 51%;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.loader-lever-img.is-up {
+  transform: rotate(-42deg) translate(-1px, -10px);
+}
+.loader-lever-img.is-down {
+  transform: rotate(0deg) translate(0, 0);
+}
+.orbital-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 280px;
+  height: 280px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.orbital-track {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.08);
+  stroke-width: 3;
+}
+.orbital-trail {
+  fill: none;
+  stroke: #DC0915;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 791.68;
+  stroke-dashoffset: 791.68;
+  transform: rotate(-90deg);
+  transform-origin: 140px 140px;
+  filter: drop-shadow(0 0 8px rgba(220, 9, 21, 0.6));
+  will-change: stroke-dashoffset;
+}
+.orbital-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 75px;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: 18px 3px;
+  transform: translate3d(122px, 11px, 0);
+  will-change: transform;
+}
+.orbital-hand-img {
+  width: 56px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.35));
 }
 .nav-logo-icon {
   height: 30px;
@@ -172,64 +271,6 @@ body {
 }
 .footer-bottom p {
   color: rgba(0, 0, 0, 0.55);
-}
-.glitch-loader-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.glitch-bar-outer {
-  position: relative;
-  width: clamp(260px, 40vw, 380px);
-  height: 18px;
-  background: #FFFFFF;
-  border: 1.5px solid #DC0915;
-  padding: 2px;
-  margin: 0 auto;
-  box-sizing: border-box;
-  box-shadow: -2px -1px 0 rgba(220, 9, 21, 0.25), 2px 1px 0 rgba(233, 199, 175, 0.85);
-}
-.glitch-bar-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #DC0915 0%, #B00711 60%, #E9C7AF 100%);
-  box-shadow: 0 0 10px rgba(220, 9, 21, 0.28);
-  transition: width 0.15s ease-out;
-  position: relative;
-  box-sizing: border-box;
-}
-.glitch-bar-fill::after {
-  content: '';
-  position: absolute;
-  right: -3px;
-  top: 0;
-  width: 3px;
-  height: 100%;
-  background: #000000;
-  opacity: 0.9;
-}
-.glitch-status {
-  width: clamp(260px, 40vw, 380px);
-  margin: 0.6rem auto 0 auto;
-  text-align: left;
-  font-family: 'Inter', sans-serif;
-  box-sizing: border-box;
-}
-.glitch-loading-text {
-  display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #000000;
-  text-shadow: -1px 0 rgba(220, 9, 21, 0.35), 1px 0 rgba(233, 199, 175, 0.9);
-  letter-spacing: 0.05em;
-}
-.glitch-subtext {
-  display: block;
-  font-size: 0.75rem;
-  color: rgba(0, 0, 0, 0.6);
-  letter-spacing: 0.08em;
-  margin-top: 2px;
 }
 .hero-brand-logo {
   display: flex;

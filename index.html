@@ -131,7 +131,7 @@ width:min(1280px,92%);
 margin:auto;
 }
 
-/* LOADER */
+/* LOADER (ORBITAL HAND & SWITCH CLICK) */
 
 .loader{
 position:fixed;
@@ -151,85 +151,129 @@ pointer-events:none;
 visibility:hidden;
 }
 
-.loader-logo-wrapper {
-  text-align: center;
-}
-
-.loader-logo-img {
-  width: auto;
-  height: clamp(130px, 20vh, 200px);
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 2rem auto;
-  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.14));
-}
-
-.glitch-loader-container {
+.orbital-loader-stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-.glitch-bar-outer {
-  position: relative;
-  width: clamp(260px, 40vw, 380px);
-  height: 18px; /* Slim height */
-  background: #FFFFFF;
-  border: 1.5px solid #DC0915;
-  padding: 2px;
-  margin: 0 auto;
-  box-sizing: border-box;
-  box-shadow: 
-    -2px -1px 0 rgba(220, 9, 21, 0.25),
-     2px  1px 0 rgba(233, 199, 175, 0.85);
-}
-
-.glitch-bar-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #DC0915 0%, #B00711 60%, #E9C7AF 100%);
-  box-shadow: 0 0 10px rgba(220, 9, 21, 0.28);
-  transition: width 0.15s ease-out;
-  position: relative;
-  box-sizing: border-box;
-}
-
-/* Stepped / Pixel leading edge */
-.glitch-bar-fill::after {
-  content: '';
+.switch-aura {
   position: absolute;
-  right: -3px;
-  top: 0;
-  width: 3px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 9, 21, 0.65) 0%, rgba(220, 9, 21, 0.25) 50%, transparent 72%);
+  filter: blur(24px);
+  -webkit-filter: blur(24px);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.switch-aura.pulse {
+  animation: switchAuraPulse 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes switchAuraPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  35% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.loader-switch-wrap {
+  position: relative;
+  width: 92px;
+  height: 175px;
+  z-index: 2;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.12));
+}
+
+.loader-plate-img,
+.loader-lever-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  background: #000000;
-  opacity: 0.9;
-}
-
-.glitch-status {
-  width: clamp(260px, 40vw, 380px);
-  margin: 0.6rem auto 0 auto;
-  text-align: left;
-  font-family: 'Inter', sans-serif;
-  box-sizing: border-box;
-}
-
-.glitch-loading-text {
+  object-fit: contain;
   display: block;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #000000;
-  text-shadow: -1px 0 rgba(220, 9, 21, 0.35), 1px 0 rgba(233, 199, 175, 0.9);
-  letter-spacing: 0.05em;
+  pointer-events: none;
+  user-select: none;
 }
 
-.glitch-subtext {
+.loader-lever-img {
+  transform-origin: 52% 51%;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.loader-lever-img.is-up {
+  transform: rotate(-42deg) translate(-1px, -10px);
+}
+
+.loader-lever-img.is-down {
+  transform: rotate(0deg) translate(0, 0);
+}
+
+.orbital-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 280px;
+  height: 280px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.orbital-track {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.08);
+  stroke-width: 3;
+}
+
+.orbital-trail {
+  fill: none;
+  stroke: #DC0915;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 791.68;
+  stroke-dashoffset: 791.68;
+  transform: rotate(-90deg);
+  transform-origin: 140px 140px;
+  filter: drop-shadow(0 0 8px rgba(220, 9, 21, 0.6));
+  will-change: stroke-dashoffset;
+}
+
+.orbital-hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 75px;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: 18px 3px;
+  transform: translate3d(122px, 11px, 0);
+  will-change: transform;
+}
+
+.orbital-hand-img {
+  width: 56px;
+  height: auto;
   display: block;
-  font-size: 0.75rem;
-  color: rgba(0, 0, 0, 0.6);
-  letter-spacing: 0.08em;
-  margin-top: 2px;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.35));
 }
 
 @keyframes pulse{
@@ -1268,22 +1312,24 @@ padding-top: 20px;
 
 <!-- LOADER -->
 
-<div class="loader">
+<div class="loader" id="preloader">
+  <div class="orbital-loader-stage" id="orbital-stage">
+    <div class="switch-aura" id="switch-aura"></div>
 
-<div class="loader-logo-wrapper">
-  <img src="assets/images/redswitch-logo.png" alt="RedSwitch Studios" class="loader-logo-img">
-</div>
+    <div class="loader-switch-wrap">
+      <img src="assets/images/redswitch-plate.png" alt="RedSwitch Studios" class="loader-plate-img">
+      <img src="assets/images/redswitch-lever.png" alt="" class="loader-lever-img is-up" id="loader-lever">
+    </div>
 
-<div class="glitch-loader-container">
-  <div class="glitch-bar-outer">
-    <div class="glitch-bar-fill" id="glitch-fill"></div>
+    <svg class="orbital-ring-svg" viewBox="0 0 280 280" width="280" height="280" aria-hidden="true">
+      <circle class="orbital-track" cx="140" cy="140" r="126"></circle>
+      <circle class="orbital-trail" id="orbital-trail" cx="140" cy="140" r="126"></circle>
+    </svg>
+
+    <div class="orbital-hand" id="orbital-hand">
+      <img src="assets/images/pixel-hand.png" alt="" class="orbital-hand-img">
+    </div>
   </div>
-  <div class="glitch-status">
-    <span class="glitch-loading-text">Loading...</span>
-    <span class="glitch-subtext">Please wait</span>
-  </div>
-</div>
-
 </div>
 
 <!-- PAGE -->
@@ -1564,41 +1610,85 @@ Brands We Worked With
 
 <script>
 
-/* LOADER (RETRO GLITCH PROGRESS) */
+/* LOADER (ORBITAL HAND & SWITCH CLICK SEQUENCE) */
 (function() {
-    function startGlitchLoader() {
-        const fill = document.getElementById('glitch-fill');
-        const loader = document.querySelector('.loader');
+    function startOrbitalLoader() {
+        const loader = document.getElementById('preloader');
+        const trail = document.getElementById('orbital-trail');
+        const hand = document.getElementById('orbital-hand');
+        const lever = document.getElementById('loader-lever');
+        const aura = document.getElementById('switch-aura');
         const pageContent = document.querySelector('.page-content');
-        if (!fill || !loader) return;
+        if (!loader || !trail || !hand || !lever || !aura) return;
 
-        const duration = 2000; // ~2.0s duration
+        const radius = 126;
+        const center = 140;
+        const circumference = 2 * Math.PI * radius;
+        trail.style.strokeDasharray = circumference.toFixed(2);
+        trail.style.strokeDashoffset = circumference.toFixed(2);
+
+        const orbitDuration = 1800; // ~1.8s smooth 360° orbit
         const startTime = performance.now();
 
-        function updateProgress(currentTime) {
-            const elapsed = currentTime - startTime;
-            const rawProgress = Math.min(elapsed / duration, 1);
-            // Smooth ease-out progress curve
-            const easedProgress = 1 - Math.pow(1 - rawProgress, 2.2);
-            fill.style.width = (easedProgress * 100).toFixed(1) + '%';
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
 
-            if (rawProgress < 1) {
-                requestAnimationFrame(updateProgress);
-            } else {
-                fill.style.width = '100%';
+        function runClickSequence() {
+            // Step A: Move pixel hand smoothly inward from top of circle onto the lower-right edge of the UP red toggle lever
+            hand.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+            void hand.offsetWidth;
+            hand.style.transform = 'translate3d(152px, 141px, 0)';
+
+            // Step B & C: Press down at lower-right edge of toggle, flip switch lever UP -> DOWN, and emit soft red aura pulse
+            setTimeout(() => {
+                hand.style.transition = 'transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)';
+                hand.style.transform = 'translate3d(154px, 157px, 0) scale(0.88)';
+                lever.classList.remove('is-up');
+                lever.classList.add('is-down');
+                aura.classList.add('pulse');
+
+                setTimeout(() => {
+                    hand.style.transform = 'translate3d(154px, 155px, 0) scale(1)';
+                }, 170);
+
+                // Step D: Fade out crisp white preloader after aura expands to reveal Hero
                 setTimeout(() => {
                     loader.classList.add('hide');
                     if (pageContent) pageContent.classList.add('show');
-                }, 180);
+                }, 580);
+            }, 360);
+        }
+
+        function updateOrbit(currentTime) {
+            const elapsed = currentTime - startTime;
+            const rawProgress = Math.min(elapsed / orbitDuration, 1);
+            const progress = easeInOutCubic(rawProgress);
+
+            const dashOffset = circumference * (1 - progress);
+            trail.style.strokeDashoffset = dashOffset.toFixed(2);
+
+            const angle = -Math.PI / 2 + progress * Math.PI * 2;
+            const tipX = center + radius * Math.cos(angle);
+            const tipY = center + radius * Math.sin(angle);
+            hand.style.transform = `translate3d(${(tipX - 18).toFixed(2)}px, ${(tipY - 3).toFixed(2)}px, 0)`;
+
+            if (rawProgress < 1) {
+                requestAnimationFrame(updateOrbit);
+            } else {
+                trail.style.strokeDashoffset = '0';
+                hand.style.transform = `translate3d(${(center - 18).toFixed(2)}px, ${(center - radius - 3).toFixed(2)}px, 0)`;
+                runClickSequence();
             }
         }
-        requestAnimationFrame(updateProgress);
+
+        requestAnimationFrame(updateOrbit);
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', startGlitchLoader);
+        document.addEventListener('DOMContentLoaded', startOrbitalLoader);
     } else {
-        startGlitchLoader();
+        startOrbitalLoader();
     }
 })();
 
