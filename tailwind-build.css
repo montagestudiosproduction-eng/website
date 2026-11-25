@@ -127,12 +127,26 @@ body {
   text-align: center;
 }
 .loader-logo-img {
-  width: clamp(220px, 32vw, 360px);
-  height: auto;
+  width: auto;
+  height: clamp(130px, 20vh, 200px);
   object-fit: contain;
   display: block;
-  margin: 0 auto 2.5rem auto;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.65));
+  margin: 0 auto 2rem auto;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.14));
+}
+.nav-logo-icon {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+.footer-logo-icon {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 .glitch-loader-container {
   display: flex;
@@ -200,12 +214,13 @@ body {
   width: 100%;
 }
 .hero-logo-img {
-  width: 100%;
-  max-width: clamp(240px, 42vw, 500px);
-  height: auto;
+  width: auto;
+  height: clamp(180px, 28vh, 280px);
+  max-width: 90%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.75));
+  margin: 0 auto 1.5rem auto;
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.75));
 }
 .hero-split-title {
   font-family: var(--font-heading);

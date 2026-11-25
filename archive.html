@@ -19,6 +19,9 @@
 <meta property="og:site_name" content="RED SWITCH">
 <meta property="og:image" content="https://redswitchstudios.com/Photo1.webp">
 
+<link rel="icon" type="image/png" href="assets/images/redswitch-logo.png">
+<link rel="apple-touch-icon" href="assets/images/redswitch-logo.png">
+
 <link rel="stylesheet" href="tailwind-build.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +121,9 @@ body, p, span, a, button,
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: 'Cinzel', serif;
     font-size: 22px;
     font-weight: 700;
@@ -126,6 +132,14 @@ body, p, span, a, button,
     color: #000000;
     text-decoration: none;
     transition: opacity .3s ease;
+}
+
+.nav-logo-icon {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
 }
 
 .logo:hover {
@@ -419,12 +433,24 @@ body, p, span, a, button,
 }
 
 .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
     font-family: 'Cinzel', serif;
     font-size: 28px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #E9C7AF;
+}
+
+.footer-logo-icon {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
 }
 
 .footer-statement {
@@ -564,6 +590,7 @@ body, p, span, a, button,
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
+            <img src="assets/images/redswitch-logo.png" alt="" class="nav-logo-icon">
             RED SWITCH<sup>®</sup>
         </a>
         <div class="nav-right">
@@ -728,6 +755,7 @@ Open Project
     <div class="container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
+                <img src="assets/images/redswitch-logo.png" alt="" class="footer-logo-icon">
                 RED SWITCH<sup>®</sup>
             </div>
             <p class="footer-statement">

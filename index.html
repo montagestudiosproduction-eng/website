@@ -33,6 +33,9 @@
 }
 </script>
 
+<link rel="icon" type="image/png" href="assets/images/redswitch-logo.png">
+<link rel="apple-touch-icon" href="assets/images/redswitch-logo.png">
+
 <link rel="stylesheet" href="tailwind-build.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,12 +155,12 @@ visibility:hidden;
 }
 
 .loader-logo-img {
-  width: clamp(220px, 32vw, 360px);
-  height: auto;
+  width: auto;
+  height: clamp(130px, 20vh, 200px);
   object-fit: contain;
   display: block;
-  margin: 0 auto 2.5rem auto;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.65));
+  margin: 0 auto 2rem auto;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.14));
 }
 
 .glitch-loader-container {
@@ -285,6 +288,9 @@ transform:translateY(0);
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--font-heading);
     font-size: 22px;
     font-weight: 700;
@@ -293,6 +299,14 @@ transform:translateY(0);
     color: #000000;
     text-decoration: none;
     transition: opacity .3s ease;
+}
+
+.nav-logo-icon {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
 }
 
 .logo:hover {
@@ -396,12 +410,13 @@ max-width:1000px;
     width: 100%;
 }
 .hero-logo-img {
-    width: 100%;
-    max-width: clamp(240px, 42vw, 500px);
-    height: auto;
+    width: auto;
+    height: clamp(180px, 28vh, 280px);
+    max-width: 90%;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.75));
+    margin: 0 auto 1.5rem auto;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.75));
 }
 .hero-split-title {
     font-family: var(--font-heading);
@@ -1038,12 +1053,24 @@ font-size:15px;
 }
 
 .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
     font-family: var(--font-heading);
     font-size: 34px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #E9C7AF;
+}
+
+.footer-logo-icon {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
 }
 
 .footer-statement {
@@ -1197,7 +1224,7 @@ padding-top: 20px;
 <div class="loader">
 
 <div class="loader-logo-wrapper">
-  <img src="assets/images/logo.png" alt="RedSwitch Studios" class="loader-logo-img">
+  <img src="assets/images/redswitch-logo.png" alt="RedSwitch Studios" class="loader-logo-img">
 </div>
 
 <div class="glitch-loader-container">
@@ -1220,6 +1247,7 @@ padding-top: 20px;
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
+            <img src="assets/images/redswitch-logo.png" alt="" class="nav-logo-icon">
             RED SWITCH<sup>®</sup>
         </a>
         <div class="nav-right">
@@ -1249,7 +1277,7 @@ padding-top: 20px;
 <div class="hero-content">
 
 <div class="hero-brand-logo">
-    <img src="assets/images/hero-logo.png" alt="RedSwitch Studios" class="hero-logo-img">
+    <img src="assets/images/redswitch-logo.png" alt="RedSwitch Studios" class="hero-logo-img">
 </div>
 
 <p class="hero-subtext">
@@ -1470,6 +1498,7 @@ Brands We Worked With
     <div class="container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
+                <img src="assets/images/redswitch-logo.png" alt="" class="footer-logo-icon">
                 RED SWITCH<sup>®</sup>
             </div>
             <p class="footer-statement">
