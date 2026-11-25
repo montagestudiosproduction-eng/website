@@ -32,14 +32,15 @@
 <style>
 
 :root {
-    --bg-main: #000000;
-    --bg-surface: #0a0a0a;
+    --bg-main: #FFFFFF;
+    --bg-surface: #FAF6F3;
+    --bg-cream: #E9C7AF;
     --color-accent-red: #640508;
     --color-accent-hover: #470305;
     --color-cream: #E9C7AF;
-    --color-cream-muted: rgba(233, 199, 175, 0.75);
-    --border-subtle: rgba(233, 199, 175, 0.15);
-    --border-red: rgba(100, 5, 8, 0.6);
+    --color-cream-muted: rgba(0, 0, 0, 0.65);
+    --border-subtle: rgba(0, 0, 0, 0.1);
+    --border-red: rgba(100, 5, 8, 0.28);
     --font-heading: 'Cinzel', serif;
     --font-serif: 'Cinzel', serif;
     --font-body: 'Inter', sans-serif;
@@ -53,28 +54,11 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background: 
-        radial-gradient(ellipse at 80% 15%, rgba(233, 199, 175, 0.18) 0%, rgba(100, 5, 8, 0.35) 45%, #000000 85%),
-        radial-gradient(ellipse at 15% 70%, rgba(160, 15, 25, 0.25) 0%, rgba(100, 5, 8, 0.15) 50%, #000000 100%),
-        #000000;
-    background-attachment: fixed;
-    color: #E9C7AF;
+    background: #FFFFFF;
+    color: #000000;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 9990;
-    pointer-events: none !important;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-    opacity: 0.05;
 }
 
 a {
@@ -108,7 +92,7 @@ body, p, span, a, button,
 }
 
 /* =========================================================
-   NAVBAR (UNIFIED LUXURY GLASS STYLE)
+   NAVBAR (UNIFIED FROSTED WHITE STYLE)
 ========================================================= */
 
 .navbar {
@@ -117,11 +101,11 @@ body, p, span, a, button,
     left: 0;
     width: 100%;
     padding: 22px 0;
-    background: rgba(5,5,5,0.65);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(233, 199, 175, 0.12);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     z-index: 999;
 }
 
@@ -139,7 +123,7 @@ body, p, span, a, button,
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #E9C7AF;
+    color: #000000;
     text-decoration: none;
     transition: opacity .3s ease;
 }
@@ -160,7 +144,7 @@ body, p, span, a, button,
     font-size: 11px;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.75);
+    color: #000000;
 }
 
 .nav-links a {
@@ -171,7 +155,7 @@ body, p, span, a, button,
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #E9C7AF;
+    color: #640508;
 }
 
 .book-btn {
@@ -182,7 +166,7 @@ body, p, span, a, button,
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
-    color: #E9C7AF;
+    color: #FFFFFF;
     text-decoration: none;
     transition: all .35s ease;
 }
@@ -190,9 +174,9 @@ body, p, span, a, button,
 .book-btn:hover {
     background: #470305;
     border-color: #470305;
-    color: #E9C7AF;
+    color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(100,5,8,0.45);
+    box-shadow: 0 8px 25px rgba(100, 5, 8, 0.28);
 }
 
 /* HERO */
@@ -203,6 +187,7 @@ body, p, span, a, button,
     overflow: hidden;
     display: flex;
     align-items: flex-end;
+    background: #000000;
 }
 
 .hero video {
@@ -211,7 +196,8 @@ body, p, span, a, button,
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: .65;
+    filter: none !important;
+    opacity: 1 !important;
 }
 
 .hero-overlay {
@@ -219,16 +205,16 @@ body, p, span, a, button,
     inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(0,0,0,.15) 0%,
-        rgba(0,0,0,.65) 60%,
-        rgba(0,0,0,.95) 100%
+        rgba(0,0,0,.1) 0%,
+        rgba(0,0,0,.42) 55%,
+        rgba(0,0,0,.78) 100%
     );
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    color: #E9C7AF;
+    color: #FFFFFF;
     padding-bottom: 70px;
 }
 
@@ -237,7 +223,7 @@ body, p, span, a, button,
     letter-spacing: .45em;
     text-transform: uppercase;
     color: #E9C7AF;
-    opacity: 0.8;
+    opacity: 0.92;
 }
 
 .hero h1 {
@@ -247,14 +233,14 @@ body, p, span, a, button,
     font-weight: 700;
     line-height: .92;
     letter-spacing: -0.02em;
-    color: #E9C7AF;
+    color: #FFFFFF;
 }
 
 /* FILTERS (CATEGORY BAR) */
 
 .filters {
     padding: 40px 0 20px;
-    background: transparent;
+    background: #FFFFFF;
     position: relative;
     z-index: 10;
 }
@@ -264,10 +250,8 @@ body, p, span, a, button,
     gap: 12px;
     overflow-x: auto;
     padding: 8px 14px;
-    background: rgba(12, 12, 12, 0.6);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(233, 199, 175, 0.12);
+    background: rgba(233, 199, 175, 0.25);
+    border: 1px solid rgba(100, 5, 8, 0.15);
     border-radius: 9999px;
     width: fit-content;
     max-width: 100%;
@@ -282,10 +266,10 @@ body, p, span, a, button,
     white-space: nowrap;
     padding: 12px 22px;
     border-radius: 9999px;
-    border: 1px solid rgba(233, 199, 175, 0.15);
-    background: rgba(20, 20, 20, 0.6);
-    color: #E9C7AF;
-    opacity: 0.75;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #FFFFFF;
+    color: #000000;
+    opacity: 1;
     font-family: 'Inter', sans-serif;
     font-size: 10px;
     font-weight: 600;
@@ -297,25 +281,25 @@ body, p, span, a, button,
 
 .filter-btn:hover {
     border-color: #640508;
-    background: rgba(100, 5, 8, 0.3);
-    color: #E9C7AF;
-    opacity: 1;
-    box-shadow: 0 4px 15px rgba(100, 5, 8, 0.3);
+    background: rgba(100, 5, 8, 0.08);
+    color: #640508;
+    box-shadow: 0 4px 12px rgba(100, 5, 8, 0.1);
 }
 
 .filter-btn.active {
-    background: #E9C7AF;
-    color: #000000;
+    background: #640508;
+    color: #FFFFFF;
     font-weight: 700;
-    border-color: #E9C7AF;
+    border-color: #640508;
     opacity: 1;
-    box-shadow: 0 4px 20px rgba(233, 199, 175, 0.25);
+    box-shadow: 0 6px 18px rgba(100, 5, 8, 0.22);
 }
 
 /* PROJECTS (ARCHIVE BODY & CARDS) */
 
 .archive-body {
     padding: 30px 0 120px;
+    background: #FFFFFF;
 }
 
 .project-row {
@@ -325,17 +309,15 @@ body, p, span, a, button,
     align-items: center;
     padding: 32px;
     margin-bottom: 28px;
-    background: rgba(10, 10, 10, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(233, 199, 175, 0.12);
+    background: rgba(233, 199, 175, 0.22);
+    border: 1px solid rgba(100, 5, 8, 0.18);
     border-radius: 10px;
     transition: opacity .35s ease, transform .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
 
 .project-row:hover {
-    border-color: rgba(100, 5, 8, 0.6);
-    box-shadow: 0 15px 35px rgba(100, 5, 8, 0.25);
+    border-color: #640508;
+    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.12);
     transform: translateY(-3px);
 }
 
@@ -345,7 +327,7 @@ body, p, span, a, button,
     height: 190px;
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid rgba(233, 199, 175, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.08);
     background: transparent;
 }
 
@@ -367,8 +349,8 @@ body, p, span, a, button,
     font-size: 10px;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: #E9C7AF;
-    opacity: 0.75;
+    color: #640508;
+    opacity: 1;
     font-weight: 600;
 }
 
@@ -379,7 +361,7 @@ body, p, span, a, button,
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.01em;
-    color: #E9C7AF;
+    color: #000000;
 }
 
 .project-description {
@@ -387,7 +369,7 @@ body, p, span, a, button,
     font-family: 'Inter', sans-serif;
     font-size: 15px;
     line-height: 1.75;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(0, 0, 0, 0.68);
     max-width: 720px;
 }
 
@@ -398,28 +380,30 @@ body, p, span, a, button,
     margin-top: 22px;
     font-family: 'Inter', sans-serif;
     font-size: 11px;
+    font-weight: 600;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: #E9C7AF;
-    border-bottom: 1px solid rgba(233, 199, 175, 0.35);
+    color: #000000;
+    border-bottom: 1px solid rgba(100, 5, 8, 0.4);
     padding-bottom: 4px;
     transition: all .3s ease;
 }
 
 .project-link:hover {
-    color: #ffffff;
+    color: #640508;
     border-bottom-color: #640508;
     transform: translateX(4px);
 }
 
 /* =========================================================
-   FOOTER (UNIFIED LUXURY STYLE)
+   FOOTER (MINIMAL BLACK GROUNDING BLOCK)
 ========================================================= */
 
 .footer {
     padding: 100px 0 60px;
-    background: #000;
-    border-top: 1px solid rgba(233, 199, 175, 0.1);
+    background: #000000;
+    color: #E9C7AF;
+    border-top: 1px solid rgba(100, 5, 8, 0.35);
 }
 
 .footer-content {
@@ -447,7 +431,7 @@ body, p, span, a, button,
     margin-top: 16px;
     font-size: 14px;
     line-height: 1.7;
-    color: rgba(233, 199, 175, 0.7);
+    color: rgba(233, 199, 175, 0.72);
 }
 
 .footer-nav,
@@ -462,23 +446,27 @@ body, p, span, a, button,
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(233, 199, 175, 0.78);
     text-decoration: none;
     transition: color .3s ease;
 }
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #E9C7AF;
+    color: #FFFFFF;
 }
 
 .footer-bottom {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid rgba(233, 199, 175, 0.08);
+    border-top: 1px solid rgba(233, 199, 175, 0.14);
     font-size: 12px;
     letter-spacing: .15em;
     text-transform: uppercase;
+    color: rgba(233, 199, 175, 0.5);
+}
+
+.footer-bottom p {
     color: rgba(233, 199, 175, 0.5);
 }
 

@@ -49,20 +49,21 @@
 ========================================================= */
 
 :root {
-    --bg-main: #000000;
-    --bg-surface: #0a0a0a;
+    --bg-main: #FFFFFF;
+    --bg-surface: #FAF6F3;
+    --bg-cream: #E9C7AF;
     --color-accent-red: #640508;
     --color-accent-hover: #470305;
     --color-cream: #E9C7AF;
-    --color-cream-muted: rgba(233, 199, 175, 0.75);
-    --border-subtle: rgba(233, 199, 175, 0.15);
-    --border-red: rgba(100, 5, 8, 0.6);
+    --color-cream-muted: rgba(0, 0, 0, 0.65);
+    --border-subtle: rgba(0, 0, 0, 0.1);
+    --border-red: rgba(100, 5, 8, 0.28);
     --font-heading: 'Cinzel', serif;
     --font-serif: 'Cinzel', serif;
     --font-body: 'Inter', sans-serif;
     --bg: var(--bg-main);
-    --text: var(--color-cream);
-    --muted: var(--color-cream-muted);
+    --text: #000000;
+    --muted: rgba(0, 0, 0, 0.65);
     --accent: var(--color-accent-red);
     --accent-hover: var(--color-accent-hover);
     --line: var(--border-subtle);
@@ -80,7 +81,7 @@ h1, h2, h3, h4, h5, h6,
 .contact-title {
     font-family: 'Cinzel', serif !important;
     font-weight: 700;
-    color: var(--color-cream);
+    color: #000000;
     letter-spacing: -0.01em;
 }
 
@@ -106,36 +107,18 @@ body {
     font-family: var(--font-body);
     font-weight: 500;
     line-height: 1.6;
-    background-color: #000000;
-    background-image: 
-        radial-gradient(ellipse at 80% 20%, rgba(233, 199, 175, 0.28) 0%, rgba(100, 5, 8, 0.45) 45%, #000000 85%),
-        radial-gradient(ellipse at 20% 75%, rgba(160, 15, 25, 0.35) 0%, rgba(100, 5, 8, 0.2) 50%, #000000 100%);
-    background-attachment: fixed;
-    background-size: 100% 100%;
+    background-color: #FFFFFF;
     color: var(--text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 9990;
-    pointer-events: none !important;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-    opacity: 0.05;
-}
-
 p {
     font-family: var(--font-body);
     font-weight: 500;
     line-height: 1.6;
-    color: var(--color-cream-muted);
+    color: var(--muted);
 }
 
 a {
@@ -149,7 +132,7 @@ a {
 }
 
 /* =========================================================
-   NAVBAR (UNIFIED LUXURY GLASS STYLE)
+   NAVBAR (UNIFIED FROSTED WHITE STYLE)
 ========================================================= */
 
 .navbar {
@@ -158,11 +141,11 @@ a {
     left: 0;
     width: 100%;
     padding: 22px 0;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(233, 199, 175, 0.12);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     z-index: 999;
 }
 
@@ -180,7 +163,7 @@ a {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #E9C7AF;
+    color: #000000;
     text-decoration: none;
     transition: opacity .3s ease;
 }
@@ -201,7 +184,7 @@ a {
     font-size: 11px;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.75);
+    color: #000000;
 }
 
 .nav-links a {
@@ -212,27 +195,28 @@ a {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #E9C7AF;
+    color: #640508;
 }
 
 .book-btn {
     padding: 12px 26px;
     border-radius: 999px;
-    border: 1px solid rgba(100, 5, 8, 0.5);
+    border: 1px solid #640508;
     background: #640508;
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
-    color: #E9C7AF;
+    color: #FFFFFF;
     text-decoration: none;
     transition: all .35s ease;
 }
 
 .book-btn:hover {
     background: #470305;
-    color: #E9C7AF;
+    border-color: #470305;
+    color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(100, 5, 8, 0.4);
+    box-shadow: 0 8px 25px rgba(100, 5, 8, 0.28);
 }
 
 /* =========================================================
@@ -241,6 +225,7 @@ a {
 
 .hero {
     padding: 220px 0 120px;
+    background: #FFFFFF;
 }
 
 .hero-label {
@@ -248,7 +233,8 @@ a {
     font-size: 11px;
     letter-spacing: .45em;
     text-transform: uppercase;
-    color: var(--color-cream-muted);
+    color: #640508;
+    font-weight: 600;
 }
 
 .hero h1 {
@@ -259,7 +245,7 @@ a {
     line-height: 1.0;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #E9C7AF;
+    color: #000000;
     max-width: 1100px;
 }
 
@@ -270,15 +256,16 @@ a {
     max-width: 760px;
     font-size: 17px;
     line-height: 1.8;
-    color: var(--color-cream-muted);
+    color: var(--muted);
 }
 
 /* =========================================================
-   CONTACT SECTION & FROSTED CARDS
+   CONTACT SECTION & EDITORIAL CARDS
 ========================================================= */
 
 .contact-section {
     padding: 0 0 140px;
+    background: #FFFFFF;
 }
 
 .contact-grid {
@@ -290,12 +277,16 @@ a {
 
 .contact-card {
     padding: 48px;
-    border: 1px solid rgba(233, 199, 175, 0.15);
+    border: 1px solid rgba(100, 5, 8, 0.18);
     border-radius: 24px;
-    background: rgba(10, 10, 10, 0.65);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    background: rgba(233, 199, 175, 0.22);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.contact-card:hover {
+    border-color: #640508;
+    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.12);
 }
 
 .contact-card h2 {
@@ -305,7 +296,7 @@ a {
     letter-spacing: 0.05em;
     text-transform: uppercase;
     line-height: 1.1;
-    color: #E9C7AF;
+    color: #000000;
 }
 
 .contact-card p {
@@ -314,7 +305,7 @@ a {
     margin-top: 20px;
     font-size: 15px;
     line-height: 1.8;
-    color: var(--color-cream-muted);
+    color: rgba(0, 0, 0, 0.68);
 }
 
 .contact-links {
@@ -330,13 +321,13 @@ a {
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: var(--color-cream);
+    color: #000000;
     opacity: 0.85;
     transition: color .3s ease, opacity .3s ease, transform .3s ease;
 }
 
 .contact-links a:hover {
-    color: #ffffff;
+    color: #640508;
     opacity: 1;
     transform: translateX(4px);
 }
@@ -349,12 +340,10 @@ input,
 textarea {
     width: 100%;
     padding: 20px 24px;
-    border: 1px solid rgba(233, 199, 175, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.14);
     outline: none;
-    background: rgba(15, 15, 15, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: var(--color-cream);
+    background: #FFFFFF;
+    color: #000000;
     font-family: var(--font-body);
     font-weight: 500;
     border-radius: 16px;
@@ -365,14 +354,14 @@ textarea {
 
 input:focus,
 textarea:focus {
-    border-color: rgba(233, 199, 175, 0.45);
-    background: rgba(25, 20, 20, 0.85);
-    box-shadow: 0 0 20px rgba(100, 5, 8, 0.35);
+    border-color: #640508;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(100, 5, 8, 0.1);
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: rgba(233, 199, 175, 0.4);
+    color: rgba(0, 0, 0, 0.42);
     font-size: 14px;
     letter-spacing: .04em;
 }
@@ -390,10 +379,10 @@ textarea {
 .submit-btn {
     width: 100%;
     padding: 18px;
-    border: 1px solid rgba(233, 199, 175, 0.25);
+    border: 1px solid #640508;
     border-radius: 999px;
-    background: var(--color-accent-red);
-    color: var(--color-cream);
+    background: #640508;
+    color: #FFFFFF;
     font-family: var(--font-heading);
     font-size: 11px;
     letter-spacing: .28em;
@@ -401,24 +390,26 @@ textarea {
     cursor: pointer;
     transition: all .35s ease;
     font-weight: 700;
-    box-shadow: 0 10px 25px rgba(100, 5, 8, 0.4);
+    box-shadow: 0 8px 22px rgba(100, 5, 8, 0.22);
 }
 
 .submit-btn:hover {
-    background: #800a0d;
-    border-color: var(--color-cream);
+    background: #470305;
+    border-color: #470305;
+    color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.6);
+    box-shadow: 0 12px 28px rgba(100, 5, 8, 0.32);
 }
 
 /* =========================================================
-   FOOTER (UNIFIED LUXURY STYLE)
+   FOOTER (MINIMAL BLACK GROUNDING BLOCK)
 ========================================================= */
 
 .footer {
     padding: 100px 0 60px;
-    background: transparent;
-    border-top: 1px solid rgba(233, 199, 175, 0.1);
+    background: #000000;
+    color: #E9C7AF;
+    border-top: 1px solid rgba(100, 5, 8, 0.35);
 }
 
 .footer-content {
@@ -446,7 +437,7 @@ textarea {
     margin-top: 16px;
     font-size: 14px;
     line-height: 1.7;
-    color: rgba(233, 199, 175, 0.65);
+    color: rgba(233, 199, 175, 0.72);
 }
 
 .footer-nav,
@@ -461,24 +452,28 @@ textarea {
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(233, 199, 175, 0.78);
     text-decoration: none;
     transition: color .3s ease;
 }
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #E9C7AF;
+    color: #FFFFFF;
 }
 
 .footer-bottom {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid rgba(233, 199, 175, 0.08);
+    border-top: 1px solid rgba(233, 199, 175, 0.14);
     font-size: 12px;
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.4);
+    color: rgba(233, 199, 175, 0.5);
+}
+
+.footer-bottom p {
+    color: rgba(233, 199, 175, 0.5);
 }
 
 @media(max-width:768px){
@@ -756,18 +751,18 @@ if (projectForm) {
 
         if (!name || !email || !message) {
             formStatus.style.display = 'block';
-            formStatus.style.color = '#ff8585';
-            formStatus.style.border = '1px solid rgba(255,133,133,0.3)';
-            formStatus.style.background = 'rgba(255,133,133,0.08)';
+            formStatus.style.color = '#640508';
+            formStatus.style.border = '1px solid rgba(100, 5, 8, 0.35)';
+            formStatus.style.background = 'rgba(100, 5, 8, 0.08)';
             formStatus.textContent = 'Please fill out all fields before submitting.';
             return;
         }
 
-        // Display luxury confirmation status
+        // Display editorial confirmation status
         formStatus.style.display = 'block';
-        formStatus.style.color = '#E9C7AF';
-        formStatus.style.border = '1px solid rgba(233, 199, 175, 0.3)';
-        formStatus.style.background = 'rgba(100, 5, 8, 0.25)';
+        formStatus.style.color = '#000000';
+        formStatus.style.border = '1px solid rgba(100, 5, 8, 0.35)';
+        formStatus.style.background = 'rgba(233, 199, 175, 0.35)';
         formStatus.textContent = `Thank you, ${name}. Your inquiry has been prepared. Opening your email client to connect with RED SWITCH...`;
 
         // Direct mailto link workflow

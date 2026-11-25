@@ -34,21 +34,22 @@
 ========================================================= */
 
 :root {
-    --bg-main: #000000;
-    --bg-surface: #0a0a0a;
+    --bg-main: #FFFFFF;
+    --bg-surface: #FAF6F3;
+    --bg-cream: #E9C7AF;
     --color-accent-red: #640508;
     --color-accent-hover: #470305;
     --color-cream: #E9C7AF;
-    --color-cream-muted: rgba(233, 199, 175, 0.75);
-    --border-subtle: rgba(233, 199, 175, 0.15);
-    --border-red: rgba(100, 5, 8, 0.6);
-    --divider-dotted: rgba(233, 199, 175, 0.25);
+    --color-cream-muted: rgba(0, 0, 0, 0.65);
+    --border-subtle: rgba(0, 0, 0, 0.1);
+    --border-red: rgba(100, 5, 8, 0.28);
+    --divider-dotted: rgba(100, 5, 8, 0.25);
     --font-heading: 'Cinzel', serif;
     --font-serif: 'Cinzel', serif;
     --font-body: 'Inter', sans-serif;
     --bg: var(--bg-main);
-    --text: var(--color-cream);
-    --muted: var(--color-cream-muted);
+    --text: #000000;
+    --muted: rgba(0, 0, 0, 0.65);
     --accent: var(--color-accent-red);
     --accent-hover: var(--color-accent-hover);
     --line: var(--border-subtle);
@@ -65,12 +66,7 @@ html {
 }
 
 body {
-    background-color: #000000;
-    background-image: 
-        radial-gradient(ellipse at 80% 20%, rgba(233, 199, 175, 0.28) 0%, rgba(100, 5, 8, 0.45) 45%, #000000 85%),
-        radial-gradient(ellipse at 20% 75%, rgba(160, 15, 25, 0.35) 0%, rgba(100, 5, 8, 0.2) 50%, #000000 100%);
-    background-attachment: fixed;
-    background-size: 100% 100%;
+    background-color: #FFFFFF;
     color: var(--text);
     font-family: var(--font-body);
     font-weight: 500;
@@ -78,19 +74,6 @@ body {
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-}
-
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 9990;
-    pointer-events: none !important;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-    opacity: 0.05;
 }
 
 /* =========================================================
@@ -118,7 +101,7 @@ p {
     font-family: var(--font-body);
     font-weight: 500;
     line-height: 1.6;
-    color: var(--color-cream-muted);
+    color: var(--muted);
 }
 
 a {
@@ -133,7 +116,7 @@ a {
 
 
 /* =========================================================
-   NAVBAR (UNIFIED LUXURY GLASS STYLE)
+   NAVBAR (UNIFIED FROSTED WHITE STYLE)
 ========================================================= */
 
 .navbar {
@@ -142,11 +125,11 @@ a {
     left: 0;
     width: 100%;
     padding: 22px 0;
-    background: rgba(5,5,5,0.65);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     z-index: 999;
 }
 
@@ -164,7 +147,7 @@ a {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #E9C7AF;
+    color: #000000;
     text-decoration: none;
     transition: opacity .3s ease;
 }
@@ -185,7 +168,7 @@ a {
     font-size: 11px;
     letter-spacing: .3em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.75);
+    color: #000000;
 }
 
 .nav-links a {
@@ -196,7 +179,7 @@ a {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #E9C7AF;
+    color: #640508;
 }
 
 .book-btn {
@@ -207,7 +190,7 @@ a {
     font-size: 10px;
     letter-spacing: .28em;
     text-transform: uppercase;
-    color: #E9C7AF;
+    color: #FFFFFF;
     text-decoration: none;
     transition: all .35s ease;
 }
@@ -215,9 +198,9 @@ a {
 .book-btn:hover {
     background: #470305;
     border-color: #470305;
-    color: #E9C7AF;
+    color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(100,5,8,0.45);
+    box-shadow: 0 8px 25px rgba(100, 5, 8, 0.28);
 }
 
 
@@ -232,8 +215,9 @@ a {
     gap: 4rem;
     max-width: 1300px;
     margin: 0 auto;
-    padding: 6rem 2rem 4rem;
+    padding: 8rem 2rem 5rem;
     min-height: 80vh;
+    background: #FFFFFF;
 }
 
 .hero-content {
@@ -247,7 +231,7 @@ a {
     line-height: 1.05;
     font-weight: 700;
     font-family: 'Cinzel', serif;
-    color: #E9C7AF;
+    color: #000000;
     letter-spacing: -0.02em;
     margin-bottom: 2.5rem;
     text-transform: none;
@@ -257,7 +241,7 @@ a {
     font-size: 1.05rem;
     line-height: 1.7;
     font-family: 'Inter', sans-serif;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(0, 0, 0, 0.65);
     max-width: 480px;
     font-weight: 400;
     margin: 0;
@@ -276,10 +260,12 @@ a {
     aspect-ratio: 16 / 9;
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid rgba(233, 199, 175, 0.15);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
     object-fit: cover;
     display: block;
+    filter: none !important;
+    opacity: 1 !important;
 }
 
 
@@ -287,17 +273,19 @@ a {
 
 
 /* =========================================================
-   WHO WE ARE (2-COLUMN EDITORIAL SECTION)
+   WHO WE ARE (ALTERNATING WARM CREAM SECTION)
 ========================================================= */
 
 .about-who {
     display: grid;
     grid-template-columns: 280px 1fr;
     gap: 5rem;
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 8rem 2rem 6rem;
+    width: 100%;
+    padding: 8rem max(2rem, calc((100% - 1260px) / 2)) 6rem;
     align-items: start;
+    background: rgba(233, 199, 175, 0.28);
+    border-top: 1px solid rgba(100, 5, 8, 0.12);
+    border-bottom: 1px solid rgba(100, 5, 8, 0.12);
 }
 
 .who-eyebrow {
@@ -306,8 +294,8 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #E9C7AF;
-    opacity: 0.75;
+    color: #640508;
+    opacity: 1;
     text-transform: uppercase;
 }
 
@@ -321,7 +309,7 @@ a {
     font-weight: 700;
     line-height: 1.1;
     font-family: 'Cinzel', serif;
-    color: #E9C7AF;
+    color: #000000;
     letter-spacing: -0.01em;
     margin-bottom: 3rem;
     text-transform: none;
@@ -331,7 +319,7 @@ a {
     font-family: 'Inter', sans-serif;
     font-size: 1.15rem;
     line-height: 1.75;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(0, 0, 0, 0.68);
     max-width: 680px;
     margin-bottom: 2rem;
     font-weight: 400;
@@ -345,6 +333,10 @@ a {
 /* =========================================================
    WHAT WE CREATE (EDITORIAL INTRO & 8-CARD GRID)
 ========================================================= */
+
+.about-create {
+    background: #FFFFFF;
+}
 
 .create-header {
     display: grid;
@@ -362,8 +354,8 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #E9C7AF;
-    opacity: 0.75;
+    color: #640508;
+    opacity: 1;
     text-transform: uppercase;
 }
 
@@ -377,7 +369,7 @@ a {
     font-weight: 700;
     line-height: 1.1;
     font-family: 'Cinzel', serif;
-    color: #E9C7AF;
+    color: #000000;
     margin-bottom: 1.5rem;
     text-transform: none;
 }
@@ -386,7 +378,7 @@ a {
     font-family: 'Inter', sans-serif;
     font-size: 1.15rem;
     line-height: 1.7;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(0, 0, 0, 0.65);
     max-width: 700px;
     margin-bottom: 3.5rem;
     font-weight: 400;
@@ -402,10 +394,8 @@ a {
 }
 
 .create-card {
-    background: rgba(12, 12, 12, 0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(233, 199, 175, 0.12);
+    background: rgba(233, 199, 175, 0.22);
+    border: 1px solid rgba(100, 5, 8, 0.18);
     border-radius: 4px;
     padding: 2.5rem 1.8rem;
     min-height: 220px;
@@ -418,43 +408,46 @@ a {
 
 .create-card:hover {
     border-color: #640508;
+    background: rgba(233, 199, 175, 0.34);
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.3);
+    box-shadow: 0 12px 30px rgba(100, 5, 8, 0.12);
 }
 
 .create-card .card-title {
     font-family: 'Cinzel', serif;
     font-size: 1.5rem;
     font-weight: 700;
-    color: #E9C7AF;
+    color: #000000;
     margin-bottom: 1rem;
     text-transform: none;
     transition: color 0.3s ease;
 }
 
 .create-card:hover .card-title {
-    color: #fff;
+    color: #640508;
 }
 
 .create-card .card-desc {
     font-family: 'Inter', sans-serif;
     font-size: 0.95rem;
     line-height: 1.6;
-    color: rgba(233, 199, 175, 0.7);
+    color: rgba(0, 0, 0, 0.65);
     margin: 0;
     font-weight: 400;
 }
 
 
 /* =========================================================
-   OUR WORKFLOW (CONNECTED TIMELINE)
+   OUR WORKFLOW (CONNECTED TIMELINE ON SOFT CREAM BACKDROP)
 ========================================================= */
 
 .about-workflow {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 8rem 2rem 10rem;
+    width: 100%;
+    padding: 8rem max(2rem, calc((100% - 1360px) / 2)) 10rem;
     position: relative;
+    background: rgba(233, 199, 175, 0.22);
+    border-top: 1px solid rgba(100, 5, 8, 0.12);
+    border-bottom: 1px solid rgba(100, 5, 8, 0.12);
 }
 
 .workflow-intro {
@@ -467,8 +460,8 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #E9C7AF;
-    opacity: 0.75;
+    color: #640508;
+    opacity: 1;
     text-transform: uppercase;
     margin-bottom: 1.5rem;
     display: inline-block;
@@ -479,7 +472,7 @@ a {
     font-weight: 700;
     line-height: 1.08;
     font-family: 'Cinzel', serif;
-    color: #E9C7AF;
+    color: #000000;
     letter-spacing: -0.01em;
     margin-bottom: 1.5rem;
     text-transform: none;
@@ -489,7 +482,7 @@ a {
     font-family: 'Inter', sans-serif;
     font-size: 1.15rem;
     line-height: 1.7;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(0, 0, 0, 0.65);
     max-width: 720px;
     margin-bottom: 0;
     font-weight: 400;
@@ -507,12 +500,12 @@ a {
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar-track {
-    background: rgba(233, 199, 175, 0.05);
+    background: rgba(0, 0, 0, 0.06);
     border-radius: 3px;
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar-thumb {
-    background: rgba(233, 199, 175, 0.25);
+    background: rgba(100, 5, 8, 0.35);
     border-radius: 3px;
 }
 
@@ -532,7 +525,7 @@ a {
     gap: 3rem;
     margin-bottom: 2.5rem;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid rgba(233, 199, 175, 0.15);
+    border-bottom: 1px solid rgba(100, 5, 8, 0.22);
 }
 
 .stage-title {
@@ -541,7 +534,7 @@ a {
     letter-spacing: 0.2em;
     font-size: 0.95rem;
     font-family: 'Inter', sans-serif;
-    color: #E9C7AF;
+    color: #000000;
     padding-bottom: 0.75rem;
     display: flex;
     align-items: center;
@@ -550,7 +543,7 @@ a {
 
 .timeline-stages-bar .stage-title-pre,
 .timeline-stages-bar .stage-title-prod {
-    border-right: 1px solid rgba(233, 199, 175, 0.2);
+    border-right: 1px solid rgba(100, 5, 8, 0.22);
     padding-right: 1.5rem;
 }
 
@@ -567,8 +560,8 @@ a {
     top: 50%;
     left: 0;
     right: 14px;
-    height: 1px;
-    background: rgba(233, 199, 175, 0.45);
+    height: 1.5px;
+    background: #640508;
     z-index: 1;
     pointer-events: none;
 }
@@ -591,13 +584,13 @@ a {
 
 .stage-group.stage-pre {
     grid-template-columns: repeat(7, 1fr);
-    border-right: 1px solid rgba(233, 199, 175, 0.2);
+    border-right: 1px solid rgba(100, 5, 8, 0.18);
     padding-right: 1.5rem;
 }
 
 .stage-group.stage-prod {
     grid-template-columns: repeat(8, 1fr);
-    border-right: 1px solid rgba(233, 199, 175, 0.2);
+    border-right: 1px solid rgba(100, 5, 8, 0.18);
     padding-right: 1.5rem;
 }
 
@@ -644,9 +637,9 @@ a {
 }
 
 .node-axis-dot {
-    width: 5px;
-    height: 5px;
-    background: #E9C7AF;
+    width: 6px;
+    height: 6px;
+    background: #640508;
     border-radius: 50%;
     position: absolute;
     top: -2.5px;
@@ -657,14 +650,14 @@ a {
 
 .node-stem {
     width: 1px;
-    background: rgba(233, 199, 175, 0.35);
+    background: rgba(0, 0, 0, 0.32);
     transition: background 0.3s ease;
 }
 
 .node-dot {
     width: 5px;
     height: 5px;
-    background: #E9C7AF;
+    background: #000000;
     border-radius: 50%;
     transition: all 0.3s ease;
     flex-shrink: 0;
@@ -674,7 +667,7 @@ a {
     font-family: 'Inter', sans-serif;
     font-size: 0.8rem;
     line-height: 1.35;
-    color: rgba(233, 199, 175, 0.8);
+    color: rgba(0, 0, 0, 0.82);
     text-align: center;
     max-width: 110px;
     transition: color 0.3s ease;
@@ -690,23 +683,24 @@ a {
 }
 
 .timeline-col:hover .node-dot {
-    background: #ffffff;
-    box-shadow: 0 0 10px rgba(233, 199, 175, 0.9);
+    background: #640508;
+    box-shadow: 0 0 8px rgba(100, 5, 8, 0.45);
     transform: scale(1.3);
 }
 
 .timeline-col:hover .node-axis-dot {
-    background: #ffffff;
-    box-shadow: 0 0 10px rgba(233, 199, 175, 0.9);
+    background: #000000;
+    box-shadow: 0 0 8px rgba(100, 5, 8, 0.45);
     transform: translateX(-50%) scale(1.3);
 }
 
 .timeline-col:hover .node-stem {
-    background: rgba(233, 199, 175, 0.9);
+    background: #640508;
 }
 
 .timeline-col:hover .node-label {
-    color: #ffffff;
+    color: #640508;
+    font-weight: 600;
 }
 
 
@@ -723,6 +717,7 @@ a {
     padding: 8rem 2rem 10rem;
     align-items: start;
     position: relative;
+    background: #FFFFFF;
 }
 
 .commitment-eyebrow {
@@ -730,8 +725,8 @@ a {
     letter-spacing: 0.25em;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    color: #E9C7AF;
-    opacity: 0.75;
+    color: #640508;
+    opacity: 1;
     text-transform: uppercase;
 }
 
@@ -745,7 +740,7 @@ a {
     font-weight: 700;
     line-height: 1.1;
     font-family: 'Cinzel', serif;
-    color: #E9C7AF;
+    color: #000000;
     letter-spacing: -0.01em;
     margin-bottom: 3.5rem;
     text-transform: none;
@@ -755,7 +750,7 @@ a {
     font-family: 'Inter', sans-serif;
     font-size: 1.15rem;
     line-height: 1.75;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(0, 0, 0, 0.68);
     max-width: 680px;
     margin-bottom: 2rem;
     font-weight: 400;
@@ -767,13 +762,14 @@ a {
 
 
 /* =========================================================
-   FOOTER (UNIFIED LUXURY STYLE)
+   FOOTER (MINIMAL BLACK GROUNDING BLOCK)
 ========================================================= */
 
 .footer {
     padding: 100px 0 60px;
-    background: transparent;
-    border-top: 1px solid rgba(233, 199, 175, 0.1);
+    background: #000000;
+    color: #E9C7AF;
+    border-top: 1px solid rgba(100, 5, 8, 0.35);
 }
 
 .footer-content {
@@ -801,7 +797,7 @@ a {
     margin-top: 16px;
     font-size: 14px;
     line-height: 1.7;
-    color: rgba(233, 199, 175, 0.65);
+    color: rgba(233, 199, 175, 0.72);
 }
 
 .footer-nav,
@@ -816,24 +812,28 @@ a {
     font-size: 11px;
     letter-spacing: .25em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.75);
+    color: rgba(233, 199, 175, 0.78);
     text-decoration: none;
     transition: color .3s ease;
 }
 
 .footer-nav a:hover,
 .footer-social a:hover {
-    color: #E9C7AF;
+    color: #FFFFFF;
 }
 
 .footer-bottom {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid rgba(233, 199, 175, 0.08);
+    border-top: 1px solid rgba(233, 199, 175, 0.14);
     font-size: 12px;
     letter-spacing: .15em;
     text-transform: uppercase;
-    color: rgba(233, 199, 175, 0.4);
+    color: rgba(233, 199, 175, 0.5);
+}
+
+.footer-bottom p {
+    color: rgba(233, 199, 175, 0.5);
 }
 
 
@@ -1129,7 +1129,7 @@ a {
             <!-- Central Horizontal Axis Line with Arrow -->
             <div class="timeline-axis-line"></div>
             <svg class="timeline-axis-arrow" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 1L12 6L0 11V1Z" fill="#E9C7AF"/>
+                <path d="M0 1L12 6L0 11V1Z" fill="#640508"/>
             </svg>
 
             <!-- Stage Titles Bar -->
