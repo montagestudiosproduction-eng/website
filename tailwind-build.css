@@ -123,6 +123,12 @@ body {
   width: 100%;
   overflow: hidden;
 }
+.loader, #preloader, .loader-wrapper {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.22) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: 0 0;
+}
 .orbital-loader-stage {
   position: relative;
   width: 280px;
