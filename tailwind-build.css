@@ -139,10 +139,30 @@ body {
   background-size: 14px 14px;
   background-position: 0 0;
 }
+.preloader-screen-aura {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  transform: translate(-50%, -50%) scale(0.08);
+  border-radius: 50%;
+  background: radial-gradient( circle, rgba(220, 9, 21, 0.55) 0%, rgba(220, 9, 21, 0.28) 45%, rgba(220, 9, 21, 0.12) 75%, rgba(220, 9, 21, 0) 100% );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease-out;
+}
+.preloader-screen-aura.active {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 1;
+}
 .orbital-loader-stage {
   position: relative;
   width: 280px;
   height: 280px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;

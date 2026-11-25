@@ -141,6 +141,7 @@ display:flex;
 align-items:center;
 justify-content:center;
 flex-direction:column;
+overflow:hidden;
 transition:opacity 0.5s ease,visibility 0.5s ease;
 }
 
@@ -159,10 +160,38 @@ pointer-events:none;
 visibility:hidden;
 }
 
+.preloader-screen-aura {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  transform: translate(-50%, -50%) scale(0.08);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(220, 9, 21, 0.55) 0%,
+    rgba(220, 9, 21, 0.28) 45%,
+    rgba(220, 9, 21, 0.12) 75%,
+    rgba(220, 9, 21, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease-out;
+}
+
+.preloader-screen-aura.active {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 1;
+}
+
 .orbital-loader-stage {
   position: relative;
   width: 280px;
   height: 280px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1321,6 +1350,7 @@ padding-top: 20px;
 <!-- LOADER -->
 
 <div class="loader" id="preloader">
+  <div class="preloader-screen-aura" id="screen-aura"></div>
   <div class="orbital-loader-stage" id="orbital-stage">
     <div class="switch-aura" id="switch-aura"></div>
 
@@ -1626,6 +1656,7 @@ Brands We Worked With
         const hand = document.getElementById('orbital-hand');
         const lever = document.getElementById('loader-lever');
         const aura = document.getElementById('switch-aura');
+        const screenAura = document.getElementById('screen-aura');
         const pageContent = document.querySelector('.page-content');
         if (!loader || !trail || !hand || !lever || !aura) return;
 
@@ -1648,23 +1679,24 @@ Brands We Worked With
             void hand.offsetWidth;
             hand.style.transform = 'translate3d(152px, 141px, 0)';
 
-            // Step B & C: Press down at lower-right edge of toggle, flip switch lever UP -> DOWN, and emit soft red aura pulse
+            // Step B & C: Press down at lower-right edge of toggle, flip switch lever UP -> DOWN, and expand red aura across the full viewport
             setTimeout(() => {
                 hand.style.transition = 'transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)';
                 hand.style.transform = 'translate3d(154px, 157px, 0) scale(0.88)';
                 lever.classList.remove('is-up');
                 lever.classList.add('is-down');
                 aura.classList.add('pulse');
+                if (screenAura) screenAura.classList.add('active');
 
                 setTimeout(() => {
                     hand.style.transform = 'translate3d(154px, 155px, 0) scale(1)';
                 }, 170);
 
-                // Step D: Fade out crisp white preloader after aura expands to reveal Hero
+                // Step D: Fade out preloader after full-screen red aura wash completes (~0.75s) to reveal Hero
                 setTimeout(() => {
                     loader.classList.add('hide');
                     if (pageContent) pageContent.classList.add('show');
-                }, 580);
+                }, 760);
             }, 360);
         }
 
