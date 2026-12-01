@@ -329,6 +329,7 @@ textarea { min-height: 160px; resize: vertical; }
         <!-- STEP 9: CONTACT -->
         <div class="step-container" id="step-contact">
             <h2 class="wizard-title">WHERE CAN WE REACH YOU?</h2>
+            <div id="contact-step-error" role="alert" style="display:none;margin-bottom:20px;padding:14px 18px;border-radius:12px;font-size:13px;color:#DC0915;border:1px solid rgba(220,9,21,0.35);background:rgba(220,9,21,0.08);"></div>
             <input type="text" id="contact-name" placeholder="Name *" required>
             <input type="text" id="contact-company" placeholder="Company / Brand">
             <input type="email" id="contact-email" placeholder="Email *" required>
@@ -340,11 +341,14 @@ textarea { min-height: 160px; resize: vertical; }
         <!-- STEP 10: REVIEW -->
         <div class="step-container" id="step-review">
             <h2 class="wizard-title">YOUR PROJECT DIRECTION</h2>
-            <p class="wizard-subtitle">Review your brief below before generating the PDF and sending to <span class="brand-red">RED</span> SWITCH.</p>
+            <p class="wizard-subtitle">Review your brief below before verifying your email, generating the PDF, and sending to <span class="brand-red">RED</span> SWITCH.</p>
             
             <div id="review-content" style="background: rgba(233,199,175,0.22); padding: 40px; border-radius: 16px; border: 1px solid rgba(220, 9, 21,0.18);">
                 <!-- Injected via JS -->
             </div>
+
+            <div id="brainstorm-otp-panel" style="display:none;margin-top:24px;"></div>
+            <div id="brainstorm-status" role="status" aria-live="polite" style="display:none;margin-top:20px;padding:16px 20px;border-radius:14px;font-size:13px;letter-spacing:.06em;line-height:1.6;"></div>
         </div>
 
         <!-- NAVIGATION -->
@@ -386,6 +390,7 @@ textarea { min-height: 160px; resize: vertical; }
     </div>
 </footer>
 
+<script src="assets/js/supabase-otp.js"></script>
 <script>
 // Data Model
 const projectData = {
@@ -441,10 +446,27 @@ function showStep(idx) {
 
     const nextBtn = document.getElementById('next-btn');
     if (idx === steps.length - 1) {
-        nextBtn.textContent = 'YES — CREATE MY PROJECT BRIEF';
-        nextBtn.onclick = submitProject;
         buildReview();
+        if (brainstormOtp) {
+            brainstormOtp.syncEmail(projectData.contact.email || '');
+            const otpState = brainstormOtp.getState();
+            if (otpState.completed) {
+                nextBtn.textContent = 'SENT!';
+                nextBtn.disabled = true;
+            } else if (otpState.challengeId) {
+                nextBtn.textContent = 'VERIFY CODE & SEND BRIEF';
+                nextBtn.disabled = false;
+            } else {
+                nextBtn.textContent = 'YES — CREATE MY PROJECT BRIEF';
+                nextBtn.disabled = false;
+            }
+        } else {
+            nextBtn.textContent = 'YES — CREATE MY PROJECT BRIEF';
+            nextBtn.disabled = false;
+        }
+        nextBtn.onclick = submitProject;
     } else {
+        nextBtn.disabled = false;
         nextBtn.textContent = 'Continue';
         nextBtn.onclick = nextStep;
     }
@@ -453,6 +475,22 @@ function showStep(idx) {
 function nextStep() {
     // Save data from current step
     saveCurrentStepData();
+
+    if (steps[currentStepIdx] === 'step-contact') {
+        const contactErr = validateBrainstormContact();
+        const errBox = document.getElementById('contact-step-error');
+        if (contactErr) {
+            if (errBox) {
+                errBox.style.display = 'block';
+                errBox.textContent = contactErr;
+            }
+            return;
+        }
+        if (errBox) {
+            errBox.style.display = 'none';
+            errBox.textContent = '';
+        }
+    }
     
     if (currentStepIdx < steps.length - 1) {
         currentStepIdx++;
@@ -461,6 +499,7 @@ function nextStep() {
 }
 
 function prevStep() {
+    saveCurrentStepData();
     if (currentStepIdx > 0) {
         currentStepIdx--;
         showStep(currentStepIdx);
@@ -520,12 +559,12 @@ function saveCurrentStepData() {
         projectData.story = document.getElementById('story-text').value;
     } else if (activeStep === 'step-contact') {
         projectData.contact = {
-            name: document.getElementById('contact-name').value,
-            company: document.getElementById('contact-company').value,
-            email: document.getElementById('contact-email').value,
-            phone: document.getElementById('contact-phone').value,
-            ig: document.getElementById('contact-ig').value,
-            project: document.getElementById('contact-project').value
+            name: document.getElementById('contact-name').value.trim(),
+            company: document.getElementById('contact-company').value.trim(),
+            email: document.getElementById('contact-email').value.trim(),
+            phone: document.getElementById('contact-phone').value.trim(),
+            ig: document.getElementById('contact-ig').value.trim(),
+            project: document.getElementById('contact-project').value.trim()
         };
     }
     
@@ -533,14 +572,25 @@ function saveCurrentStepData() {
     localStorage.setItem('redswitch_brainstorm', JSON.stringify(projectData));
 }
 
+function validateBrainstormContact() {
+    const c = projectData.contact || {};
+    if (!c.name) return 'Please ensure your name is filled out.';
+    if (!c.email || (window.RedSwitchOtp && !window.RedSwitchOtp.isValidEmail(c.email))) {
+        return 'Please enter a valid email address.';
+    }
+    if (!c.project) return 'Please enter your project name.';
+    return '';
+}
+
 function buildReview() {
     const rc = document.getElementById('review-content');
+    const esc = window.RedSwitchOtp ? window.RedSwitchOtp.escapeHtml : (v => String(v ?? ''));
     let html = '';
     
     const addSection = (title, val) => {
         if (!val || val.length === 0) return;
         const disp = Array.isArray(val) ? val.join(', ') : val;
-        html += `<div class="review-section"><div class="review-label">${title}</div><div class="review-value">${disp}</div></div>`;
+        html += `<div class="review-section"><div class="review-label">${esc(title)}</div><div class="review-value">${esc(disp)}</div></div>`;
     };
 
     addSection('Project Name', projectData.contact.project);
@@ -549,28 +599,16 @@ function buildReview() {
     addSection('Audience', projectData.audience);
     addSection('Creative Feel', projectData.feel);
     addSection('Vibe Notes', projectData.vibe);
-    addSection('Deliverables', projectData.deliverables.join(', ') + ' (' + projectData.volume + ')');
-    addSection('Production', projectData.location + ' | Talent: ' + projectData.talent.join(', '));
+    addSection('Deliverables', projectData.deliverables.join(', ') + (projectData.volume ? ' (' + projectData.volume + ')' : ''));
+    addSection('Production', (projectData.location || 'TBD') + ' | Talent: ' + projectData.talent.join(', '));
     addSection('Timeline', projectData.timeline + (projectData.deadlineDate ? ' (Deadline: ' + projectData.deadlineDate + ')' : ''));
     addSection('Story', projectData.story);
     
     rc.innerHTML = html;
 }
 
-async function submitProject() {
-    saveCurrentStepData();
-    
-    // Basic validation
-    if (!projectData.contact.name || !projectData.contact.email) {
-        alert("Please ensure your name and email are filled out on the Contact step.");
-        currentStepIdx = steps.indexOf('step-contact');
-        showStep(currentStepIdx);
-        return;
-    }
-
-    document.getElementById('next-btn').textContent = 'GENERATING BRIEF...';
-
-    // 1. Generate PDF (using jsPDF)
+function generateBriefPdf() {
+    if (!window.jspdf || !window.jspdf.jsPDF) return false;
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
     
@@ -613,22 +651,71 @@ async function submitProject() {
         writeLine("References", projectData.references.map(r => r.url + (r.notes ? ' - ' + r.notes : '')).join('\n'));
     }
     
-    // Save PDF
     doc.save(`RED_SWITCH_Brief_${projectData.contact.project || 'Project'}.pdf`);
+    return true;
+}
 
-    // 2. Submit to RED SWITCH via Mailto
-    let body = `RED SWITCH\nNEW PROJECT BRAINSTORM\n\n`;
-    body += `CLIENT\nName: ${projectData.contact.name}\nEmail: ${projectData.contact.email}\nPhone: ${projectData.contact.phone}\n\n`;
-    body += `PROJECT\nName: ${projectData.contact.project}\nService: ${projectData.service}\n\n`;
-    body += `Please see the downloaded PDF brief for full details.`;
-    
-    const mailto = `mailto:create@redswitchstudios.com?subject=New Project Brief: ${encodeURIComponent(projectData.contact.project)}&body=${encodeURIComponent(body)}`;
-    
-    setTimeout(() => {
-        window.location.href = mailto;
-        localStorage.removeItem('redswitch_brainstorm');
-        document.getElementById('next-btn').textContent = 'SENT!';
-    }, 1500);
+const brainstormOtp = window.RedSwitchOtp
+    ? window.RedSwitchOtp.createOtpController({
+          formType: 'brainstorm',
+          panelEl: document.getElementById('brainstorm-otp-panel'),
+          statusEl: document.getElementById('brainstorm-status'),
+          submitBtn: document.getElementById('next-btn'),
+          idleButtonText: 'YES — CREATE MY PROJECT BRIEF',
+          requestingButtonText: 'SENDING CODE...',
+          verifyButtonText: 'VERIFY CODE & SEND BRIEF',
+          verifyingButtonText: 'VERIFYING & SENDING...',
+          getEmail: () => (projectData.contact ? projectData.contact.email : ''),
+          getName: () => (projectData.contact ? projectData.contact.name : ''),
+          validateBeforeRequest: () => validateBrainstormContact(),
+          getSubmission: () => ({
+              ...projectData,
+              contact: {
+                  ...projectData.contact,
+                  email: window.RedSwitchOtp.normalizeEmail(projectData.contact.email),
+              },
+          }),
+          onSuccess: () => {
+              let pdfDownloaded = false;
+              try {
+                  pdfDownloaded = generateBriefPdf();
+              } catch (err) {
+                  console.error('PDF generation failed:', err);
+              }
+              localStorage.removeItem('redswitch_brainstorm');
+              const nextBtn = document.getElementById('next-btn');
+              if (nextBtn) {
+                  nextBtn.textContent = 'SENT!';
+                  nextBtn.disabled = true;
+              }
+              brainstormOtp.setStatus(
+                  'success',
+                  pdfDownloaded
+                      ? 'Email verified. Your project brief has been delivered to RED SWITCH and your PDF copy has been downloaded.'
+                      : 'Email verified. Your project brief has been delivered to RED SWITCH.'
+              );
+          },
+      })
+    : null;
+
+async function submitProject() {
+    saveCurrentStepData();
+
+    const contactErr = validateBrainstormContact();
+    if (contactErr) {
+        currentStepIdx = steps.indexOf('step-contact');
+        showStep(currentStepIdx);
+        const errBox = document.getElementById('contact-step-error');
+        if (errBox) {
+            errBox.style.display = 'block';
+            errBox.textContent = contactErr;
+        }
+        return;
+    }
+
+    if (brainstormOtp) {
+        await brainstormOtp.handlePrimaryAction();
+    }
 }
 
 // Check for saved progress

@@ -692,7 +692,9 @@ Share your idea, vision or business goal and let’s engineer a cinematic visual
 
 </div>
 
-<div id="form-status" style="display:none;margin-bottom:22px;padding:16px 20px;border-radius:14px;font-size:13px;letter-spacing:.06em;line-height:1.6;"></div>
+<div id="otp-verification-panel" style="display:none;"></div>
+
+<div id="form-status" role="status" aria-live="polite" style="display:none;margin-bottom:22px;padding:16px 20px;border-radius:14px;font-size:13px;letter-spacing:.06em;line-height:1.6;"></div>
 
 <button type="submit" class="submit-btn">
 Send Inquiry
@@ -737,6 +739,7 @@ Send Inquiry
     </div>
 </footer>
 
+<script src="assets/js/supabase-otp.js"></script>
 <script>
 
 
@@ -771,43 +774,65 @@ if (connectBtn) {
     });
 }
 
-// Client-side Form Validation & Direct Submission Workflow
+// Client-side Form Validation & Supabase Email OTP Verification Workflow
 const projectForm = document.getElementById('project-form');
 const formStatus = document.getElementById('form-status');
+const otpPanel = document.getElementById('otp-verification-panel');
 
-if (projectForm) {
+if (projectForm && window.RedSwitchOtp) {
+    const nameInput = document.getElementById('form-name');
+    const emailInput = document.getElementById('form-email');
+    const messageInput = document.getElementById('form-message');
+    const submitBtn = projectForm.querySelector('.submit-btn');
+
+    const otpController = window.RedSwitchOtp.createOtpController({
+        formType: 'contact',
+        panelEl: otpPanel,
+        statusEl: formStatus,
+        submitBtn,
+        idleButtonText: 'Send Inquiry',
+        requestingButtonText: 'Sending Code...',
+        verifyButtonText: 'Verify Code & Send Inquiry',
+        verifyingButtonText: 'Verifying & Sending...',
+        getEmail: () => (emailInput ? emailInput.value : ''),
+        getName: () => (nameInput ? nameInput.value : ''),
+        validateBeforeRequest: () => {
+            const name = nameInput ? nameInput.value.trim() : '';
+            const email = emailInput ? emailInput.value.trim() : '';
+            const message = messageInput ? messageInput.value.trim() : '';
+            if (!name || !email || !message) {
+                return 'Please fill out all fields before submitting.';
+            }
+            if (!window.RedSwitchOtp.isValidEmail(email)) {
+                return 'Please enter a valid email address.';
+            }
+            return '';
+        },
+        getSubmission: () => ({
+            name: nameInput ? nameInput.value.trim() : '',
+            email: emailInput ? window.RedSwitchOtp.normalizeEmail(emailInput.value) : '',
+            message: messageInput ? messageInput.value.trim() : '',
+        }),
+        onSuccess: () => {
+            const submittedName = nameInput ? nameInput.value.trim() : '';
+            projectForm.reset();
+            otpController.resetChallenge();
+            otpController.setStatus(
+                'success',
+                `Thank you, ${submittedName || 'there'}. Your email has been verified and your inquiry has been delivered to RED SWITCH.`
+            );
+        },
+    });
+
+    if (emailInput) {
+        emailInput.addEventListener('input', () => {
+            otpController.syncEmail(emailInput.value);
+        });
+    }
+
     projectForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const nameInput = document.getElementById('form-name');
-        const emailInput = document.getElementById('form-email');
-        const messageInput = document.getElementById('form-message');
-
-        const name = nameInput ? nameInput.value.trim() : '';
-        const email = emailInput ? emailInput.value.trim() : '';
-        const message = messageInput ? messageInput.value.trim() : '';
-
-        if (!name || !email || !message) {
-            formStatus.style.display = 'block';
-            formStatus.style.color = '#DC0915';
-            formStatus.style.border = '1px solid rgba(220, 9, 21, 0.35)';
-            formStatus.style.background = 'rgba(220, 9, 21, 0.08)';
-            formStatus.textContent = 'Please fill out all fields before submitting.';
-            return;
-        }
-
-        // Display editorial confirmation status
-        formStatus.style.display = 'block';
-        formStatus.style.color = '#000000';
-        formStatus.style.border = '1px solid rgba(220, 9, 21, 0.35)';
-        formStatus.style.background = 'rgba(233, 199, 175, 0.35)';
-        formStatus.textContent = `Thank you, ${name}. Your inquiry has been prepared. Opening your email client to connect with RED SWITCH...`;
-
-        // Direct mailto link workflow
-        const mailtoUrl = `mailto:create@redswitchstudios.com?subject=${encodeURIComponent('Project Inquiry - ' + name)}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\nProject Details:\n' + message)}`;
-
-        setTimeout(() => {
-            window.location.href = mailtoUrl;
-        }, 800);
+        otpController.handlePrimaryAction();
     });
 }
 

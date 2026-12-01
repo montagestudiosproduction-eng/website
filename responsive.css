@@ -416,3 +416,51 @@ body:not(.theme-dark) .footer-logo-icon {
     max-width: calc(100vw - 24px);
   }
 }
+
+/* Phase 3 OTP Verification Panel & Touch-Target Safety (320px - Desktop) */
+.rs-otp-box,
+.rs-otp-row,
+.rs-otp-input,
+.rs-otp-resend {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.rs-otp-input,
+.rs-otp-resend {
+  min-height: 48px !important;
+}
+
+#form-status,
+#brainstorm-status,
+#contact-step-error,
+#review-content,
+#review-content .review-value {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 480px) {
+  .rs-otp-box {
+    padding: 16px 14px !important;
+  }
+
+  .rs-otp-row {
+    flex-direction: column !important;
+  }
+
+  .rs-otp-input,
+  .rs-otp-resend {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+
+  .rs-otp-input {
+    letter-spacing: 0.22em !important;
+    font-size: 18px !important;
+  }
+
+  #review-content {
+    padding: 22px 18px !important;
+  }
+}
