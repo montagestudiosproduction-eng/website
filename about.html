@@ -93,7 +93,7 @@ h1, h2, h3, h4,
     letter-spacing: -0.01em;
 }
 
-body, p, span, a, button, 
+body, p, a, button, 
 .subtext, 
 .eyebrow, 
 .timeline-node-label {
@@ -902,7 +902,7 @@ a {
     .about-hero {
         grid-template-columns: 1fr;
         gap: 3rem;
-        padding: 6rem 1.5rem 3rem;
+        padding: 7.5rem 1.5rem 3.5rem;
         min-height: auto;
     }
     .hero-headline {
@@ -963,7 +963,7 @@ a {
     .nav-links { gap: 14px; font-size: 7px; }
     .book-btn { padding: 10px 14px; font-size: 7px; }
     .about-hero {
-        padding: 5rem 1.25rem 2.5rem;
+        padding: 7.5rem 1.25rem 3rem;
     }
     .about-who {
         grid-template-columns: 1fr;
@@ -1044,6 +1044,8 @@ a {
 }
 
 </style>
+<link rel="stylesheet" href="responsive.css">
+<script src="nav.js" defer></script>
 </head>
 
 <body>
@@ -1067,6 +1069,11 @@ a {
             <a href="contact.html" class="book-btn">
                 Book Now
             </a>
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
         </div>
     </div>
 </header>

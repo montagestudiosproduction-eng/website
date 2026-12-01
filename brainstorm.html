@@ -44,7 +44,7 @@ h1, h2, h3, h4,
     letter-spacing: -0.01em;
 }
 
-body, p, span, a, button, input, textarea,
+body, p, a, button, input, textarea,
 .wizard-subtitle,
 .option-card span,
 .review-label,
@@ -53,7 +53,7 @@ body, p, span, a, button, input, textarea,
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Inter',sans-serif; background:#FFFFFF; color:#000000; overflow-x:hidden; }
+body { font-family:'Inter',sans-serif; background:#FFFFFF; color:#000000; overflow-x:hidden; min-height:100vh; display:flex; flex-direction:column; }
 a { text-decoration:none; color:inherit; }
 .container { width:min(1280px,92%); margin:auto; }
 
@@ -70,8 +70,8 @@ a { text-decoration:none; color:inherit; }
 .book-btn:hover { background: #B00711; border-color: #B00711; color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28); }
 
 /* WIZARD STYLES */
-.wizard-section { padding: 160px 0 100px; min-height: 100vh; display: flex; flex-direction: column; background: #FFFFFF; }
-.wizard-content { max-width: 800px; margin: 0 auto; width: 100%; flex-grow: 1; }
+.wizard-section { padding: 150px 0 90px; flex: 1 0 auto; display: flex; flex-direction: column; background: #FFFFFF; }
+.wizard-content { max-width: 800px; margin: 0 auto; width: min(800px, 92%); flex-grow: 1; }
 .step-container { display: none; animation: fadeIn 0.4s ease forwards; }
 .step-container.active { display: block; }
 
@@ -80,7 +80,7 @@ a { text-decoration:none; color:inherit; }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.wizard-title { font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -2px; margin-bottom: 16px; line-height: 1.1; color: #000000; }
+.wizard-title { font-size: clamp(28px, 5vw, 56px); font-weight: 800; letter-spacing: -0.01em; margin-bottom: 16px; line-height: 1.1; color: #000000; }
 .wizard-subtitle { font-size: 16px; color: rgba(0, 0, 0, 0.65); line-height: 1.6; margin-bottom: 48px; }
 
 /* Selection Cards */
@@ -114,16 +114,32 @@ textarea { min-height: 160px; resize: vertical; }
 .review-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: #DC0915; font-weight: 700; margin-bottom: 8px; }
 .review-value { font-size: 16px; line-height: 1.6; color: #000000; }
 
+/* FOOTER (SEAMLESS WHITE EDITORIAL STYLE) */
+.footer { padding: 100px 0 60px; background: #FFFFFF; color: #000000; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+.footer-content { display: flex; justify-content: space-between; align-items: flex-start; gap: 60px; flex-wrap: wrap; }
+.footer-brand { max-width: 320px; }
+.footer-logo { display: inline-flex; align-items: center; gap: 14px; font-family: var(--font-heading); font-size: 32px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #000000; }
+.footer-logo-icon { height: 40px; width: auto; object-fit: contain; display: block; flex-shrink: 0; filter: none; }
+.footer-statement { margin-top: 16px; font-size: 14px; line-height: 1.6; color: rgba(0, 0, 0, 0.65); }
+.footer-nav, .footer-social { display: flex; flex-direction: column; gap: 14px; }
+.footer-nav a, .footer-social a { font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #000000; text-decoration: none; transition: color .3s ease; }
+.footer-nav a:hover, .footer-social a:hover { color: #DC0915; }
+.footer-bottom { margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(0, 0, 0, 0.08); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: rgba(0, 0, 0, 0.55); }
+.footer-bottom p { color: rgba(0, 0, 0, 0.55); }
+
 @media(max-width:768px){
-    .navbar { padding: 18px 0; }
-    .nav-links, .book-btn { display: none; }
     .wizard-section { padding: 120px 0 60px; }
     .options-grid { grid-template-columns: 1fr; }
     .wizard-nav { flex-direction: column-reverse; gap: 20px; }
     .btn-nav { width: 100%; }
+    .footer { padding: 70px 0 40px; }
+    .footer-content { flex-direction: column; gap: 36px; }
+    .footer-bottom { margin-top: 40px; padding-top: 20px; }
 }
 
 </style>
+<link rel="stylesheet" href="responsive.css">
+<script src="nav.js" defer></script>
 </head>
 <body>
 <div class="custom-cursor"></div>
@@ -139,6 +155,11 @@ textarea { min-height: 160px; resize: vertical; }
                 <a href="contact.html">Contact</a>
             </nav>
             <a href="contact.html" class="book-btn">Book Now</a>
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
         </div>
     </div>
 </header>
@@ -335,6 +356,35 @@ textarea { min-height: 160px; resize: vertical; }
 
     </div>
 </section>
+
+<!-- UNIFIED LUXURY FOOTER -->
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <img src="assets/images/redswitch-logo.png" alt="" class="footer-logo-icon">
+                <span class="brand-wordmark"><span class="brand-red">RED</span> SWITCH</span><sup>®</sup>
+            </div>
+            <p class="footer-statement">
+                Cinematic storytelling for modern brands.
+            </p>
+        </div>
+        <div class="footer-nav">
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:create@redswitchstudios.com">Email</a>
+            <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>© 2026 <span class="brand-red">RED</span> SWITCH</p>
+    </div>
+</footer>
 
 <script>
 // Data Model
