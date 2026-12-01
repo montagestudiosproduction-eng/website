@@ -79,7 +79,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 768 && toggle.getAttribute('aria-expanded') === 'true') {
+      if (window.innerWidth > 899 && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
       } else if (toggle.getAttribute('aria-expanded') === 'true') {
         syncDrawerOffset();

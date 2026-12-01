@@ -207,31 +207,37 @@ body:not(.theme-dark) .footer-logo-icon {
   height: 40px !important;
 }
 
-@media (max-width: 768px) {
-  .navbar {
-    padding: 14px 0 !important;
-  }
-
+/* Tablet Landscape / Small Laptop Header Balance (900px - 1199px) */
+@media (min-width: 900px) and (max-width: 1199px) {
   .nav-wrapper {
-    width: min(1280px, 92%);
-    gap: 10px;
-  }
-
-  .logo {
-    font-size: clamp(16px, 4.4vw, 20px) !important;
-    letter-spacing: 0.06em !important;
-    gap: 8px !important;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .nav-logo-icon {
-    height: 26px !important;
+    width: min(1280px, 94%);
+    gap: 24px;
   }
 
   .nav-right {
-    gap: 10px !important;
+    gap: clamp(20px, 2.2vw, 32px);
+  }
+
+  .nav-links {
+    gap: clamp(20px, 2.5vw, 34px);
+    letter-spacing: clamp(0.18em, 0.25vw, 0.26em);
+  }
+
+  .navbar .book-btn {
+    padding: 11px 22px;
+    letter-spacing: 0.24em;
+  }
+}
+
+/* Mobile & Tablet Portrait Drawer Navigation (<= 899px) */
+@media (max-width: 899px) {
+  .nav-wrapper {
+    width: min(1280px, 94%);
+    gap: 16px;
+  }
+
+  .nav-right {
+    gap: 14px !important;
     flex-shrink: 0;
   }
 
@@ -252,12 +258,33 @@ body:not(.theme-dark) .footer-logo-icon {
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    padding: 10px 15px !important;
-    font-size: 9px !important;
-    letter-spacing: 0.16em !important;
+    padding: 11px 22px;
+    font-size: 10px;
+    letter-spacing: 0.24em;
     line-height: 1;
   }
+}
 
+/* Tablet Portrait Proportions (768px - 899px): Preserve Full Logo Size */
+@media (min-width: 768px) and (max-width: 899px) {
+  .navbar {
+    padding: 18px 0 !important;
+  }
+
+  .logo {
+    font-size: 22px !important;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-logo-icon {
+    height: 30px !important;
+  }
+}
+
+/* Mobile Layout, Filter Wrap & Touch Targets (<= 768px) */
+@media (max-width: 768px) {
   .hero .book-btn {
     min-height: 44px;
     display: inline-flex;
@@ -333,6 +360,41 @@ body:not(.theme-dark) .footer-logo-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+/* Preserve Existing Mobile Header Sizing Below 768px */
+@media (max-width: 767px) {
+  .navbar {
+    padding: 14px 0 !important;
+  }
+
+  .nav-wrapper {
+    width: min(1280px, 92%);
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: clamp(16px, 4.4vw, 20px) !important;
+    letter-spacing: 0.06em !important;
+    gap: 8px !important;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-logo-icon {
+    height: 26px !important;
+  }
+
+  .nav-right {
+    gap: 10px !important;
+  }
+
+  .navbar .book-btn {
+    padding: 10px 15px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.16em !important;
   }
 }
 
