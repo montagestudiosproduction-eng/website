@@ -431,6 +431,14 @@ body:not(.theme-dark) .footer-logo-icon {
   min-height: 48px !important;
 }
 
+.rs-otp-input:focus-visible,
+.rs-otp-resend:focus-visible,
+#project-form .submit-btn:focus-visible,
+.wizard-nav .btn-nav:focus-visible {
+  outline: 2px solid #DC0915;
+  outline-offset: 2px;
+}
+
 #form-status,
 #brainstorm-status,
 #contact-step-error,

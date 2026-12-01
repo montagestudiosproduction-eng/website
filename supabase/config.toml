@@ -416,7 +416,7 @@ enabled = true
 
 
 [functions.otp-request]
-verify_jwt = true
+verify_jwt = false
 
 [functions.otp-verify]
-verify_jwt = true
+verify_jwt = false

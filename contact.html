@@ -672,23 +672,23 @@ Start a Project
 Share your idea, vision or business goal and let’s engineer a cinematic visual system around it.
 </p>
 
-<form id="project-form">
+<form id="project-form" novalidate>
 
 <div class="form-group">
 
-<input type="text" id="form-name" placeholder="Your Name" required>
+<input type="text" id="form-name" placeholder="Your Name" aria-label="Your Name" required>
 
 </div>
 
 <div class="form-group">
 
-<input type="email" id="form-email" placeholder="Your Email" required>
+<input type="email" id="form-email" placeholder="Your Email" aria-label="Your Email" required>
 
 </div>
 
 <div class="form-group">
 
-<textarea id="form-message" placeholder="Tell us about your project" required></textarea>
+<textarea id="form-message" placeholder="Tell us about your project" aria-label="Tell us about your project" required></textarea>
 
 </div>
 
@@ -743,13 +743,20 @@ Send Inquiry
 <script>
 
 
+// Client-side Form Validation & Supabase Email OTP Verification Workflow
+const projectForm = document.getElementById('project-form');
+const formStatus = document.getElementById('form-status');
+const otpPanel = document.getElementById('otp-verification-panel');
+let contactOtpController = null;
+
 // Topic pre-fill and smooth scroll
 document.querySelectorAll('.contact-links a').forEach(tag => {
     tag.addEventListener('click', (e) => {
         e.preventDefault();
+        if (contactOtpController && contactOtpController.getState().completed) return;
         const topic = tag.textContent.trim();
         const msg = document.getElementById('form-message');
-        if (msg) {
+        if (msg && !msg.readOnly) {
             msg.value = `Interested in ${topic} consultation: `;
             msg.focus();
         }
@@ -769,15 +776,10 @@ if (connectBtn) {
         if (formEl) {
             formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             const nameInput = document.getElementById('form-name');
-            if (nameInput) nameInput.focus();
+            if (nameInput && !nameInput.readOnly) nameInput.focus();
         }
     });
 }
-
-// Client-side Form Validation & Supabase Email OTP Verification Workflow
-const projectForm = document.getElementById('project-form');
-const formStatus = document.getElementById('form-status');
-const otpPanel = document.getElementById('otp-verification-panel');
 
 if (projectForm && window.RedSwitchOtp) {
     const nameInput = document.getElementById('form-name');
@@ -794,6 +796,7 @@ if (projectForm && window.RedSwitchOtp) {
         requestingButtonText: 'Sending Code...',
         verifyButtonText: 'Verify Code & Send Inquiry',
         verifyingButtonText: 'Verifying & Sending...',
+        savedWarningButtonText: 'Submission Saved — Email Pending',
         getEmail: () => (emailInput ? emailInput.value : ''),
         getName: () => (nameInput ? nameInput.value : ''),
         validateBeforeRequest: () => {
@@ -822,7 +825,18 @@ if (projectForm && window.RedSwitchOtp) {
                 `Thank you, ${submittedName || 'there'}. Your email has been verified and your inquiry has been delivered to RED SWITCH.`
             );
         },
+        onSavedWithWarning: (resData, warningMsg) => {
+            if (nameInput) nameInput.readOnly = true;
+            if (emailInput) emailInput.readOnly = true;
+            if (messageInput) messageInput.readOnly = true;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submission Saved — Email Pending';
+            }
+            otpController.setStatus('warning', warningMsg);
+        },
     });
+    contactOtpController = otpController;
 
     if (emailInput) {
         emailInput.addEventListener('input', () => {

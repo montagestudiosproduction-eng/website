@@ -2,13 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 
+const EXPECTED_SUPABASE_URL = 'https://ecekehsbcxdderswmigq.supabase.co';
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const ALLOWED_ORIGIN = process.env.CORS_TEST_ORIGIN || 'https://redswitchstudios.com';
-const HAS_LIVE_CREDS = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_SERVICE_ROLE_KEY);
+const HAS_ANON_LIVE_CREDS = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+const HAS_SERVICE_LIVE_CREDS = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_SERVICE_ROLE_KEY);
+
+function assertAllowedSupabaseTarget() {
+    if (SUPABASE_URL !== EXPECTED_SUPABASE_URL) {
+        throw new Error(
+            `Safety guard blocked live integration run: SUPABASE_URL must exactly equal ${EXPECTED_SUPABASE_URL} (received ${SUPABASE_URL ? `"${SUPABASE_URL}"` : '<unset>'}).`,
+        );
+    }
+}
+
+if (SUPABASE_URL !== undefined && SUPABASE_URL !== '' && SUPABASE_URL !== EXPECTED_SUPABASE_URL) {
+    assertAllowedSupabaseTarget();
+}
 
 async function callRest(path, { method = 'GET', key, body, headers = {} } = {}) {
+    assertAllowedSupabaseTarget();
     const res = await fetch(`${SUPABASE_URL}${path}`, {
         method,
         headers: {
@@ -30,10 +45,11 @@ async function callRest(path, { method = 'GET', key, body, headers = {} } = {}) 
 }
 
 test('live RLS blocks anon access to otp_challenges, otp_rate_limits, form_submissions, and OTP RPCs', async (t) => {
-    if (!HAS_LIVE_CREDS) {
-        t.skip('Set SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY to execute live Supabase integration checks.');
+    if (!HAS_ANON_LIVE_CREDS) {
+        t.skip('Set SUPABASE_URL and SUPABASE_ANON_KEY to execute live anonymous RLS checks.');
         return;
     }
+    assertAllowedSupabaseTarget();
 
     for (const table of ['otp_challenges', 'otp_rate_limits', 'form_submissions']) {
         const getRes = await callRest(`/rest/v1/${table}?select=*`, { key: SUPABASE_ANON_KEY });
@@ -88,10 +104,11 @@ test('live RLS blocks anon access to otp_challenges, otp_rate_limits, form_submi
 });
 
 test('live Edge Functions enforce strict CORS allowlist and input validation', async (t) => {
-    if (!HAS_LIVE_CREDS || process.env.RUN_PHASE3_DEPLOYED_EDGE_TESTS !== '1') {
-        t.skip('Set live Supabase credentials and RUN_PHASE3_DEPLOYED_EDGE_TESTS=1 after deploying Phase 3 Edge Functions.');
+    if (!HAS_ANON_LIVE_CREDS || process.env.RUN_PHASE3_DEPLOYED_EDGE_TESTS !== '1') {
+        t.skip('Set SUPABASE_URL, SUPABASE_ANON_KEY, and RUN_PHASE3_DEPLOYED_EDGE_TESTS=1 after deploying Phase 3 Edge Functions.');
         return;
     }
+    assertAllowedSupabaseTarget();
 
     // 1. Approved origin preflight echoes specific origin (never *)
     const okOpt = await fetch(`${SUPABASE_URL}/functions/v1/otp-request`, {
@@ -138,10 +155,11 @@ test('live Edge Functions enforce strict CORS allowlist and input validation', a
 });
 
 test('live Postgres RPCs enforce cooldown, rate-limit-first prepare/finalize, expiry, replay FK block, and cleanup', async (t) => {
-    if (!HAS_LIVE_CREDS || process.env.RUN_PHASE3_DEPLOYED_DB_TESTS !== '1') {
-        t.skip('Set live Supabase credentials and RUN_PHASE3_DEPLOYED_DB_TESTS=1 after applying Phase 3 additive migration.');
+    if (!HAS_SERVICE_LIVE_CREDS || process.env.RUN_PHASE3_DEPLOYED_DB_TESTS !== '1') {
+        t.skip('Set live Supabase service-role credentials and RUN_PHASE3_DEPLOYED_DB_TESTS=1 after applying Phase 3 additive migration.');
         return;
     }
+    assertAllowedSupabaseTarget();
 
     const testId = crypto.randomBytes(6).toString('hex');
     const testEmail = `integration-${testId}@example.test`;

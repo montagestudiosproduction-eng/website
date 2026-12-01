@@ -75,6 +75,10 @@
             el.style.color = '#DC0915';
             el.style.border = '1px solid rgba(220, 9, 21, 0.35)';
             el.style.background = 'rgba(220, 9, 21, 0.08)';
+        } else if (type === 'warning') {
+            el.style.color = '#7A4B00';
+            el.style.border = '1px solid rgba(180, 110, 0, 0.45)';
+            el.style.background = 'rgba(255, 244, 224, 0.92)';
         } else if (type === 'success') {
             el.style.color = '#0F5132';
             el.style.border = '1px solid rgba(25, 135, 84, 0.35)';
@@ -96,11 +100,13 @@
             requestingButtonText = 'Sending Code...',
             verifyButtonText = 'Verify Code & Send',
             verifyingButtonText = 'Verifying...',
+            savedWarningButtonText = 'Submission Saved — Email Pending',
             getEmail,
             getName,
             validateBeforeRequest,
             getSubmission,
             onSuccess,
+            onSavedWithWarning,
         } = config;
 
         const state = {
@@ -108,24 +114,30 @@
             targetEmail: '',
             cooldownRemaining: 0,
             cooldownTimer: null,
+            expiresAtMs: 0,
             busy: false,
             completed: false,
+            submissionSaved: false,
         };
 
         let codeInputEl = null;
         let targetEmailEl = null;
+        let expiryEl = null;
         let resendBtnEl = null;
 
         function ensurePanelMarkup() {
             if (!panelEl || panelEl.dataset.otpMounted === '1') return;
             panelEl.dataset.otpMounted = '1';
+            const panelUid = `${formType || 'form'}-${Math.random().toString(36).slice(2, 8)}`;
+            const hintId = `rs-otp-hint-${panelUid}`;
+            const expiryId = `rs-otp-expiry-${panelUid}`;
             panelEl.innerHTML = `
                 <div class="rs-otp-box" style="box-sizing:border-box;max-width:100%;margin-bottom:22px;padding:18px;border-radius:16px;border:1px solid rgba(220,9,21,0.28);background:#FFFFFF;">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                         <span style="font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#DC0915;">Email Verification</span>
-                        <span class="rs-otp-expiry" style="font-size:11px;letter-spacing:0.06em;color:rgba(0,0,0,0.55);">Expires in 10 min</span>
+                        <span id="${expiryId}" class="rs-otp-expiry" style="font-size:11px;letter-spacing:0.06em;color:rgba(0,0,0,0.55);">Expires in 10:00</span>
                     </div>
-                    <p class="rs-otp-hint" style="margin:0 0 14px;font-size:13px;line-height:1.6;color:rgba(0,0,0,0.72);overflow-wrap:anywhere;">
+                    <p id="${hintId}" class="rs-otp-hint" style="margin:0 0 14px;font-size:13px;line-height:1.6;color:rgba(0,0,0,0.72);overflow-wrap:anywhere;">
                         Enter the 6-digit code sent to <strong class="rs-otp-email" style="color:#000000;overflow-wrap:anywhere;"></strong>.
                     </p>
                     <div class="rs-otp-row" style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;max-width:100%;">
@@ -137,6 +149,7 @@
                             autocomplete="one-time-code"
                             placeholder="000000"
                             aria-label="6-digit verification code"
+                            aria-describedby="${hintId} ${expiryId}"
                             class="rs-otp-input"
                             style="box-sizing:border-box;flex:1 1 150px;min-width:0;min-height:48px;margin-bottom:0;padding:12px 14px;border:1px solid rgba(0,0,0,0.18);border-radius:12px;background:#FAF6F3;color:#000000;font-size:20px;font-weight:700;letter-spacing:0.28em;text-align:center;"
                         />
@@ -151,6 +164,7 @@
 
             codeInputEl = panelEl.querySelector('.rs-otp-input');
             targetEmailEl = panelEl.querySelector('.rs-otp-email');
+            expiryEl = panelEl.querySelector('.rs-otp-expiry');
             resendBtnEl = panelEl.querySelector('.rs-otp-resend');
 
             codeInputEl.addEventListener('input', () => {
@@ -179,8 +193,25 @@
             }
         }
 
+        function updateExpiryLabel() {
+            if (!expiryEl || !state.expiresAtMs) return;
+            const remainingSecs = Math.max(0, Math.ceil((state.expiresAtMs - Date.now()) / 1000));
+            if (remainingSecs <= 0) {
+                expiryEl.textContent = 'Code expired — click Resend Code';
+                expiryEl.style.color = '#DC0915';
+                return;
+            }
+            const mins = Math.floor(remainingSecs / 60);
+            const secs = String(remainingSecs % 60).padStart(2, '0');
+            expiryEl.textContent = `Expires in ${mins}:${secs}`;
+            expiryEl.style.color = 'rgba(0,0,0,0.55)';
+        }
+
         function updateResendButton() {
             if (!resendBtnEl) return;
+            if (typeof resendBtnEl.setAttribute === 'function') {
+                resendBtnEl.setAttribute('aria-busy', state.busy ? 'true' : 'false');
+            }
             if (state.cooldownRemaining > 0) {
                 resendBtnEl.disabled = true;
                 resendBtnEl.style.opacity = '0.55';
@@ -198,11 +229,16 @@
             stopCooldownTimer();
             state.cooldownRemaining = Math.max(0, Math.ceil(Number(seconds) || 0));
             updateResendButton();
-            if (state.cooldownRemaining <= 0) return;
+            updateExpiryLabel();
+            if (state.cooldownRemaining <= 0 && !state.expiresAtMs) return;
             state.cooldownTimer = setInterval(() => {
-                state.cooldownRemaining = Math.max(0, state.cooldownRemaining - 1);
-                updateResendButton();
-                if (state.cooldownRemaining <= 0) {
+                if (state.cooldownRemaining > 0) {
+                    state.cooldownRemaining = Math.max(0, state.cooldownRemaining - 1);
+                    updateResendButton();
+                }
+                updateExpiryLabel();
+                const expired = !state.expiresAtMs || state.expiresAtMs <= Date.now();
+                if (state.cooldownRemaining <= 0 && expired) {
                     stopCooldownTimer();
                 }
             }, 1000);
@@ -231,15 +267,21 @@
             state.challengeId = null;
             state.targetEmail = '';
             state.cooldownRemaining = 0;
+            state.expiresAtMs = 0;
             state.completed = false;
+            state.submissionSaved = false;
             hidePanel();
             if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.textContent = idleButtonText;
+                if (typeof submitBtn.setAttribute === 'function') {
+                    submitBtn.setAttribute('aria-busy', 'false');
+                }
             }
         }
 
         function syncEmail(email) {
+            if (state.completed) return;
             const normalized = normalizeEmail(email);
             if (state.challengeId && state.targetEmail && normalized !== state.targetEmail) {
                 resetChallenge();
@@ -252,11 +294,15 @@
             if (submitBtn) {
                 submitBtn.disabled = isBusy || state.completed;
                 if (btnLabel) submitBtn.textContent = btnLabel;
+                if (typeof submitBtn.setAttribute === 'function') {
+                    submitBtn.setAttribute('aria-busy', isBusy ? 'true' : 'false');
+                }
             }
             updateResendButton();
         }
 
         async function requestCode({ isResend = false } = {}) {
+            if (state.busy || state.completed) return;
             const validationError = validateBeforeRequest ? validateBeforeRequest() : '';
             if (validationError) {
                 setStatusBox(statusEl, 'error', validationError);
@@ -294,6 +340,9 @@
 
             state.challengeId = res.data.challengeId;
             state.targetEmail = email;
+            const parsedExpiry = res.data.expiresAt ? Date.parse(res.data.expiresAt) : NaN;
+            const expirySecs = Number(res.data.expirySeconds) || 600;
+            state.expiresAtMs = Number.isFinite(parsedExpiry) ? parsedExpiry : Date.now() + expirySecs * 1000;
             showPanel(email);
             startCooldown(res.data.cooldownSeconds || 60);
             setBusy(false, verifyButtonText);
@@ -305,7 +354,7 @@
         }
 
         async function handleResend() {
-            if (state.busy || state.cooldownRemaining > 0 || !state.challengeId) return;
+            if (state.busy || state.completed || state.cooldownRemaining > 0 || !state.challengeId) return;
             await requestCode({ isResend: true });
         }
 
@@ -313,6 +362,20 @@
             const email = normalizeEmail(getEmail());
             if (!state.challengeId || email !== state.targetEmail) {
                 await requestCode({ isResend: false });
+                return;
+            }
+
+            if (state.expiresAtMs && Date.now() > state.expiresAtMs) {
+                if (codeInputEl) codeInputEl.value = '';
+                updateExpiryLabel();
+                setStatusBox(
+                    statusEl,
+                    'error',
+                    'This verification code has expired. Please click Resend Code to receive a new 6-digit code.',
+                );
+                if (resendBtnEl && !resendBtnEl.disabled && typeof resendBtnEl.focus === 'function') {
+                    resendBtnEl.focus();
+                }
                 return;
             }
 
@@ -342,12 +405,37 @@
 
             if (!res.ok) {
                 const errCode = res.data.code;
+                if (errCode === 'EMAIL_DELIVERY_FAILED' && res.data.submissionSaved === true) {
+                    stopCooldownTimer();
+                    state.completed = true;
+                    state.submissionSaved = true;
+                    state.challengeId = null;
+                    state.expiresAtMs = 0;
+                    hidePanel();
+                    setBusy(false, savedWarningButtonText);
+                    const subRef = res.data.submissionId ? ` Submission ID: ${res.data.submissionId}.` : '';
+                    const warningMsg =
+                        `Your email was verified and your submission was saved, but the email notification could not be delivered.${subRef} Do not resubmit — please contact create@redswitchstudios.com directly if urgent.`;
+                    setStatusBox(statusEl, 'warning', warningMsg);
+                    if (onSavedWithWarning) {
+                        await onSavedWithWarning(res.data, warningMsg);
+                    }
+                    return;
+                }
                 if (errCode === 'ALREADY_CONSUMED' || errCode === 'CHALLENGE_NOT_FOUND') {
                     resetChallenge();
                     setBusy(false, idleButtonText);
                 } else {
                     setBusy(false, verifyButtonText);
-                    if (errCode === 'OTP_EXPIRED' || errCode === 'MAX_ATTEMPTS') {
+                    if (errCode === 'OTP_EXPIRED') {
+                        state.expiresAtMs = Date.now() - 1000;
+                        updateExpiryLabel();
+                        if (codeInputEl) codeInputEl.value = '';
+                    } else if (errCode === 'MAX_ATTEMPTS') {
+                        if (expiryEl) {
+                            expiryEl.textContent = '5/5 attempts used — click Resend Code';
+                            expiryEl.style.color = '#DC0915';
+                        }
                         if (codeInputEl) codeInputEl.value = '';
                     }
                 }
@@ -361,7 +449,9 @@
 
             stopCooldownTimer();
             state.completed = true;
+            state.submissionSaved = true;
             state.challengeId = null;
+            state.expiresAtMs = 0;
             hidePanel();
             setBusy(false, verifyButtonText);
             setStatusBox(statusEl, 'success', res.data.message || 'Verified and delivered to RED SWITCH.');

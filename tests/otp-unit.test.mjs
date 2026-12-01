@@ -779,11 +779,11 @@ test('migration: Phase 3 additive SQL enforces RLS/grants, safe challenge cleanu
     assert.ok(prepMatch);
 });
 
-test('config.toml: declares verify_jwt = true for otp-request and otp-verify', () => {
+test('config.toml: declares verify_jwt = false for otp-request and otp-verify', () => {
     const cfgUrl = new URL('../supabase/config.toml', import.meta.url);
     const cfg = fs.readFileSync(cfgUrl, 'utf8');
-    assert.match(cfg, /\[functions\.otp-request\]\s+verify_jwt = true/);
-    assert.match(cfg, /\[functions\.otp-verify\]\s+verify_jwt = true/);
+    assert.match(cfg, /\[functions\.otp-request\]\s+verify_jwt = false/);
+    assert.match(cfg, /\[functions\.otp-verify\]\s+verify_jwt = false/);
 });
 
 test('frontend module assets/js/supabase-otp.js loads cleanly regardless of CWD and preserves form state across OTP lifecycle', async () => {
