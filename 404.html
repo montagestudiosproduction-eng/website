@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>404: Scene Not Found — RED SWITCH</title>
+
+<meta name="description" content="The requested scene could not be found. Return to RED SWITCH to explore our cinematic brand films, music videos, visual gallery, and creative direction.">
+<meta name="robots" content="noindex, follow">
+
+<link rel="icon" type="image/png" href="assets/images/redswitch-logo.png">
+<link rel="apple-touch-icon" href="assets/images/redswitch-logo.png">
+
+<link rel="stylesheet" href="tailwind-build.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
+
+<style>
+:root {
+    --bg-main: #000000;
+    --color-deep-red: #640508;
+    --color-accent-red: #DC0915;
+    --color-cream: #E9C7AF;
+    --color-cream-muted: rgba(233, 199, 175, 0.72);
+    --border-cream: rgba(233, 199, 175, 0.22);
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    background-image: radial-gradient(circle at 50% 35%, rgba(100, 5, 8, 0.55) 0%, rgba(0, 0, 0, 0.96) 68%);
+    color: var(--color-cream);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1280px, 92%);
+    margin: 0 auto;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 22px 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-cream);
+    z-index: 999;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: min(1280px, 92%);
+    margin: 0 auto;
+    gap: 16px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    white-space: nowrap;
+}
+
+.nav-logo-icon {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+}
+
+.nav-links a {
+    transition: color .3s ease;
+}
+
+.nav-links a:hover {
+    color: #FFFFFF;
+}
+
+.book-btn {
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 1px solid #640508;
+    background: #640508;
+    font-size: 10px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #E9C7AF;
+    white-space: nowrap;
+    transition: all .35s ease;
+}
+
+.book-btn:hover {
+    background: #DC0915;
+    border-color: #DC0915;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* ERROR STAGE */
+.error-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 0 90px;
+    text-align: center;
+}
+
+.error-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(233, 199, 175, 0.24);
+    background: linear-gradient(160deg, rgba(100, 5, 8, 0.34) 0%, rgba(0, 0, 0, 0.88) 72%);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+.error-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    opacity: 0.85;
+    margin-bottom: 18px;
+}
+
+.error-code {
+    font-family: var(--font-heading);
+    font-size: clamp(68px, 12vw, 128px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: 0.08em;
+    color: #E9C7AF;
+    text-shadow: 0 0 36px rgba(100, 5, 8, 0.9);
+    margin-bottom: 18px;
+}
+
+.error-title {
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3.6vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 18px;
+}
+
+.error-copy {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--color-cream-muted);
+    max-width: 540px;
+    margin: 0 auto 36px;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.btn-primary {
+    padding: 15px 32px;
+    border-radius: 999px;
+    background: #640508;
+    border: 1px solid #E9C7AF;
+    color: #E9C7AF;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #E9C7AF;
+    color: #000000;
+}
+
+.btn-secondary {
+    padding: 15px 32px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid rgba(233, 199, 175, 0.38);
+    color: #E9C7AF;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    border-color: #E9C7AF;
+    color: #FFFFFF;
+}
+
+/* FOOTER */
+.footer {
+    padding: 60px 0 40px;
+    border-top: 1px solid var(--border-cream);
+    background: #000000;
+    color: var(--color-cream);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #E9C7AF;
+}
+
+.footer-logo-icon {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.footer-statement {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--color-cream-muted);
+}
+
+.footer-nav,
+.footer-social {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-nav a,
+.footer-social a {
+    font-size: 11px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: #E9C7AF;
+    transition: color .3s ease;
+}
+
+.footer-nav a:hover,
+.footer-social a:hover {
+    color: #FFFFFF;
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-cream);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--color-cream-muted);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 16px 0;
+    }
+    .logo {
+        font-size: 18px;
+    }
+    .nav-links {
+        display: none;
+    }
+    .error-stage {
+        padding: 120px 0 60px;
+    }
+    .error-card {
+        padding: 36px 22px;
+    }
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 28px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="custom-cursor"></div>
+
+<header class="navbar">
+    <div class="nav-wrapper">
+        <a href="index.html" class="logo">
+            <img src="assets/images/redswitch-logo.png" alt="" class="nav-logo-icon">
+            <span class="brand-wordmark"><span class="brand-red">RED</span> SWITCH</span><sup>®</sup>
+        </a>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="work.html">Work</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <a href="contact.html" class="book-btn">Book Now</a>
+        </div>
+    </div>
+</header>
+
+<main class="error-stage">
+    <div class="container">
+        <div class="error-card">
+            <div class="error-kicker">Reel Missing — Frame 404</div>
+            <div class="error-code">404</div>
+            <h1 class="error-title">Scene Not Found.</h1>
+            <p class="error-copy">
+                The page or reel you requested is no longer in this cut. Return to the main stage or explore our latest campaigns and visual work.
+            </p>
+            <div class="error-actions">
+                <a href="index.html" class="btn-primary">Return Home</a>
+                <a href="work.html" class="btn-secondary">View Work</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-content">
+        <div class="footer-brand">
+            <div class="footer-logo">
+                <img src="assets/images/redswitch-logo.png" alt="" class="footer-logo-icon">
+                <span class="brand-wordmark"><span class="brand-red">RED</span> SWITCH</span><sup>®</sup>
+            </div>
+            <p class="footer-statement">Cinematic storytelling for modern brands.</p>
+        </div>
+        <div class="footer-nav">
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-social">
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="mailto:create@redswitchstudios.com">Email</a>
+            <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>© 2026 <span class="brand-red">RED</span> SWITCH</p>
+    </div>
+</footer>
+
+</body>
+
+</html>
