@@ -6,3 +6,8 @@ temp-ffmpeg/
 temp-git/
 temp-test/
 roster.json
+node_modules/
+tailwindcss.exe
+.env
+.env.*
+supabase/.temp/
