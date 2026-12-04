@@ -332,48 +332,7 @@ flex-shrink:0;
     display: block;
 }
 
-/* EDITORIAL VIEWFINDER & TECHNICAL ACCENTS */
-.reticle-corner {
-    position: relative;
-}
-.reticle-corner::before {
-    content: '⌜';
-    position: absolute;
-    top: -4px;
-    left: 4px;
-    font-size: 18px;
-    line-height: 1;
-    color: var(--color-accent-red);
-    pointer-events: none;
-    z-index: 10;
-    font-family: serif;
-}
-.reticle-corner::after {
-    content: '⌟';
-    position: absolute;
-    bottom: -4px;
-    right: 4px;
-    font-size: 18px;
-    line-height: 1;
-    color: var(--color-accent-red);
-    pointer-events: none;
-    z-index: 10;
-    font-family: serif;
-}
-
-.crosshair-corner {
-    position: absolute;
-    font-family: monospace;
-    font-size: 13px;
-    line-height: 1;
-    color: rgba(220, 9, 21, 0.55);
-    pointer-events: none;
-}
-.crosshair-tl { top: -7px; left: -6px; }
-.crosshair-tr { top: -7px; right: -6px; }
-.crosshair-bl { bottom: -7px; left: -6px; }
-.crosshair-br { bottom: -7px; right: -6px; }
-
+/* Clean dotted divider */
 .dotted-divider {
     width: 100%;
     border: none;
@@ -444,27 +403,34 @@ color:var(--muted);
 
 
 /* =========================================================
-   SERVICES GRID (7 PRIMARY CATEGORIES — ABOUT EXTENSION)
+   SERVICES GRID (7 PRIMARY CATEGORIES — HOMEPAGE GLASS SYSTEM)
 ========================================================= */
 
-.services{
-padding:56px 0 72px;
-background: #FFFFFF;
+#primary-services.services{
+position:relative;
+padding:64px 0 80px;
+background:
+  radial-gradient(ellipse 68% 48% at 18% 22%, rgba(100, 5, 8, 0.14) 0%, transparent 70%),
+  radial-gradient(ellipse 62% 50% at 84% 72%, rgba(100, 5, 8, 0.13) 0%, transparent 72%),
+  linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(233, 199, 175, 0.34) 18%, rgba(233, 199, 175, 0.42) 82%, rgba(255, 255, 255, 0.92) 100%);
+overflow:hidden;
 }
 
 .services-section-head {
+position:relative;
+z-index:2;
 display:flex;
 justify-content:space-between;
 align-items:flex-end;
 gap:24px;
 flex-wrap:wrap;
-margin-bottom:32px;
+margin-bottom:34px;
 }
 
 .services-eyebrow {
 display:block;
 font-size:10.5px;
-letter-spacing:.28em;
+letter-spacing:.26em;
 text-transform:uppercase;
 color:#DC0915;
 font-weight:700;
@@ -482,35 +448,42 @@ color:#000000;
 
 .services-section-hint {
 font-size:13.5px;
-color:rgba(0, 0, 0, 0.62);
+color:rgba(0, 0, 0, 0.65);
 max-width:340px;
 line-height:1.6;
 }
 
 .services-grid{
+position:relative;
+z-index:2;
 display:grid;
 grid-template-columns:repeat(3, minmax(0, 1fr));
 gap:24px;
 align-items:start;
 }
 
-.service-card{
+/* Match homepage .cinematic-card translucent frosted glass system */
+#primary-services .service-card{
 position:relative;
 scroll-margin-top:108px;
-background: rgba(233, 199, 175, 0.22);
-border: 1px solid rgba(220, 9, 21, 0.18);
-border-radius:12px;
-padding:28px 26px 26px;
+border-radius:14px;
+padding:30px 26px 26px;
 display:flex;
 flex-direction:column;
-transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease;
+background:linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(250, 246, 243, 0.68) 100%);
+border:1px solid rgba(255, 255, 255, 0.78);
+box-shadow:0 20px 46px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+backdrop-filter:blur(18px) saturate(145%);
+-webkit-backdrop-filter:blur(18px) saturate(145%);
+transition:transform .45s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease;
 }
 
-.service-card:hover,
-.service-card.is-open{
+#primary-services .service-card:hover,
+#primary-services .service-card.is-open{
+background:linear-gradient(155deg, rgba(255, 255, 255, 0.91) 0%, rgba(250, 246, 243, 0.84) 100%);
+border-color:rgba(220, 9, 21, 0.7);
+box-shadow:0 24px 56px rgba(220, 9, 21, 0.18), 0 8px 20px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.98);
 transform:translateY(-4px);
-border-color:#DC0915;
-box-shadow:0 16px 36px rgba(220, 9, 21, 0.12);
 }
 
 .service-card--wide {
@@ -546,7 +519,7 @@ font-weight:700;
 font-size:10px;
 letter-spacing:.18em;
 text-transform:uppercase;
-color:rgba(0, 0, 0, 0.5);
+color:rgba(0, 0, 0, 0.52);
 font-weight:600;
 }
 
@@ -568,15 +541,15 @@ color:#000000;
 transition:color .3s ease;
 }
 
-.service-card:hover .service-content h2,
-.service-card.is-open .service-content h2{
+#primary-services .service-card:hover .service-content h2,
+#primary-services .service-card.is-open .service-content h2{
 color:#DC0915;
 }
 
 .service-desc{
 font-size:14.5px;
 line-height:1.68;
-color:rgba(0, 0, 0, 0.68);
+color:rgba(0, 0, 0, 0.72);
 margin-bottom:22px;
 }
 
@@ -616,51 +589,40 @@ display:flex;
 align-items:center;
 }
 
+/* Match homepage .cinematic-btn clean pill interaction without decorative symbols */
 .service-explore-btn{
 display:inline-flex;
 align-items:center;
 justify-content:center;
-gap:10px;
 min-height:44px;
-padding:11px 20px;
+padding:12px 22px;
 border-radius:999px;
 border:1px solid rgba(220, 9, 21, 0.28);
-background:rgba(255, 255, 255, 0.86);
+background:rgba(255, 255, 255, 0.65);
+backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
 color:#000000;
 font-size:10px;
-font-weight:700;
-letter-spacing:.22em;
+font-weight:600;
+letter-spacing:.2em;
 text-transform:uppercase;
 cursor:pointer;
-transition:background .28s ease, border-color .28s ease, color .28s ease, transform .25s ease;
+transition:all .35s ease;
 }
 
 .service-explore-btn:hover{
+background:#DC0915;
 border-color:#DC0915;
-color:#DC0915;
-background:#FFFFFF;
+color:#FFFFFF;
+transform:translateY(-2px);
+box-shadow:0 8px 25px rgba(220, 9, 21, 0.25);
 }
 
 .service-explore-btn[aria-expanded="true"]{
 background:#640508;
 border-color:#640508;
 color:#E9C7AF;
-}
-
-.service-explore-icon{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-width:14px;
-height:14px;
-font-size:15px;
-line-height:1;
-font-weight:500;
-transition:transform .3s ease;
-}
-
-.service-explore-btn[aria-expanded="true"] .service-explore-icon{
-transform:rotate(45deg);
+box-shadow:0 8px 22px rgba(100, 5, 8, 0.22);
 }
 
 /* Expandable Connected Services Panel */
@@ -719,7 +681,7 @@ line-height:1.5;
 color:#000000;
 font-weight:500;
 padding:4px 0;
-border-bottom:1px solid rgba(0, 0, 0, 0.05);
+border-bottom:1px solid rgba(0, 0, 0, 0.06);
 }
 
 .service-list li:last-child{
@@ -750,18 +712,19 @@ flex-wrap:wrap;
 .service-inquire-link{
 display:inline-flex;
 align-items:center;
-gap:6px;
 font-size:10px;
 letter-spacing:.2em;
 text-transform:uppercase;
 font-weight:700;
 color:#640508;
 min-height:36px;
-transition:color .25s ease;
+border-bottom:1px solid rgba(100, 5, 8, 0.35);
+transition:color .25s ease, border-color .25s ease;
 }
 
 .service-inquire-link:hover{
 color:#DC0915;
+border-bottom-color:#DC0915;
 }
 
 /* =========================================================
@@ -769,8 +732,11 @@ color:#DC0915;
 ========================================================= */
 
 .supporting-section{
-padding:52px 0;
-background:rgba(233, 199, 175, 0.18);
+position:relative;
+padding:56px 0;
+background:
+  radial-gradient(ellipse 60% 60% at 76% 45%, rgba(100, 5, 8, 0.11) 0%, transparent 70%),
+  linear-gradient(180deg, rgba(233, 199, 175, 0.32) 0%, rgba(233, 199, 175, 0.24) 100%);
 border-top:1px dotted rgba(220, 9, 21, 0.24);
 border-bottom:1px dotted rgba(220, 9, 21, 0.24);
 }
@@ -786,9 +752,10 @@ margin-bottom:26px;
 
 .supporting-title{
 font-family:var(--font-heading) !important;
-font-size:clamp(20px, 2.2vw, 28px);
+font-size:clamp(21px, 2.3vw, 29px);
 line-height:1.18;
 letter-spacing:.04em;
+text-transform:uppercase;
 font-weight:700;
 color:#000000;
 }
@@ -796,7 +763,7 @@ color:#000000;
 .supporting-lead{
 font-size:13.5px;
 line-height:1.6;
-color:rgba(0, 0, 0, 0.64);
+color:rgba(0, 0, 0, 0.68);
 max-width:460px;
 }
 
@@ -806,21 +773,23 @@ grid-template-columns:repeat(2, minmax(0, 1fr));
 gap:24px;
 }
 
-.support-card{
-padding:22px 24px;
-border-radius:10px;
-background:rgba(255, 255, 255, 0.64);
-border:1px solid rgba(0, 0, 0, 0.08);
+/* Same homepage glass system on supporting cards, restrained hierarchy */
+.supporting-section .support-card{
+padding:26px 26px;
+border-radius:14px;
+background:linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(250, 246, 243, 0.68) 100%);
+border:1px solid rgba(255, 255, 255, 0.78);
+box-shadow:0 16px 36px rgba(0, 0, 0, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+backdrop-filter:blur(18px) saturate(145%);
+-webkit-backdrop-filter:blur(18px) saturate(145%);
+transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease;
 }
 
-.support-eyebrow{
-display:block;
-font-size:9.5px;
-letter-spacing:.24em;
-text-transform:uppercase;
-color:#640508;
-font-weight:700;
-margin-bottom:8px;
+.supporting-section .support-card:hover{
+background:linear-gradient(155deg, rgba(255, 255, 255, 0.90) 0%, rgba(250, 246, 243, 0.82) 100%);
+border-color:rgba(220, 9, 21, 0.55);
+box-shadow:0 20px 44px rgba(220, 9, 21, 0.14), 0 6px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+transform:translateY(-3px);
 }
 
 .support-card h3{
@@ -831,13 +800,18 @@ letter-spacing:.04em;
 text-transform:uppercase;
 font-weight:700;
 color:#000000;
-margin-bottom:8px;
+margin-bottom:10px;
+transition:color .3s ease;
+}
+
+.supporting-section .support-card:hover h3{
+color:#DC0915;
 }
 
 .support-card p{
 font-size:14px;
 line-height:1.65;
-color:rgba(0, 0, 0, 0.68);
+color:rgba(0, 0, 0, 0.72);
 }
 
 /* =========================================================
@@ -845,17 +819,20 @@ color:rgba(0, 0, 0, 0.68);
 ========================================================= */
 
 .services-cta-section{
-padding:60px 0 28px;
-background:#FFFFFF;
+padding:60px 0 32px;
+background:
+  radial-gradient(ellipse 65% 65% at 50% 50%, rgba(233, 199, 175, 0.28) 0%, #FFFFFF 75%);
 }
 
-.services-cta-card{
+.services-cta-section .services-cta-card{
 position:relative;
 padding:40px 38px;
 border-radius:14px;
-background:linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 246, 243, 0.82) 100%);
-border:1px solid rgba(220, 9, 21, 0.2);
-box-shadow:0 16px 40px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+background:linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(250, 246, 243, 0.72) 100%);
+border:1px solid rgba(255, 255, 255, 0.78);
+box-shadow:0 20px 46px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+backdrop-filter:blur(18px) saturate(145%);
+-webkit-backdrop-filter:blur(18px) saturate(145%);
 display:flex;
 justify-content:space-between;
 align-items:center;
@@ -1217,7 +1194,7 @@ letter-spacing:0.05em;
 
         <div class="services-section-head">
             <div>
-                <span class="services-eyebrow">01 — 07 // CORE CAPABILITIES</span>
+                <span class="services-eyebrow">CORE CAPABILITIES</span>
                 <h2 class="services-section-title">Seven Disciplines. One Visual Standard.</h2>
             </div>
             <p class="services-section-hint">
@@ -1228,16 +1205,14 @@ letter-spacing:0.05em;
         <div class="services-grid">
 
             <!-- 01. FILM & VIDEO PRODUCTION -->
-            <article class="service-card reticle-corner" id="film-video-production" data-category-card>
+            <article class="service-card" id="film-video-production" data-category-card>
                 <span class="service-anchor-span" id="music-videos"></span>
                 <span class="service-anchor-span" id="brand-films"></span>
                 <span class="service-anchor-span" id="fashion"></span>
                 <span class="service-anchor-span" id="commercial"></span>
                 <span class="service-anchor-span" id="corporate"></span>
-                <span class="crosshair-corner crosshair-tl">+</span>
-                <span class="crosshair-corner crosshair-br">+</span>
                 <div class="service-card-top">
-                    <span class="service-num">01 // FILM &amp; VIDEO</span>
+                    <span class="service-num">01 — FILM &amp; VIDEO</span>
                     <span class="service-count-hint">9 SERVICES</span>
                 </div>
                 <div class="service-content">
@@ -1248,7 +1223,6 @@ letter-spacing:0.05em;
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-film-video">
                             <span>Explore Services</span>
-                            <span class="service-explore-icon" aria-hidden="true">+</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-film-video" aria-hidden="true">
@@ -1267,7 +1241,7 @@ letter-spacing:0.05em;
                                     <li>Social media video production</li>
                                 </ul>
                                 <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Film &amp; Video &#8599;</a>
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Film &amp; Video</a>
                                 </div>
                             </div>
                         </div>
@@ -1276,13 +1250,11 @@ letter-spacing:0.05em;
             </article>
 
             <!-- 02. PHOTOGRAPHY -->
-            <article class="service-card reticle-corner" id="photography" data-category-card>
+            <article class="service-card" id="photography" data-category-card>
                 <span class="service-anchor-span" id="product"></span>
                 <span class="service-anchor-span" id="hospitality"></span>
-                <span class="crosshair-corner crosshair-tl">+</span>
-                <span class="crosshair-corner crosshair-br">+</span>
                 <div class="service-card-top">
-                    <span class="service-num">02 // PHOTOGRAPHY</span>
+                    <span class="service-num">02 — PHOTOGRAPHY</span>
                     <span class="service-count-hint">8 SERVICES</span>
                 </div>
                 <div class="service-content">
@@ -1293,7 +1265,6 @@ letter-spacing:0.05em;
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-photography">
                             <span>Explore Services</span>
-                            <span class="service-explore-icon" aria-hidden="true">+</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-photography" aria-hidden="true">
@@ -1311,7 +1282,7 @@ letter-spacing:0.05em;
                                     <li>Campaign photography</li>
                                 </ul>
                                 <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Photography &#8599;</a>
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Photography</a>
                                 </div>
                             </div>
                         </div>
@@ -1320,11 +1291,9 @@ letter-spacing:0.05em;
             </article>
 
             <!-- 03. WEBSITE DESIGN & DEVELOPMENT -->
-            <article class="service-card reticle-corner" id="website-design-development" data-category-card>
-                <span class="crosshair-corner crosshair-tl">+</span>
-                <span class="crosshair-corner crosshair-br">+</span>
+            <article class="service-card" id="website-design-development" data-category-card>
                 <div class="service-card-top">
-                    <span class="service-num">03 // WEB &amp; DIGITAL</span>
+                    <span class="service-num">03 — WEB &amp; DIGITAL</span>
                     <span class="service-count-hint">6 SERVICES</span>
                 </div>
                 <div class="service-content">
@@ -1335,7 +1304,6 @@ letter-spacing:0.05em;
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-web">
                             <span>Explore Services</span>
-                            <span class="service-explore-icon" aria-hidden="true">+</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-web" aria-hidden="true">
@@ -1351,7 +1319,7 @@ letter-spacing:0.05em;
                                     <li>Website maintenance</li>
                                 </ul>
                                 <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Web Design &#8599;</a>
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Web Design</a>
                                 </div>
                             </div>
                         </div>
@@ -1360,11 +1328,9 @@ letter-spacing:0.05em;
             </article>
 
             <!-- 04. EVENT COVERAGE -->
-            <article class="service-card reticle-corner" id="events" data-category-card>
-                <span class="crosshair-corner crosshair-tl">+</span>
-                <span class="crosshair-corner crosshair-br">+</span>
+            <article class="service-card" id="events" data-category-card>
                 <div class="service-card-top">
-                    <span class="service-num">04 // EVENT COVERAGE</span>
+                    <span class="service-num">04 — EVENT COVERAGE</span>
                     <span class="service-count-hint">8 SERVICES</span>
                 </div>
                 <div class="service-content">
@@ -1375,7 +1341,6 @@ letter-spacing:0.05em;
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-events">
                             <span>Explore Services</span>
-                            <span class="service-explore-icon" aria-hidden="true">+</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-events" aria-hidden="true">
@@ -1393,7 +1358,7 @@ letter-spacing:0.05em;
                                     <li>Event highlight films</li>
                                 </ul>
                                 <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Events &#8599;</a>
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Events</a>
                                 </div>
                             </div>
                         </div>
@@ -1402,11 +1367,9 @@ letter-spacing:0.05em;
             </article>
 
             <!-- 05. SOCIAL MEDIA MANAGEMENT -->
-            <article class="service-card reticle-corner" id="social-media-management" data-category-card>
-                <span class="crosshair-corner crosshair-tl">+</span>
-                <span class="crosshair-corner crosshair-br">+</span>
+            <article class="service-card" id="social-media-management" data-category-card>
                 <div class="service-card-top">
-                    <span class="service-num">05 // SOCIAL MEDIA</span>
+                    <span class="service-num">05 — SOCIAL MEDIA</span>
                     <span class="service-count-hint">8 SERVICES</span>
                 </div>
                 <div class="service-content">
@@ -1417,7 +1380,6 @@ letter-spacing:0.05em;
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-social">
                             <span>Explore Services</span>
-                            <span class="service-explore-icon" aria-hidden="true">+</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-social" aria-hidden="true">
@@ -1435,7 +1397,7 @@ letter-spacing:0.05em;
                                     <li>Performance reporting</li>
                                 </ul>
                                 <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Social Support &#8599;</a>
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Social Support</a>
                                 </div>
                             </div>
                         </div>
@@ -1444,11 +1406,9 @@ letter-spacing:0.05em;
             </article>
 
             <!-- 06. DIGITAL MARKETING & ADVERTISING -->
-            <article class="service-card reticle-corner" id="digital-marketing-advertising" data-category-card>
-                <span class="crosshair-corner crosshair-tl">+</span>
-                <span class="crosshair-corner crosshair-br">+</span>
+            <article class="service-card" id="digital-marketing-advertising" data-category-card>
                 <div class="service-card-top">
-                    <span class="service-num">06 // PAID GROWTH</span>
+                    <span class="service-num">06 — PAID GROWTH</span>
                     <span class="service-count-hint">8 SERVICES</span>
                 </div>
                 <div class="service-content">
@@ -1459,7 +1419,6 @@ letter-spacing:0.05em;
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-ads">
                             <span>Explore Services</span>
-                            <span class="service-explore-icon" aria-hidden="true">+</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-ads" aria-hidden="true">
@@ -1477,7 +1436,7 @@ letter-spacing:0.05em;
                                     <li>Performance reporting</li>
                                 </ul>
                                 <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Paid Media &#8599;</a>
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Paid Media</a>
                                 </div>
                             </div>
                         </div>
@@ -1486,11 +1445,9 @@ letter-spacing:0.05em;
             </article>
 
             <!-- 07. BRANDING & CREATIVE DESIGN (INTENTIONAL WIDE FINAL ROW) -->
-            <article class="service-card service-card--wide reticle-corner" id="branding-creative-design" data-category-card>
-                <span class="crosshair-corner crosshair-tl">+</span>
-                <span class="crosshair-corner crosshair-br">+</span>
+            <article class="service-card service-card--wide" id="branding-creative-design" data-category-card>
                 <div class="service-card-top">
-                    <span class="service-num">07 // BRANDING &amp; DESIGN</span>
+                    <span class="service-num">07 — BRANDING &amp; DESIGN</span>
                     <span class="service-count-hint">7 SERVICES</span>
                 </div>
                 <div class="service-content">
@@ -1501,7 +1458,6 @@ letter-spacing:0.05em;
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-branding">
                             <span>Explore Services</span>
-                            <span class="service-explore-icon" aria-hidden="true">+</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-branding" aria-hidden="true">
@@ -1518,7 +1474,7 @@ letter-spacing:0.05em;
                                     <li>Creative direction</li>
                                 </ul>
                                 <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Branding &amp; Design &#8599;</a>
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Branding &amp; Design</a>
                                 </div>
                             </div>
                         </div>
@@ -1536,8 +1492,7 @@ letter-spacing:0.05em;
     <div class="container">
         <div class="supporting-header">
             <div>
-                <span class="services-eyebrow">A — B // EMBEDDED STUDIO SUPPORT</span>
-                <h2 class="supporting-title" id="supporting-capabilities-heading">Production &amp; Finishing Capabilities</h2>
+                <h2 class="supporting-title" id="supporting-capabilities-heading">SUPPORTING CAPABILITIES</h2>
             </div>
             <p class="supporting-lead">
                 Integrated into full-service productions or available alongside any primary category engagement.
@@ -1546,16 +1501,14 @@ letter-spacing:0.05em;
 
         <div class="supporting-grid">
             <div class="support-card">
-                <span class="support-eyebrow">A // FINISHING</span>
-                <h3>Post-Production &amp; Editing</h3>
+                <h3>POST-PRODUCTION &amp; EDITING</h3>
                 <p>
                     Video editing, colour grading, motion graphics, sound design, photo retouching and image enhancement.
                 </p>
             </div>
 
             <div class="support-card">
-                <span class="support-eyebrow">B // LOGISTICS &amp; EXECUTION</span>
-                <h3>Creative Production &amp; Management</h3>
+                <h3>CREATIVE PRODUCTION &amp; MANAGEMENT</h3>
                 <p>
                     Concept development, scripting, storyboarding, production planning, crew and talent coordination, locations, logistics and on-set management.
                 </p>
@@ -1567,7 +1520,7 @@ letter-spacing:0.05em;
 <!-- PROJECT ENQUIRY CTA -->
 <section class="services-cta-section" aria-labelledby="services-cta-heading">
     <div class="container">
-        <div class="services-cta-card reticle-corner">
+        <div class="services-cta-card">
             <div class="services-cta-copy">
                 <span class="services-cta-eyebrow">START A CONVERSATION</span>
                 <h2 class="services-cta-title" id="services-cta-heading">Ready to Build Your Next Project?</h2>
