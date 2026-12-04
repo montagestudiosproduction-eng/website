@@ -415,6 +415,22 @@ body:not(.theme-dark) .footer-logo-icon {
     white-space: nowrap;
     max-width: calc(100vw - 24px);
   }
+
+  .filters {
+    padding: 12px 0 24px !important;
+  }
+
+  .filter-row {
+    gap: 6px !important;
+  }
+
+  .filter-btn {
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.1 !important;
+  }
 }
 
 /* Phase 3 OTP Verification Panel & Touch-Target Safety (320px - Desktop) */
