@@ -196,6 +196,8 @@ test('resend: config check, HTML escaping, CR/LF subject sanitization, and Resen
     assert.match(otpMail.subject, /654321/);
     assert.equal(/[\r\n]/.test(otpMail.subject), false);
     assert.match(otpMail.html, /Riya &lt;Studio&gt;/);
+    assert.match(otpMail.html, />RED SWITCH</);
+    assert.equal(/\u00ae|&reg;|&#174;/i.test(otpMail.html + otpMail.text + otpMail.subject), false);
     assert.match(otpMail.text, /10 minutes/);
 
     const contactMail = buildSubmissionEmail({
@@ -209,6 +211,8 @@ test('resend: config check, HTML escaping, CR/LF subject sanitization, and Resen
     });
     assert.equal(/[\r\n\u0000-\u001F\u007F]/.test(contactMail.subject), false);
     assert.equal(contactMail.subject, 'New Project Inquiry — Evil Bcc: spy@attacker.test');
+    assert.match(contactMail.html, /RED SWITCH — VERIFIED LEAD/);
+    assert.equal(/\u00ae|&reg;|&#174;/i.test(contactMail.html + contactMail.text + contactMail.subject), false);
 
     const briefMail = buildSubmissionEmail({
         formType: 'brainstorm',
@@ -247,6 +251,8 @@ test('resend: config check, HTML escaping, CR/LF subject sanitization, and Resen
     assert.equal(/[\r\n]/.test(briefMail.subject), false);
     assert.match(briefMail.subject, /Project X Cc: leak@evil\.test/);
     assert.match(briefMail.html, /Story &lt;tag&gt;/);
+    assert.match(briefMail.html, /RED SWITCH — VERIFIED CREATIVE BRIEF/);
+    assert.equal(/\u00ae|&reg;|&#174;/i.test(briefMail.html + briefMail.text + briefMail.subject), false);
     assert.match(briefMail.text, /https:\/\/vimeo\.com\/1/);
 
     let capturedRequest = null;
