@@ -232,6 +232,64 @@ padding:180px 0 100px;
 border-bottom:1px dotted var(--divider-dotted);
 background:#FFFFFF;
 }
+
+.hero-eyebrow {
+display:inline-flex;
+align-items:center;
+gap:10px;
+font-size:10.5px;
+letter-spacing:.32em;
+text-transform:uppercase;
+color:#DC0915;
+font-weight:700;
+margin-bottom:18px;
+}
+
+.hero-subcopy {
+margin-top:24px;
+max-width:700px;
+font-size:16px;
+line-height:1.75;
+color:var(--muted);
+}
+
+.hero-engagement-note {
+margin-top:16px;
+max-width:720px;
+font-size:14.5px;
+line-height:1.7;
+color:rgba(0, 0, 0, 0.78);
+}
+
+.hero-engagement-pills {
+margin-top:24px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.engagement-pill {
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:8px 16px;
+border-radius:999px;
+border:1px solid rgba(220, 9, 21, 0.18);
+background:rgba(250, 246, 243, 0.9);
+font-size:10px;
+font-weight:600;
+letter-spacing:.2em;
+text-transform:uppercase;
+color:#000000;
+}
+
+.engagement-pill-dot {
+width:5px;
+height:5px;
+border-radius:50%;
+background:#DC0915;
+flex-shrink:0;
+}
 /* =========================================================
    NEW-SCHOOL EDITORIAL DESIGN SYSTEM
 ========================================================= */
@@ -377,97 +435,569 @@ max-width:1000px;
 }
 
 .hero p{
-margin-top:38px;
+margin-top:20px;
 max-width:680px;
-font-size:16px;
-line-height:1.6;
+font-size:15.5px;
+line-height:1.7;
 color:var(--muted);
 }
 
 
 /* =========================================================
-   SERVICES LIST (MODULAR CARDS)
+   SERVICES GRID (7 PRIMARY CATEGORIES — ABOUT EXTENSION)
 ========================================================= */
 
 .services{
-padding:100px 0 160px;
+padding:56px 0 72px;
 background: #FFFFFF;
+}
+
+.services-section-head {
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+gap:24px;
+flex-wrap:wrap;
+margin-bottom:32px;
+}
+
+.services-eyebrow {
+display:block;
+font-size:10.5px;
+letter-spacing:.28em;
+text-transform:uppercase;
+color:#DC0915;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.services-section-title {
+font-family:var(--font-heading);
+font-size:clamp(26px, 3vw, 38px);
+line-height:1.12;
+letter-spacing:.04em;
+font-weight:700;
+color:#000000;
+}
+
+.services-section-hint {
+font-size:13.5px;
+color:rgba(0, 0, 0, 0.62);
+max-width:340px;
+line-height:1.6;
 }
 
 .services-grid{
 display:grid;
-grid-template-columns:repeat(3, 1fr);
-gap:32px;
+grid-template-columns:repeat(3, minmax(0, 1fr));
+gap:24px;
+align-items:start;
 }
 
 .service-card{
 position:relative;
+scroll-margin-top:108px;
 background: rgba(233, 199, 175, 0.22);
 border: 1px solid rgba(220, 9, 21, 0.18);
 border-radius:12px;
-padding:42px 34px;
+padding:28px 26px 26px;
 display:flex;
 flex-direction:column;
-justify-content:space-between;
-transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease;
+transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease;
 }
 
-.service-card:hover{
-transform:translateY(-6px);
+.service-card:hover,
+.service-card.is-open{
+transform:translateY(-4px);
 border-color:#DC0915;
-box-shadow:0 12px 30px rgba(220, 9, 21, 0.12);
+box-shadow:0 16px 36px rgba(220, 9, 21, 0.12);
+}
+
+.service-card--wide {
+grid-column: 1 / -1;
+}
+
+.service-anchor-span {
+position:absolute;
+top:-96px;
+left:0;
+width:1px;
+height:1px;
+pointer-events:none;
+}
+
+.service-card-top {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:14px;
+}
+
+.service-num{
+font-size:10px;
+letter-spacing:.26em;
+text-transform:uppercase;
+color:#DC0915;
+font-weight:700;
+}
+
+.service-count-hint {
+font-size:10px;
+letter-spacing:.18em;
+text-transform:uppercase;
+color:rgba(0, 0, 0, 0.5);
+font-weight:600;
+}
+
+.service-content {
+display:flex;
+flex-direction:column;
+flex:1;
 }
 
 .service-content h2{
-font-family: var(--font-heading);
-font-size:32px;
-line-height:1.05;
-letter-spacing:0.06em;
+font-family: var(--font-heading) !important;
+font-size:clamp(21px, 1.9vw, 26px);
+line-height:1.15;
+letter-spacing:0.04em;
 text-transform:uppercase;
 font-weight:700;
-margin-bottom:18px;
+margin-bottom:12px;
 color:#000000;
+transition:color .3s ease;
 }
 
-.service-content p{
-font-size:15px;
-line-height:1.75;
-color:var(--muted);
+.service-card:hover .service-content h2,
+.service-card.is-open .service-content h2{
+color:#DC0915;
 }
 
-.service-tags{
-margin-top:28px;
+.service-desc{
+font-size:14.5px;
+line-height:1.68;
+color:rgba(0, 0, 0, 0.68);
+margin-bottom:22px;
+}
+
+.service-card--wide .service-content {
+display:grid;
+grid-template-columns:1.35fr auto;
+grid-template-areas:
+  "heading action"
+  "desc action"
+  "panel panel";
+column-gap:36px;
+align-items:center;
+}
+
+.service-card--wide .service-content h2 {
+grid-area:heading;
+}
+
+.service-card--wide .service-desc {
+grid-area:desc;
+margin-bottom:0;
+max-width:680px;
+}
+
+.service-card--wide .service-card-actions {
+grid-area:action;
+margin-top:0;
+}
+
+.service-card--wide .service-panel {
+grid-area:panel;
+}
+
+.service-card-actions {
+margin-top:auto;
 display:flex;
-flex-wrap:wrap;
-gap:8px;
-padding-top:20px;
-border-top:1px dotted var(--divider-dotted);
+align-items:center;
 }
 
-.service-meta{
-margin-top:20px;
-font-size:9px;
-letter-spacing:.25em;
-text-transform:uppercase;
-color:var(--color-accent-red);
-font-weight:700;
-}
-
-.tag{
-padding:8px 16px;
-border:1px solid rgba(220, 9, 21, 0.18);
+.service-explore-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+min-height:44px;
+padding:11px 20px;
 border-radius:999px;
+border:1px solid rgba(220, 9, 21, 0.28);
+background:rgba(255, 255, 255, 0.86);
+color:#000000;
+font-size:10px;
+font-weight:700;
+letter-spacing:.22em;
+text-transform:uppercase;
+cursor:pointer;
+transition:background .28s ease, border-color .28s ease, color .28s ease, transform .25s ease;
+}
+
+.service-explore-btn:hover{
+border-color:#DC0915;
+color:#DC0915;
+background:#FFFFFF;
+}
+
+.service-explore-btn[aria-expanded="true"]{
+background:#640508;
+border-color:#640508;
+color:#E9C7AF;
+}
+
+.service-explore-icon{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:14px;
+height:14px;
+font-size:15px;
+line-height:1;
+font-weight:500;
+transition:transform .3s ease;
+}
+
+.service-explore-btn[aria-expanded="true"] .service-explore-icon{
+transform:rotate(45deg);
+}
+
+/* Expandable Connected Services Panel */
+.service-panel{
+display:grid;
+grid-template-rows:0fr;
+opacity:0;
+transition:grid-template-rows .35s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
+}
+
+.service-card.is-open .service-panel{
+grid-template-rows:1fr;
+opacity:1;
+}
+
+.service-panel-inner{
+overflow:hidden;
+}
+
+.service-panel-body{
+margin-top:20px;
+padding-top:18px;
+border-top:1px dotted rgba(220, 9, 21, 0.26);
+}
+
+.service-panel-label{
+display:block;
+font-size:9.5px;
+letter-spacing:.26em;
+text-transform:uppercase;
+color:#DC0915;
+font-weight:700;
+margin-bottom:12px;
+}
+
+.service-list{
+list-style:none;
+display:grid;
+grid-template-columns:1fr;
+gap:8px;
+margin:0;
+padding:0;
+}
+
+.service-card--wide .service-list{
+grid-template-columns:repeat(3, minmax(0, 1fr));
+gap:10px 24px;
+}
+
+.service-list li{
+display:flex;
+align-items:baseline;
+gap:10px;
+font-size:13.5px;
+line-height:1.5;
+color:#000000;
+font-weight:500;
+padding:4px 0;
+border-bottom:1px solid rgba(0, 0, 0, 0.05);
+}
+
+.service-list li:last-child{
+border-bottom:none;
+}
+
+.service-list li::before{
+content:'';
+width:5px;
+height:5px;
+border-radius:1px;
+background:#DC0915;
+flex-shrink:0;
+transform:translateY(-2px);
+}
+
+.service-panel-footer{
+margin-top:16px;
+padding-top:12px;
+border-top:1px solid rgba(0, 0, 0, 0.06);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.service-inquire-link{
+display:inline-flex;
+align-items:center;
+gap:6px;
 font-size:10px;
 letter-spacing:.2em;
 text-transform:uppercase;
-background:#FFFFFF;
+font-weight:700;
+color:#640508;
+min-height:36px;
+transition:color .25s ease;
+}
+
+.service-inquire-link:hover{
+color:#DC0915;
+}
+
+/* =========================================================
+   SECONDARY SUPPORTING CAPABILITIES (SUBORDINATE BAND)
+========================================================= */
+
+.supporting-section{
+padding:52px 0;
+background:rgba(233, 199, 175, 0.18);
+border-top:1px dotted rgba(220, 9, 21, 0.24);
+border-bottom:1px dotted rgba(220, 9, 21, 0.24);
+}
+
+.supporting-header{
+display:flex;
+justify-content:space-between;
+align-items:baseline;
+gap:24px;
+flex-wrap:wrap;
+margin-bottom:26px;
+}
+
+.supporting-title{
+font-family:var(--font-heading) !important;
+font-size:clamp(20px, 2.2vw, 28px);
+line-height:1.18;
+letter-spacing:.04em;
+font-weight:700;
 color:#000000;
+}
+
+.supporting-lead{
+font-size:13.5px;
+line-height:1.6;
+color:rgba(0, 0, 0, 0.64);
+max-width:460px;
+}
+
+.supporting-grid{
+display:grid;
+grid-template-columns:repeat(2, minmax(0, 1fr));
+gap:24px;
+}
+
+.support-card{
+padding:22px 24px;
+border-radius:10px;
+background:rgba(255, 255, 255, 0.64);
+border:1px solid rgba(0, 0, 0, 0.08);
+}
+
+.support-eyebrow{
+display:block;
+font-size:9.5px;
+letter-spacing:.24em;
+text-transform:uppercase;
+color:#640508;
+font-weight:700;
+margin-bottom:8px;
+}
+
+.support-card h3{
+font-family:var(--font-heading) !important;
+font-size:19px;
+line-height:1.2;
+letter-spacing:.04em;
+text-transform:uppercase;
+font-weight:700;
+color:#000000;
+margin-bottom:8px;
+}
+
+.support-card p{
+font-size:14px;
+line-height:1.65;
+color:rgba(0, 0, 0, 0.68);
+}
+
+/* =========================================================
+   PROJECT ENQUIRY CTA BAND
+========================================================= */
+
+.services-cta-section{
+padding:60px 0 28px;
+background:#FFFFFF;
+}
+
+.services-cta-card{
+position:relative;
+padding:40px 38px;
+border-radius:14px;
+background:linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 246, 243, 0.82) 100%);
+border:1px solid rgba(220, 9, 21, 0.2);
+box-shadow:0 16px 40px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:32px;
+flex-wrap:wrap;
+}
+
+.services-cta-copy{
+max-width:590px;
+}
+
+.services-cta-eyebrow{
+display:block;
+font-size:10px;
+letter-spacing:.28em;
+text-transform:uppercase;
+color:#DC0915;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.services-cta-title{
+font-family:var(--font-heading) !important;
+font-size:clamp(24px, 2.8vw, 36px);
+line-height:1.12;
+letter-spacing:.04em;
+text-transform:uppercase;
+font-weight:700;
+color:#000000;
+margin-bottom:12px;
+}
+
+.services-cta-text{
+font-size:15px;
+line-height:1.7;
+color:rgba(0, 0, 0, 0.68);
+}
+
+.services-cta-actions{
+display:flex;
+flex-wrap:wrap;
+gap:14px;
+align-items:center;
+}
+
+.services-cta-primary{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-height:46px;
+padding:14px 28px;
+border-radius:999px;
+background:#DC0915;
+border:1px solid #DC0915;
+color:#FFFFFF;
+font-size:10.5px;
+font-weight:700;
+letter-spacing:.22em;
+text-transform:uppercase;
+transition:all .3s ease;
+}
+
+.services-cta-primary:hover{
+background:#640508;
+border-color:#640508;
+transform:translateY(-2px);
+box-shadow:0 10px 24px rgba(100, 5, 8, 0.22);
+}
+
+.services-cta-secondary{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-height:46px;
+padding:14px 26px;
+border-radius:999px;
+background:rgba(255, 255, 255, 0.85);
+border:1px solid rgba(0, 0, 0, 0.2);
+color:#000000;
+font-size:10.5px;
+font-weight:700;
+letter-spacing:.22em;
+text-transform:uppercase;
+transition:all .3s ease;
+}
+
+.services-cta-secondary:hover{
+border-color:#DC0915;
+color:#DC0915;
+background:#FFFFFF;
+}
+
+@media(min-width:1025px){
+.service-card:not(.service-card--wide) .service-content h2{
+min-height:2.35em;
+}
+.service-card:not(.service-card--wide) .service-desc{
+min-height:5.1em;
+}
 }
 
 @media(max-width:1024px){
 .services-grid{
+grid-template-columns:repeat(2, minmax(0, 1fr));
+gap:20px;
+}
+.service-card--wide .service-content{
+display:flex;
+align-items:stretch;
+}
+.service-card--wide .service-desc{
+margin-bottom:22px;
+}
+.service-card--wide .service-card-actions{
+margin-top:auto;
+}
+.service-card--wide .service-list{
+grid-template-columns:repeat(2, minmax(0, 1fr));
+}
+}
+
+@media(max-width:767px){
+.services-grid{
 grid-template-columns:1fr;
-gap:28px;
+gap:16px;
+}
+.supporting-grid{
+grid-template-columns:1fr;
+gap:16px;
+}
+.service-card--wide .service-list{
+grid-template-columns:1fr;
+}
+.services-cta-card{
+padding:28px 22px;
+}
+.services-cta-actions{
+width:100%;
+}
+.services-cta-primary,
+.services-cta-secondary{
+width:100%;
 }
 }
 
@@ -663,86 +1193,395 @@ letter-spacing:0.05em;
 
 <section class="hero">
     <div class="container">
+        <span class="hero-eyebrow">CREATIVE PRODUCTION &amp; DIGITAL STUDIO</span>
         <h1 class="hero-split-title">
             <span class="title-cream">WHAT WE</span>
             <span class="title-accent">ENGINEER.</span>
         </h1>
-        <p style="margin-top:32px; max-width:680px; font-size:16px; line-height:1.8; color:var(--muted);">
+        <p class="hero-subcopy">
             Cinematic visual systems engineered for modern brands, artists and businesses that demand intense attention, emotional resonance and cultural retention across digital platforms.
         </p>
+        <p class="hero-engagement-note">
+            Engage RED SWITCH for individual production or design deliverables, end-to-end campaign execution, or ongoing monthly social media and paid advertising support.
+        </p>
+        <div class="hero-engagement-pills" aria-label="Engagement options">
+            <span class="engagement-pill"><span class="engagement-pill-dot"></span>Single-Service Bookings</span>
+            <span class="engagement-pill"><span class="engagement-pill-dot"></span>Complete Productions</span>
+            <span class="engagement-pill"><span class="engagement-pill-dot"></span>Monthly Growth Support</span>
+        </div>
     </div>
 </section>
 
-<section class="services">
+<section class="services" id="primary-services">
     <div class="container">
+
+        <div class="services-section-head">
+            <div>
+                <span class="services-eyebrow">01 — 07 // CORE CAPABILITIES</span>
+                <h2 class="services-section-title">Seven Disciplines. One Visual Standard.</h2>
+            </div>
+            <p class="services-section-hint">
+                Select <strong>Explore Services</strong> on any discipline to inspect specific deliverables and formats.
+            </p>
+        </div>
 
         <div class="services-grid">
 
-        <div class="service-card reticle-corner">
-            <span class="crosshair-corner crosshair-tl">+</span>
-            <span class="crosshair-corner crosshair-br">+</span>
-            <div class="service-content">
-                <h2 style="font-size:32px; font-weight:700; line-height:1.05; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:18px;">
-                    <span class="title-cream">BRAND</span>
-                    <span class="title-accent">FILMS</span>
-                </h2>
-                <p>
-                    Premium cinematic storytelling designed to establish emotional connection, visual identity and modern brand perception across digital campaigns.
-                </p>
-                <div class="service-tags">
-                    <div class="tag">Commercial</div>
-                    <div class="tag">Luxury</div>
-                    <div class="tag">Campaign</div>
+            <!-- 01. FILM & VIDEO PRODUCTION -->
+            <article class="service-card reticle-corner" id="film-video-production" data-category-card>
+                <span class="service-anchor-span" id="music-videos"></span>
+                <span class="service-anchor-span" id="brand-films"></span>
+                <span class="service-anchor-span" id="fashion"></span>
+                <span class="service-anchor-span" id="commercial"></span>
+                <span class="service-anchor-span" id="corporate"></span>
+                <span class="crosshair-corner crosshair-tl">+</span>
+                <span class="crosshair-corner crosshair-br">+</span>
+                <div class="service-card-top">
+                    <span class="service-num">01 // FILM &amp; VIDEO</span>
+                    <span class="service-count-hint">9 SERVICES</span>
                 </div>
-                <div class="service-meta">FORMAT: 4K / CINEMATIC / DIGITAL-FIRST</div>
-            </div>
-        </div>
+                <div class="service-content">
+                    <h2>Film &amp; Video Production</h2>
+                    <p class="service-desc">
+                        Direction-led moving image crafted to build emotional connection, sharpen brand perception and hold attention across screens.
+                    </p>
+                    <div class="service-card-actions">
+                        <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-film-video">
+                            <span>Explore Services</span>
+                            <span class="service-explore-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <div class="service-panel" id="panel-film-video" aria-hidden="true">
+                        <div class="service-panel-inner">
+                            <div class="service-panel-body">
+                                <span class="service-panel-label">Connected Services</span>
+                                <ul class="service-list">
+                                    <li>Music video production</li>
+                                    <li>Brand films</li>
+                                    <li>Commercial and advertisement films</li>
+                                    <li>Corporate films</li>
+                                    <li>Product videos</li>
+                                    <li>Fashion films</li>
+                                    <li>Short films</li>
+                                    <li>Promotional videos</li>
+                                    <li>Social media video production</li>
+                                </ul>
+                                <div class="service-panel-footer">
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Film &amp; Video &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
 
-        <div class="service-card reticle-corner">
-            <span class="crosshair-corner crosshair-tl">+</span>
-            <span class="crosshair-corner crosshair-br">+</span>
-            <div class="service-content">
-                <h2 style="font-size:32px; font-weight:700; line-height:1.05; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:18px;">
-                    <span class="title-cream">MUSIC</span>
-                    <span class="title-accent">VIDEOS</span>
-                </h2>
-                <p>
-                    Atmosphere-driven visuals crafted to amplify sound, emotion and artist identity through cinematic framing and movement.
-                </p>
-                <div class="service-tags">
-                    <div class="tag">Artist</div>
-                    <div class="tag">Performance</div>
-                    <div class="tag">Narrative</div>
+            <!-- 02. PHOTOGRAPHY -->
+            <article class="service-card reticle-corner" id="photography" data-category-card>
+                <span class="service-anchor-span" id="product"></span>
+                <span class="service-anchor-span" id="hospitality"></span>
+                <span class="crosshair-corner crosshair-tl">+</span>
+                <span class="crosshair-corner crosshair-br">+</span>
+                <div class="service-card-top">
+                    <span class="service-num">02 // PHOTOGRAPHY</span>
+                    <span class="service-count-hint">8 SERVICES</span>
                 </div>
-                <div class="service-meta">FORMAT: 4K / ATMOSPHERIC / NARRATIVE</div>
-            </div>
-        </div>
+                <div class="service-content">
+                    <h2>Photography</h2>
+                    <p class="service-desc">
+                        Editorial, product and architectural still imagery styled for luxury clarity across campaigns, menus, spaces and talent.
+                    </p>
+                    <div class="service-card-actions">
+                        <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-photography">
+                            <span>Explore Services</span>
+                            <span class="service-explore-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <div class="service-panel" id="panel-photography" aria-hidden="true">
+                        <div class="service-panel-inner">
+                            <div class="service-panel-body">
+                                <span class="service-panel-label">Connected Services</span>
+                                <ul class="service-list">
+                                    <li>Product photography</li>
+                                    <li>Fashion and editorial photography</li>
+                                    <li>Food and beverage photography</li>
+                                    <li>Hotel and hospitality photography</li>
+                                    <li>Interior and architectural photography</li>
+                                    <li>Real estate photography</li>
+                                    <li>Corporate portraits</li>
+                                    <li>Campaign photography</li>
+                                </ul>
+                                <div class="service-panel-footer">
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Photography &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
 
-        <div class="service-card reticle-corner">
-            <span class="crosshair-corner crosshair-tl">+</span>
-            <span class="crosshair-corner crosshair-br">+</span>
-            <div class="service-content">
-                <h2 style="font-size:32px; font-weight:700; line-height:1.05; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:18px;">
-                    <span class="title-cream">PRODUCT</span>
-                    <span class="title-accent">CAMPAIGNS</span>
-                </h2>
-                <p>
-                    Social-first product visuals optimized for engagement, retention and luxury perception across reels and advertising systems.
-                </p>
-                <div class="service-tags">
-                    <div class="tag">Product</div>
-                    <div class="tag">Reels</div>
-                    <div class="tag">Ads</div>
+            <!-- 03. WEBSITE DESIGN & DEVELOPMENT -->
+            <article class="service-card reticle-corner" id="website-design-development" data-category-card>
+                <span class="crosshair-corner crosshair-tl">+</span>
+                <span class="crosshair-corner crosshair-br">+</span>
+                <div class="service-card-top">
+                    <span class="service-num">03 // WEB &amp; DIGITAL</span>
+                    <span class="service-count-hint">6 SERVICES</span>
                 </div>
-                <div class="service-meta">FORMAT: 9:16 &amp; 16:9 / HIGH-RETENTION</div>
-            </div>
-        </div>
+                <div class="service-content">
+                    <h2>Website Design &amp; Development</h2>
+                    <p class="service-desc">
+                        Responsive brand websites, focused landing pages and tailored digital storefronts built to pair visual craft with clean execution.
+                    </p>
+                    <div class="service-card-actions">
+                        <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-web">
+                            <span>Explore Services</span>
+                            <span class="service-explore-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <div class="service-panel" id="panel-web" aria-hidden="true">
+                        <div class="service-panel-inner">
+                            <div class="service-panel-body">
+                                <span class="service-panel-label">Connected Services</span>
+                                <ul class="service-list">
+                                    <li>Business websites</li>
+                                    <li>Portfolio websites</li>
+                                    <li>Landing pages</li>
+                                    <li>E-commerce websites</li>
+                                    <li>UI/UX design</li>
+                                    <li>Website maintenance</li>
+                                </ul>
+                                <div class="service-panel-footer">
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Web Design &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 04. EVENT COVERAGE -->
+            <article class="service-card reticle-corner" id="events" data-category-card>
+                <span class="crosshair-corner crosshair-tl">+</span>
+                <span class="crosshair-corner crosshair-br">+</span>
+                <div class="service-card-top">
+                    <span class="service-num">04 // EVENT COVERAGE</span>
+                    <span class="service-count-hint">8 SERVICES</span>
+                </div>
+                <div class="service-content">
+                    <h2>Event Coverage</h2>
+                    <p class="service-desc">
+                        Discreet, multi-angle coverage capturing atmosphere, live performance and key moments across launches, conferences and private gatherings.
+                    </p>
+                    <div class="service-card-actions">
+                        <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-events">
+                            <span>Explore Services</span>
+                            <span class="service-explore-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <div class="service-panel" id="panel-events" aria-hidden="true">
+                        <div class="service-panel-inner">
+                            <div class="service-panel-body">
+                                <span class="service-panel-label">Connected Services</span>
+                                <ul class="service-list">
+                                    <li>Corporate events</li>
+                                    <li>Concerts and live performances</li>
+                                    <li>Product and brand launches</li>
+                                    <li>Conferences</li>
+                                    <li>Private events</li>
+                                    <li>Event photography</li>
+                                    <li>Event videography</li>
+                                    <li>Event highlight films</li>
+                                </ul>
+                                <div class="service-panel-footer">
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Events &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 05. SOCIAL MEDIA MANAGEMENT -->
+            <article class="service-card reticle-corner" id="social-media-management" data-category-card>
+                <span class="crosshair-corner crosshair-tl">+</span>
+                <span class="crosshair-corner crosshair-br">+</span>
+                <div class="service-card-top">
+                    <span class="service-num">05 // SOCIAL MEDIA</span>
+                    <span class="service-count-hint">8 SERVICES</span>
+                </div>
+                <div class="service-content">
+                    <h2>Social Media Management</h2>
+                    <p class="service-desc">
+                        Consistent monthly planning, short-form storytelling and publishing discipline to keep your brand relevant and cohesive.
+                    </p>
+                    <div class="service-card-actions">
+                        <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-social">
+                            <span>Explore Services</span>
+                            <span class="service-explore-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <div class="service-panel" id="panel-social" aria-hidden="true">
+                        <div class="service-panel-inner">
+                            <div class="service-panel-body">
+                                <span class="service-panel-label">Connected Services</span>
+                                <ul class="service-list">
+                                    <li>Social media strategy</li>
+                                    <li>Account management</li>
+                                    <li>Content calendars</li>
+                                    <li>Reels and short-form content</li>
+                                    <li>Creative posts</li>
+                                    <li>Copywriting and captions</li>
+                                    <li>Community management</li>
+                                    <li>Performance reporting</li>
+                                </ul>
+                                <div class="service-panel-footer">
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Social Support &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 06. DIGITAL MARKETING & ADVERTISING -->
+            <article class="service-card reticle-corner" id="digital-marketing-advertising" data-category-card>
+                <span class="crosshair-corner crosshair-tl">+</span>
+                <span class="crosshair-corner crosshair-br">+</span>
+                <div class="service-card-top">
+                    <span class="service-num">06 // PAID GROWTH</span>
+                    <span class="service-count-hint">8 SERVICES</span>
+                </div>
+                <div class="service-content">
+                    <h2>Digital Marketing &amp; Advertising</h2>
+                    <p class="service-desc">
+                        Targeted paid campaigns and continuous optimisation designed to turn creative assets into measurable leads and sales.
+                    </p>
+                    <div class="service-card-actions">
+                        <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-ads">
+                            <span>Explore Services</span>
+                            <span class="service-explore-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <div class="service-panel" id="panel-ads" aria-hidden="true">
+                        <div class="service-panel-inner">
+                            <div class="service-panel-body">
+                                <span class="service-panel-label">Connected Services</span>
+                                <ul class="service-list">
+                                    <li>Meta Ads</li>
+                                    <li>Facebook and Instagram advertising</li>
+                                    <li>Google Ads</li>
+                                    <li>Paid campaigns</li>
+                                    <li>Lead generation</li>
+                                    <li>Audience targeting</li>
+                                    <li>Campaign optimisation</li>
+                                    <li>Performance reporting</li>
+                                </ul>
+                                <div class="service-panel-footer">
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Paid Media &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 07. BRANDING & CREATIVE DESIGN (INTENTIONAL WIDE FINAL ROW) -->
+            <article class="service-card service-card--wide reticle-corner" id="branding-creative-design" data-category-card>
+                <span class="crosshair-corner crosshair-tl">+</span>
+                <span class="crosshair-corner crosshair-br">+</span>
+                <div class="service-card-top">
+                    <span class="service-num">07 // BRANDING &amp; DESIGN</span>
+                    <span class="service-count-hint">7 SERVICES</span>
+                </div>
+                <div class="service-content">
+                    <h2>Branding &amp; Creative Design</h2>
+                    <p class="service-desc">
+                        Foundational visual identity, campaign direction and bespoke design systems built so every film, page and advertisement speaks one unmistakable language.
+                    </p>
+                    <div class="service-card-actions">
+                        <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-branding">
+                            <span>Explore Services</span>
+                            <span class="service-explore-icon" aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                    <div class="service-panel" id="panel-branding" aria-hidden="true">
+                        <div class="service-panel-inner">
+                            <div class="service-panel-body">
+                                <span class="service-panel-label">Connected Services</span>
+                                <ul class="service-list">
+                                    <li>Brand identity</li>
+                                    <li>Logo design</li>
+                                    <li>Visual guidelines</li>
+                                    <li>Graphic design</li>
+                                    <li>Advertising creatives</li>
+                                    <li>Campaign concepts</li>
+                                    <li>Creative direction</li>
+                                </ul>
+                                <div class="service-panel-footer">
+                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Branding &amp; Design &#8599;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
 
         </div>
 
     </div>
 </section>
 
+<!-- SECONDARY SUPPORTING CAPABILITIES -->
+<section class="supporting-section" aria-labelledby="supporting-capabilities-heading">
+    <div class="container">
+        <div class="supporting-header">
+            <div>
+                <span class="services-eyebrow">A — B // EMBEDDED STUDIO SUPPORT</span>
+                <h2 class="supporting-title" id="supporting-capabilities-heading">Production &amp; Finishing Capabilities</h2>
+            </div>
+            <p class="supporting-lead">
+                Integrated into full-service productions or available alongside any primary category engagement.
+            </p>
+        </div>
+
+        <div class="supporting-grid">
+            <div class="support-card">
+                <span class="support-eyebrow">A // FINISHING</span>
+                <h3>Post-Production &amp; Editing</h3>
+                <p>
+                    Video editing, colour grading, motion graphics, sound design, photo retouching and image enhancement.
+                </p>
+            </div>
+
+            <div class="support-card">
+                <span class="support-eyebrow">B // LOGISTICS &amp; EXECUTION</span>
+                <h3>Creative Production &amp; Management</h3>
+                <p>
+                    Concept development, scripting, storyboarding, production planning, crew and talent coordination, locations, logistics and on-set management.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECT ENQUIRY CTA -->
+<section class="services-cta-section" aria-labelledby="services-cta-heading">
+    <div class="container">
+        <div class="services-cta-card reticle-corner">
+            <div class="services-cta-copy">
+                <span class="services-cta-eyebrow">START A CONVERSATION</span>
+                <h2 class="services-cta-title" id="services-cta-heading">Ready to Build Your Next Project?</h2>
+                <p class="services-cta-text">
+                    Whether you need a single shoot or web build, complete campaign production, or monthly creative and advertising support, tell us what you are aiming to launch.
+                </p>
+            </div>
+            <div class="services-cta-actions">
+                <a href="contact.html#project-form" class="services-cta-primary">Send Project Inquiry</a>
+                <a href="brainstorm.html" class="services-cta-secondary">Open Creative Brief</a>
+            </div>
+        </div>
+    </div>
+</section>
 
 </main>
 
@@ -776,6 +1615,44 @@ letter-spacing:0.05em;
 </footer>
 
 
+
+<script>
+(function () {
+    const cards = Array.from(document.querySelectorAll('[data-category-card]'));
+
+    function setCardState(card, open) {
+        const btn = card.querySelector('.service-explore-btn');
+        const panel = card.querySelector('.service-panel');
+        if (!btn || !panel) return;
+        card.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        const labelSpan = btn.querySelector('span');
+        if (labelSpan) {
+            labelSpan.textContent = open ? 'Close Services' : 'Explore Services';
+        }
+    }
+
+    cards.forEach((card) => {
+        const btn = card.querySelector('.service-explore-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const isCurrentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+            setCardState(card, !isCurrentlyOpen);
+        });
+    });
+
+    // Preserve About page #anchor deep-links by opening the matching card automatically
+    const hash = window.location.hash ? window.location.hash.slice(1) : '';
+    if (hash) {
+        const targetEl = document.getElementById(hash);
+        const targetCard = targetEl ? targetEl.closest('[data-category-card]') : null;
+        if (targetCard) {
+            setCardState(targetCard, true);
+        }
+    }
+})();
+</script>
 
 </body>
 </html>
