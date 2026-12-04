@@ -604,6 +604,7 @@ max-width:1000px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
 }
 
 /* ==============================
@@ -1450,7 +1451,7 @@ padding-top: 20px;
 
 <div style="margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
     <a href="work.html" class="book-btn" style="display:inline-block; padding:16px 34px; font-size:11px;">View Portfolio</a>
-    <div class="tech-stamp" id="hero-timecode">REC <span class="rec-dot">&#9679;</span> [00:00:00:00] // 2.39:1 // 4K 24FPS</div>
+    <div class="tech-stamp" id="hero-timecode">REC <span class="rec-dot">&#9679;</span> <span id="hero-timecode-value">[00:00:00:00]</span> // 2.39:1 // 4K 24FPS</div>
 </div>
 
 </div>
@@ -1785,18 +1786,38 @@ slides[currentSlide].classList.add('active');
 
 },3000);
 
-/* DYNAMIC REAL-TIME TIMECODE */
-function updateLiveTimecode() {
-    const el = document.getElementById('hero-timecode');
-    if (!el) return;
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, '0');
-    const mm = String(now.getMinutes()).padStart(2, '0');
-    const ss = String(now.getSeconds()).padStart(2, '0');
-    el.innerHTML = `REC <span class="rec-dot">●</span> [00:${hh}:${mm}:${ss}] // 2.39:1 // 4K 24FPS`;
-}
-setInterval(updateLiveTimecode, 1000);
-updateLiveTimecode();
+/* DYNAMIC 24FPS SMPTE TIMECODE (HH:MM:SS:FF, FF strictly 00-23) */
+(function initHeroTimecode() {
+    const FPS = 24;
+    const valueEl = document.getElementById('hero-timecode-value');
+    if (!valueEl) return;
+
+    const startTime = performance.now();
+    let lastFrame = -1;
+
+    function formatSmpte24(totalFrames) {
+        const safeFrames = Math.max(0, Math.floor(totalFrames));
+        const ff = safeFrames % FPS;
+        const totalSeconds = Math.floor(safeFrames / FPS);
+        const ss = totalSeconds % 60;
+        const totalMinutes = Math.floor(totalSeconds / 60);
+        const mm = totalMinutes % 60;
+        const hh = Math.floor(totalMinutes / 60) % 24;
+        return `[${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}:${String(ff).padStart(2, '0')}]`;
+    }
+
+    function tick() {
+        const elapsedMs = Math.max(0, performance.now() - startTime);
+        const currentFrame = Math.floor((elapsedMs * FPS) / 1000);
+        if (currentFrame !== lastFrame) {
+            lastFrame = currentFrame;
+            valueEl.textContent = formatSmpte24(currentFrame);
+        }
+        requestAnimationFrame(tick);
+    }
+
+    tick();
+})();
 
 </script>
 
