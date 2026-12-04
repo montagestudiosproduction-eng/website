@@ -472,3 +472,238 @@ body:not(.theme-dark) .footer-logo-icon {
     padding: 22px 18px !important;
   }
 }
+
+
+/* =========================================================
+   PHASE 4 — EDITORIAL GLASS, DEPTH & DESKTOP RHYTHM
+   Scoped carefully to preserve mobile/tablet layouts (<= 899px)
+   and all Phase 3 OTP UI states.
+   ========================================================= */
+
+:root {
+  --rs-glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(250, 246, 243, 0.72) 100%);
+  --rs-glass-bg-hover: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 246, 243, 0.86) 100%);
+  --rs-glass-border: rgba(220, 9, 21, 0.16);
+  --rs-glass-border-hover: rgba(220, 9, 21, 0.65);
+  --rs-glass-shadow: 0 12px 32px rgba(15, 10, 10, 0.055), 0 2px 6px rgba(0, 0, 0, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --rs-glass-shadow-hover: 0 20px 44px rgba(220, 9, 21, 0.12), 0 6px 18px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --rs-glass-dark-bg: linear-gradient(155deg, rgba(26, 6, 8, 0.74) 0%, rgba(8, 8, 10, 0.86) 100%);
+  --rs-glass-dark-border: rgba(233, 199, 175, 0.24);
+}
+
+/* Crisp frosted navbar & keyboard focus clarity across all pages */
+body:not(.theme-dark) .navbar {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.045), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
+body.theme-dark .navbar {
+  background: rgba(8, 4, 5, 0.8);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-bottom: 1px solid rgba(233, 199, 175, 0.14);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #DC0915;
+  outline-offset: 2px;
+}
+
+body.theme-dark a:focus-visible,
+body.theme-dark button:focus-visible {
+  outline-color: #E9C7AF;
+}
+
+/* Cohesive light-mode studio glass & elevation for editorial cards */
+.service-card,
+.contact-card,
+.create-card,
+.reference-block,
+.meta-item,
+.archive-body .project-row,
+body:not(.theme-dark) .body-section .project-row {
+  background: var(--rs-glass-bg);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid var(--rs-glass-border);
+  box-shadow: var(--rs-glass-shadow);
+}
+
+.service-card:hover,
+.contact-card:hover,
+.create-card:hover,
+.archive-body .project-row:hover,
+body:not(.theme-dark) .body-section .project-row:hover {
+  background: var(--rs-glass-bg-hover);
+  border-color: var(--rs-glass-border-hover);
+  box-shadow: var(--rs-glass-shadow-hover);
+}
+
+/* Brainstorm selection pills, review panel & OTP card depth */
+.option-card:not(.selected) {
+  background: var(--rs-glass-bg);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid var(--rs-glass-border);
+  box-shadow: var(--rs-glass-shadow);
+}
+
+.option-card:not(.selected):hover {
+  background: var(--rs-glass-bg-hover);
+  border-color: var(--rs-glass-border-hover);
+  box-shadow: var(--rs-glass-shadow-hover);
+  transform: translateY(-2px);
+}
+
+#review-content,
+.rs-otp-box {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 244, 239, 0.78) 100%) !important;
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(220, 9, 21, 0.2) !important;
+  box-shadow: var(--rs-glass-shadow);
+}
+
+.filter-btn:not(.active) {
+  background: rgba(250, 246, 243, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Work portfolio card overlay & corner badge clarity */
+.project-card {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.project-card:hover {
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(220, 9, 21, 0.45);
+}
+
+/* Dark obsidian-crimson glass on 404 stage */
+body.theme-dark .error-card {
+  background: var(--rs-glass-dark-bg);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid var(--rs-glass-dark-border);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(233, 199, 175, 0.2);
+}
+
+/* Desktop vertical rhythm compaction (preserve mobile & tablet below 900px) */
+@media (min-width: 900px) {
+  .navbar {
+    padding: 16px 0;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav-logo-icon {
+    height: 27px;
+  }
+
+  body:not(.theme-dark) .footer {
+    padding: 64px 0 40px;
+  }
+
+  body:not(.theme-dark) .footer-bottom {
+    margin-top: 40px;
+    padding-top: 24px;
+  }
+
+  body.theme-dark .error-stage {
+    padding: 112px 0 56px;
+  }
+
+  /* Services page tighter hero + grid cadence */
+  .services {
+    padding: 56px 0 72px;
+  }
+
+  .hero:has(+ .services) {
+    padding: 132px 0 48px;
+  }
+
+  /* Contact page brings brainstorm + inquiry form cleanly into desktop fold */
+  .hero:has(+ .contact-section) {
+    padding: 128px 0 44px;
+  }
+
+  .contact-section {
+    padding: 0 0 72px;
+  }
+
+  /* Visual gallery tighter hero + filter spacing */
+  .hero:has(+ .container + .gallery) {
+    padding: 128px 0 44px;
+  }
+
+  .filter-row {
+    margin-bottom: 36px;
+  }
+
+  .gallery {
+    padding: 0 0 72px;
+  }
+
+  /* Work & Archive video heroes tighter vertical balance */
+  .hero:has(+ .intro + .filters),
+  .hero:has(+ .filters + .archive-body),
+  .hero:has(+ .project-meta-section) {
+    height: clamp(460px, 58vh, 580px);
+  }
+
+  .hero:has(+ .intro + .filters) .hero-content,
+  .hero:has(+ .filters + .archive-body) .hero-content,
+  .hero:has(+ .project-meta-section) .hero-content {
+    padding-bottom: 48px;
+  }
+
+  .intro {
+    padding: 44px 0 18px;
+  }
+
+  .filters {
+    padding: 16px 0 32px;
+  }
+
+  .featured-projects {
+    padding: 12px 0 72px;
+  }
+
+  .archive-body {
+    padding: 20px 0 72px;
+  }
+
+  .project-meta-section {
+    padding: 36px 0 16px;
+  }
+
+  .body-section {
+    padding: 28px 0 64px;
+  }
+
+  /* Brainstorm tighter desktop cadence */
+  .wizard-section {
+    padding: 120px 0 64px;
+  }
+
+  .wizard-subtitle {
+    margin-bottom: 32px;
+  }
+
+  .wizard-nav {
+    margin-top: 40px;
+    padding-top: 28px;
+  }
+}

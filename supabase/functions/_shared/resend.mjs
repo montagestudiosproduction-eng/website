@@ -55,7 +55,7 @@ export function buildOtpEmail({ name, formType, otpCode, expiryMinutes = 10 }) {
 <html lang="en">
 <body style="margin:0;padding:32px 16px;background:#FAF6F3;font-family:Inter,Arial,sans-serif;color:#000000;">
   <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(220,9,21,0.22);border-radius:16px;padding:36px;">
-    <div style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#DC0915;font-weight:700;">RED SWITCH®</div>
+    <div style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:#DC0915;font-weight:700;">RED SWITCH</div>
     <h1 style="margin:14px 0 12px;font-size:24px;line-height:1.2;color:#000000;">Verify your email</h1>
     <p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:rgba(0,0,0,0.72);">
       Hello${greetingName}, enter this 6-digit code to verify your email and send your ${escapeHtml(contextLabel)} to RED SWITCH:
@@ -109,7 +109,7 @@ export function buildSubmissionEmail({ formType, submission, submissionId }) {
 <html lang="en">
 <body style="margin:0;padding:32px 16px;background:#FAF6F3;font-family:Inter,Arial,sans-serif;color:#000;">
   <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(220,9,21,0.22);border-radius:16px;padding:32px;">
-    <div style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#DC0915;font-weight:700;">RED SWITCH® — VERIFIED LEAD</div>
+    <div style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#DC0915;font-weight:700;">RED SWITCH — VERIFIED LEAD</div>
     <h1 style="margin:10px 0 20px;font-size:24px;color:#000;">New Project Inquiry</h1>
     <table style="width:100%;border-collapse:collapse;">${htmlRows}</table>
   </div>
@@ -175,7 +175,7 @@ export function buildSubmissionEmail({ formType, submission, submissionId }) {
 <html lang="en">
 <body style="margin:0;padding:32px 16px;background:#FAF6F3;font-family:Inter,Arial,sans-serif;color:#000;">
   <div style="max-width:680px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(220,9,21,0.22);border-radius:16px;padding:32px;">
-    <div style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#DC0915;font-weight:700;">RED SWITCH® — VERIFIED CREATIVE BRIEF</div>
+    <div style="font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#DC0915;font-weight:700;">RED SWITCH — VERIFIED CREATIVE BRIEF</div>
     <h1 style="margin:10px 0 20px;font-size:24px;color:#000;">${escapeHtml(c.project)}</h1>
     <table style="width:100%;border-collapse:collapse;">${htmlRows}</table>
   </div>
