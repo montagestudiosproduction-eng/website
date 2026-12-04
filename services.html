@@ -465,9 +465,12 @@ align-items:start;
 /* Match homepage .cinematic-card translucent frosted glass system */
 #primary-services .service-card{
 position:relative;
+min-width:0;
+max-width:100%;
+box-sizing:border-box;
 scroll-margin-top:108px;
 border-radius:14px;
-padding:30px 26px 26px;
+padding:28px 26px 26px;
 display:flex;
 flex-direction:column;
 background:linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(250, 246, 243, 0.68) 100%);
@@ -499,44 +502,45 @@ height:1px;
 pointer-events:none;
 }
 
-.service-card-top {
+.service-card-head {
 display:flex;
 justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-bottom:14px;
-}
-
-.service-num{
-font-size:10px;
-letter-spacing:.26em;
-text-transform:uppercase;
-color:#DC0915;
-font-weight:700;
+align-items:flex-start;
+flex-wrap:wrap;
+gap:8px 14px;
+margin-bottom:12px;
+min-width:0;
 }
 
 .service-count-hint {
 font-size:10px;
-letter-spacing:.18em;
+letter-spacing:.16em;
 text-transform:uppercase;
 color:rgba(0, 0, 0, 0.52);
 font-weight:600;
+white-space:nowrap;
+flex-shrink:0;
+margin-top:5px;
 }
 
 .service-content {
 display:flex;
 flex-direction:column;
 flex:1;
+min-width:0;
 }
 
 .service-content h2{
 font-family: var(--font-heading) !important;
-font-size:clamp(21px, 1.9vw, 26px);
-line-height:1.15;
+font-size:clamp(18px, 1.8vw, 24px);
+line-height:1.18;
 letter-spacing:0.04em;
 text-transform:uppercase;
 font-weight:700;
-margin-bottom:12px;
+margin:0;
+flex:1 1 auto;
+overflow-wrap:normal;
+word-break:normal;
 color:#000000;
 transition:color .3s ease;
 }
@@ -550,52 +554,28 @@ color:#DC0915;
 font-size:14.5px;
 line-height:1.68;
 color:rgba(0, 0, 0, 0.72);
-margin-bottom:22px;
-}
-
-.service-card--wide .service-content {
-display:grid;
-grid-template-columns:1.35fr auto;
-grid-template-areas:
-  "heading action"
-  "desc action"
-  "panel panel";
-column-gap:36px;
-align-items:center;
-}
-
-.service-card--wide .service-content h2 {
-grid-area:heading;
+margin-bottom:20px;
 }
 
 .service-card--wide .service-desc {
-grid-area:desc;
-margin-bottom:0;
-max-width:680px;
-}
-
-.service-card--wide .service-card-actions {
-grid-area:action;
-margin-top:0;
-}
-
-.service-card--wide .service-panel {
-grid-area:panel;
+max-width:740px;
 }
 
 .service-card-actions {
 margin-top:auto;
+padding-top:18px;
+border-top:1px dotted rgba(220, 9, 21, 0.24);
 display:flex;
 align-items:center;
 }
 
-/* Match homepage .cinematic-btn clean pill interaction without decorative symbols */
+/* Uniform VIEW DETAILS button across all 7 cards */
 .service-explore-btn{
 display:inline-flex;
 align-items:center;
 justify-content:center;
 min-height:44px;
-padding:12px 22px;
+padding:11px 22px;
 border-radius:999px;
 border:1px solid rgba(220, 9, 21, 0.28);
 background:rgba(255, 255, 255, 0.65);
@@ -604,7 +584,7 @@ backdrop-filter:blur(8px);
 color:#000000;
 font-size:10px;
 font-weight:600;
-letter-spacing:.2em;
+letter-spacing:.22em;
 text-transform:uppercase;
 cursor:pointer;
 transition:all .35s ease;
@@ -643,9 +623,9 @@ overflow:hidden;
 }
 
 .service-panel-body{
-margin-top:20px;
-padding-top:18px;
-border-top:1px dotted rgba(220, 9, 21, 0.26);
+margin-top:18px;
+padding-top:16px;
+border-top:1px solid rgba(0, 0, 0, 0.08);
 }
 
 .service-panel-label{
@@ -680,7 +660,7 @@ font-size:13.5px;
 line-height:1.5;
 color:#000000;
 font-weight:500;
-padding:4px 0;
+padding:5px 0;
 border-bottom:1px solid rgba(0, 0, 0, 0.06);
 }
 
@@ -696,35 +676,6 @@ border-radius:1px;
 background:#DC0915;
 flex-shrink:0;
 transform:translateY(-2px);
-}
-
-.service-panel-footer{
-margin-top:16px;
-padding-top:12px;
-border-top:1px solid rgba(0, 0, 0, 0.06);
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-}
-
-.service-inquire-link{
-display:inline-flex;
-align-items:center;
-font-size:10px;
-letter-spacing:.2em;
-text-transform:uppercase;
-font-weight:700;
-color:#640508;
-min-height:36px;
-border-bottom:1px solid rgba(100, 5, 8, 0.35);
-transition:color .25s ease, border-color .25s ease;
-}
-
-.service-inquire-link:hover{
-color:#DC0915;
-border-bottom-color:#DC0915;
 }
 
 /* =========================================================
@@ -926,11 +877,11 @@ background:#FFFFFF;
 }
 
 @media(min-width:1025px){
-.service-card:not(.service-card--wide) .service-content h2{
-min-height:2.35em;
+.service-card:not(.service-card--wide) .service-card-head{
+min-height:3em;
 }
 .service-card:not(.service-card--wide) .service-desc{
-min-height:5.1em;
+min-height:6.7em;
 }
 }
 
@@ -939,15 +890,8 @@ min-height:5.1em;
 grid-template-columns:repeat(2, minmax(0, 1fr));
 gap:20px;
 }
-.service-card--wide .service-content{
-display:flex;
-align-items:stretch;
-}
-.service-card--wide .service-desc{
-margin-bottom:22px;
-}
-.service-card--wide .service-card-actions{
-margin-top:auto;
+.service-content h2{
+font-size:clamp(17px, 2.3vw, 21px);
 }
 .service-card--wide .service-list{
 grid-template-columns:repeat(2, minmax(0, 1fr));
@@ -958,6 +902,12 @@ grid-template-columns:repeat(2, minmax(0, 1fr));
 .services-grid{
 grid-template-columns:1fr;
 gap:16px;
+}
+#primary-services .service-card{
+padding:24px 20px;
+}
+.service-content h2{
+font-size:19.5px;
 }
 .supporting-grid{
 grid-template-columns:1fr;
@@ -1198,7 +1148,7 @@ letter-spacing:0.05em;
                 <h2 class="services-section-title">Seven Disciplines. One Visual Standard.</h2>
             </div>
             <p class="services-section-hint">
-                Select <strong>Explore Services</strong> on any discipline to inspect specific deliverables and formats.
+                Select <strong>View Details</strong> on any discipline to inspect specific deliverables and formats.
             </p>
         </div>
 
@@ -1211,18 +1161,17 @@ letter-spacing:0.05em;
                 <span class="service-anchor-span" id="fashion"></span>
                 <span class="service-anchor-span" id="commercial"></span>
                 <span class="service-anchor-span" id="corporate"></span>
-                <div class="service-card-top">
-                    <span class="service-num">01 — FILM &amp; VIDEO</span>
-                    <span class="service-count-hint">9 SERVICES</span>
-                </div>
                 <div class="service-content">
-                    <h2>Film &amp; Video Production</h2>
+                    <div class="service-card-head">
+                        <h2>Film &amp; Video Production</h2>
+                        <span class="service-count-hint">9 SERVICES</span>
+                    </div>
                     <p class="service-desc">
                         Direction-led moving image crafted to build emotional connection, sharpen brand perception and hold attention across screens.
                     </p>
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-film-video">
-                            <span>Explore Services</span>
+                            <span>VIEW DETAILS</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-film-video" aria-hidden="true">
@@ -1240,9 +1189,6 @@ letter-spacing:0.05em;
                                     <li>Promotional videos</li>
                                     <li>Social media video production</li>
                                 </ul>
-                                <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Film &amp; Video</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1253,18 +1199,17 @@ letter-spacing:0.05em;
             <article class="service-card" id="photography" data-category-card>
                 <span class="service-anchor-span" id="product"></span>
                 <span class="service-anchor-span" id="hospitality"></span>
-                <div class="service-card-top">
-                    <span class="service-num">02 — PHOTOGRAPHY</span>
-                    <span class="service-count-hint">8 SERVICES</span>
-                </div>
                 <div class="service-content">
-                    <h2>Photography</h2>
+                    <div class="service-card-head">
+                        <h2>Photography</h2>
+                        <span class="service-count-hint">8 SERVICES</span>
+                    </div>
                     <p class="service-desc">
                         Editorial, product and architectural still imagery styled for luxury clarity across campaigns, menus, spaces and talent.
                     </p>
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-photography">
-                            <span>Explore Services</span>
+                            <span>VIEW DETAILS</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-photography" aria-hidden="true">
@@ -1281,9 +1226,6 @@ letter-spacing:0.05em;
                                     <li>Corporate portraits</li>
                                     <li>Campaign photography</li>
                                 </ul>
-                                <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Photography</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1292,18 +1234,17 @@ letter-spacing:0.05em;
 
             <!-- 03. WEBSITE DESIGN & DEVELOPMENT -->
             <article class="service-card" id="website-design-development" data-category-card>
-                <div class="service-card-top">
-                    <span class="service-num">03 — WEB &amp; DIGITAL</span>
-                    <span class="service-count-hint">6 SERVICES</span>
-                </div>
                 <div class="service-content">
-                    <h2>Website Design &amp; Development</h2>
+                    <div class="service-card-head">
+                        <h2>Website Design &amp; Development</h2>
+                        <span class="service-count-hint">6 SERVICES</span>
+                    </div>
                     <p class="service-desc">
                         Responsive brand websites, focused landing pages and tailored digital storefronts built to pair visual craft with clean execution.
                     </p>
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-web">
-                            <span>Explore Services</span>
+                            <span>VIEW DETAILS</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-web" aria-hidden="true">
@@ -1318,9 +1259,6 @@ letter-spacing:0.05em;
                                     <li>UI/UX design</li>
                                     <li>Website maintenance</li>
                                 </ul>
-                                <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Web Design</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1329,18 +1267,17 @@ letter-spacing:0.05em;
 
             <!-- 04. EVENT COVERAGE -->
             <article class="service-card" id="events" data-category-card>
-                <div class="service-card-top">
-                    <span class="service-num">04 — EVENT COVERAGE</span>
-                    <span class="service-count-hint">8 SERVICES</span>
-                </div>
                 <div class="service-content">
-                    <h2>Event Coverage</h2>
+                    <div class="service-card-head">
+                        <h2>Event Coverage</h2>
+                        <span class="service-count-hint">8 SERVICES</span>
+                    </div>
                     <p class="service-desc">
                         Discreet, multi-angle coverage capturing atmosphere, live performance and key moments across launches, conferences and private gatherings.
                     </p>
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-events">
-                            <span>Explore Services</span>
+                            <span>VIEW DETAILS</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-events" aria-hidden="true">
@@ -1357,9 +1294,6 @@ letter-spacing:0.05em;
                                     <li>Event videography</li>
                                     <li>Event highlight films</li>
                                 </ul>
-                                <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Events</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1368,18 +1302,17 @@ letter-spacing:0.05em;
 
             <!-- 05. SOCIAL MEDIA MANAGEMENT -->
             <article class="service-card" id="social-media-management" data-category-card>
-                <div class="service-card-top">
-                    <span class="service-num">05 — SOCIAL MEDIA</span>
-                    <span class="service-count-hint">8 SERVICES</span>
-                </div>
                 <div class="service-content">
-                    <h2>Social Media Management</h2>
+                    <div class="service-card-head">
+                        <h2>Social Media Management</h2>
+                        <span class="service-count-hint">8 SERVICES</span>
+                    </div>
                     <p class="service-desc">
                         Consistent monthly planning, short-form storytelling and publishing discipline to keep your brand relevant and cohesive.
                     </p>
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-social">
-                            <span>Explore Services</span>
+                            <span>VIEW DETAILS</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-social" aria-hidden="true">
@@ -1396,9 +1329,6 @@ letter-spacing:0.05em;
                                     <li>Community management</li>
                                     <li>Performance reporting</li>
                                 </ul>
-                                <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Social Support</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1407,18 +1337,17 @@ letter-spacing:0.05em;
 
             <!-- 06. DIGITAL MARKETING & ADVERTISING -->
             <article class="service-card" id="digital-marketing-advertising" data-category-card>
-                <div class="service-card-top">
-                    <span class="service-num">06 — PAID GROWTH</span>
-                    <span class="service-count-hint">8 SERVICES</span>
-                </div>
                 <div class="service-content">
-                    <h2>Digital Marketing &amp; Advertising</h2>
+                    <div class="service-card-head">
+                        <h2>Digital Marketing &amp; Advertising</h2>
+                        <span class="service-count-hint">8 SERVICES</span>
+                    </div>
                     <p class="service-desc">
                         Targeted paid campaigns and continuous optimisation designed to turn creative assets into measurable leads and sales.
                     </p>
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-ads">
-                            <span>Explore Services</span>
+                            <span>VIEW DETAILS</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-ads" aria-hidden="true">
@@ -1435,9 +1364,6 @@ letter-spacing:0.05em;
                                     <li>Campaign optimisation</li>
                                     <li>Performance reporting</li>
                                 </ul>
-                                <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Paid Media</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1446,18 +1372,17 @@ letter-spacing:0.05em;
 
             <!-- 07. BRANDING & CREATIVE DESIGN (INTENTIONAL WIDE FINAL ROW) -->
             <article class="service-card service-card--wide" id="branding-creative-design" data-category-card>
-                <div class="service-card-top">
-                    <span class="service-num">07 — BRANDING &amp; DESIGN</span>
-                    <span class="service-count-hint">7 SERVICES</span>
-                </div>
                 <div class="service-content">
-                    <h2>Branding &amp; Creative Design</h2>
+                    <div class="service-card-head">
+                        <h2>Branding &amp; Creative Design</h2>
+                        <span class="service-count-hint">7 SERVICES</span>
+                    </div>
                     <p class="service-desc">
                         Foundational visual identity, campaign direction and bespoke design systems built so every film, page and advertisement speaks one unmistakable language.
                     </p>
                     <div class="service-card-actions">
                         <button type="button" class="service-explore-btn" aria-expanded="false" aria-controls="panel-branding">
-                            <span>Explore Services</span>
+                            <span>VIEW DETAILS</span>
                         </button>
                     </div>
                     <div class="service-panel" id="panel-branding" aria-hidden="true">
@@ -1473,9 +1398,6 @@ letter-spacing:0.05em;
                                     <li>Campaign concepts</li>
                                     <li>Creative direction</li>
                                 </ul>
-                                <div class="service-panel-footer">
-                                    <a href="contact.html#project-form" class="service-inquire-link">Inquire on Branding &amp; Design</a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1582,7 +1504,7 @@ letter-spacing:0.05em;
         panel.setAttribute('aria-hidden', open ? 'false' : 'true');
         const labelSpan = btn.querySelector('span');
         if (labelSpan) {
-            labelSpan.textContent = open ? 'Close Services' : 'Explore Services';
+            labelSpan.textContent = 'VIEW DETAILS';
         }
     }
 
