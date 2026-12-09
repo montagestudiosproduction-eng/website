@@ -614,28 +614,30 @@ body.theme-dark .error-card {
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(233, 199, 175, 0.2);
 }
 
-/* Desktop vertical & fluid scaling system (1366px laptop -> 3840px 4K; preserves <= 899px mobile & tablet) */
+/* Unified Desktop Shell (~1440px max-width architecture; preserves <= 899px mobile & tablet) */
 @media (min-width: 900px) {
   :root {
-    --rs-container-max: 1240px;
-    --rs-gutter: clamp(48px, 5.5vw, 112px);
-    --rs-nav-py: 14px;
-    --rs-body-size: 15.5px;
-    --rs-measure: 660px;
-    --rs-hero-h1: clamp(48px, 4.3vw, 88px);
-    --rs-hero-h1-compact: clamp(42px, 3.6vw, 76px);
-    --rs-section-py: clamp(44px, 4.5vh, 72px);
-    --rs-card-gap: clamp(20px, 1.8vw, 38px);
+    --rs-container-max: 1440px;
+    --rs-gutter: clamp(64px, 6vw, 128px);
+    --rs-nav-py: 16px;
+    --rs-body-size: clamp(15px, 0.88rem + 0.12vw, 17px);
+    --rs-measure: min(100%, 740px);
+    --rs-hero-h1-editorial: clamp(54px, 3.8vw, 78px);
+    --rs-hero-h1-display: clamp(64px, 5vw, 96px);
+    --rs-hero-h1-compact: clamp(46px, 3.3vw, 66px);
+    --rs-section-py: clamp(52px, 5vh, 84px);
+    --rs-card-gap: clamp(20px, 1.8vw, 28px);
   }
 
-  /* Unified fluid container widths across all pages */
+  /* One consistent editorial container width & horizontal rail across nav, content & footer */
   .container,
   .nav-wrapper,
   .cinematic-hub-content,
   .about-hero,
   .create-header,
   .create-grid,
-  .about-commitment {
+  .about-commitment,
+  .wizard-content {
     width: min(var(--rs-container-max), calc(100% - var(--rs-gutter))) !important;
     max-width: none !important;
     margin-inline: auto;
@@ -651,32 +653,27 @@ body.theme-dark .error-card {
     padding-inline: max(calc(var(--rs-gutter) / 2), calc((100% - var(--rs-container-max)) / 2)) !important;
   }
 
-  .wizard-content {
-    width: min(clamp(760px, 52vw, 1220px), calc(100% - var(--rs-gutter))) !important;
-    max-width: none !important;
-  }
-
-  /* Proportional navbar chrome */
+  /* Controlled navbar chrome (consistent proportions across 1366px -> 3840px) */
   .navbar {
     padding: var(--rs-nav-py) 0;
   }
 
   .logo {
-    font-size: clamp(19px, 1vw + 5px, 32px);
-    gap: clamp(9px, 0.55vw, 15px);
+    font-size: clamp(20px, 1.15rem + 0.15vw, 24px);
+    gap: clamp(9px, 0.6vw, 12px);
   }
 
   .nav-logo-icon {
-    height: clamp(26px, 1.3vw + 7px, 42px);
+    height: clamp(28px, 1.45vw + 4px, 34px);
   }
 
   .nav-right {
-    gap: clamp(22px, 1.8vw, 48px);
+    gap: clamp(24px, 2vw, 36px);
   }
 
   .nav-links {
-    gap: clamp(22px, 1.9vw, 52px);
-    font-size: clamp(11px, 0.48vw + 4.4px, 18px);
+    gap: clamp(24px, 2vw, 38px);
+    font-size: clamp(11px, 0.65rem + 0.1vw, 13px);
   }
 
   .nav-links a {
@@ -684,18 +681,22 @@ body.theme-dark .error-card {
   }
 
   .navbar .book-btn {
-    font-size: clamp(10px, 0.42vw + 4.2px, 15.5px);
-    padding: clamp(10px, 0.55vw + 2px, 17px) clamp(20px, 1.25vw + 4px, 38px);
+    font-size: clamp(10px, 0.6rem + 0.08vw, 12px);
+    padding: clamp(11px, 0.6vw + 2px, 13px) clamp(22px, 1.4vw, 28px);
   }
 
-  /* Editorial & video page hero typography + reading width bounds */
+  /* Controlled fluid typography preserving H1 / H2 / body / label hierarchy */
   .hero:has(+ .services) h1,
   .hero:has(+ .contact-section) h1,
-  .hero:has(+ .container + .gallery) h1,
+  .hero:has(+ .container + .gallery) h1 {
+    font-size: var(--rs-hero-h1-editorial);
+    max-width: min(100%, 1040px);
+  }
+
   .hero:has(+ .intro + .filters) h1,
   .hero:has(+ .filters + .archive-body) h1 {
-    font-size: var(--rs-hero-h1);
-    max-width: min(92%, clamp(820px, 68vw, 1680px));
+    font-size: var(--rs-hero-h1-display);
+    max-width: min(100%, 1180px);
   }
 
   .hero:has(+ .project-meta-section) h1,
@@ -705,7 +706,6 @@ body.theme-dark .error-card {
 
   .hero p,
   .hero-subcopy,
-  .hero-subtext,
   .intro p,
   .about p,
   .who-text,
@@ -714,7 +714,13 @@ body.theme-dark .error-card {
   .commitment-text {
     font-size: var(--rs-body-size);
     max-width: var(--rs-measure);
-    line-height: 1.66;
+    line-height: 1.68;
+  }
+
+  .hero-subtext {
+    font-size: var(--rs-body-size);
+    max-width: min(100%, 560px);
+    line-height: 1.68;
   }
 
   .hero-engagement-note {
@@ -727,24 +733,24 @@ body.theme-dark .error-card {
   .create-headline,
   .workflow-headline,
   .commitment-headline {
-    font-size: clamp(30px, 2.4vw + 6px, 82px);
+    font-size: clamp(34px, 2.5vw + 4px, 54px);
   }
 
   .services-section-title,
   .supporting-title,
   .services-cta-title {
-    font-size: clamp(22px, 1.4vw + 6px, 46px);
+    font-size: clamp(24px, 1.5vw + 4px, 34px);
   }
 
   .cinematic-card h2 {
-    font-size: clamp(24px, 1.3vw + 8px, 42px);
+    font-size: clamp(24px, 1.4vw + 6px, 34px);
     min-height: 2.25em;
   }
 
   .service-content h2,
   .create-card .card-title,
   .supporting-section .support-card h3 {
-    font-size: clamp(18px, 0.85vw + 6px, 28px);
+    font-size: clamp(19px, 0.9vw + 5px, 23px);
   }
 
   .service-desc,
@@ -755,7 +761,7 @@ body.theme-dark .error-card {
   .services-cta-text,
   .supporting-lead,
   .services-section-hint {
-    font-size: clamp(13.5px, 0.72rem + 0.16vw, 17px);
+    font-size: clamp(14px, 0.78rem + 0.1vw, 15.5px);
     line-height: 1.62;
   }
 
@@ -768,7 +774,7 @@ body.theme-dark .error-card {
   .commitment-eyebrow,
   .services-cta-eyebrow,
   .card-badge {
-    font-size: clamp(10px, 0.36vw + 5.5px, 13.5px);
+    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
   }
 
   .cinematic-btn,
@@ -777,58 +783,58 @@ body.theme-dark .error-card {
   .services-cta-secondary,
   .filter-btn,
   .btn-nav {
-    font-size: clamp(10px, 0.38vw + 4.8px, 15px);
-    padding: clamp(11px, 0.62vw, 18px) clamp(20px, 1.25vw, 36px);
+    font-size: clamp(10.5px, 0.58rem + 0.08vw, 12px);
+    padding: clamp(11px, 0.6vw + 2px, 14px) clamp(22px, 1.4vw, 28px);
   }
 
-  /* Proportional Footer */
+  /* Consistent Footer anchored to shared container rails */
   body:not(.theme-dark) .footer {
-    padding: clamp(52px, 4.5vw, 96px) 0 clamp(32px, 3vw, 56px);
+    padding: clamp(56px, 5vh, 84px) 0 clamp(36px, 3.2vh, 52px);
   }
 
   body:not(.theme-dark) .footer-brand {
-    max-width: clamp(340px, 24vw, 560px);
+    max-width: 360px;
   }
 
   body:not(.theme-dark) .footer-logo {
-    font-size: clamp(28px, 1.35vw + 10px, 42px) !important;
+    font-size: clamp(28px, 1.4vw + 6px, 34px) !important;
     white-space: nowrap;
   }
 
   body:not(.theme-dark) .footer-logo-icon {
-    height: clamp(34px, 1.8vw + 10px, 50px) !important;
+    height: clamp(36px, 1.8vw + 6px, 42px) !important;
   }
 
   body:not(.theme-dark) .footer-statement,
   body:not(.theme-dark) .footer-bottom {
-    font-size: clamp(12.5px, 0.62rem + 0.15vw, 15.5px);
+    font-size: clamp(13px, 0.72rem + 0.08vw, 14.5px);
   }
 
   body:not(.theme-dark) .footer-nav a,
   body:not(.theme-dark) .footer-social a {
-    font-size: clamp(11px, 0.42vw + 4.8px, 15px);
+    font-size: clamp(11.5px, 0.64rem + 0.08vw, 13px);
   }
 
   body:not(.theme-dark) .footer-bottom {
-    margin-top: clamp(32px, 3vw, 56px);
-    padding-top: clamp(20px, 1.8vw, 30px);
+    margin-top: clamp(36px, 3.2vh, 52px);
+    padding-top: clamp(22px, 2vh, 28px);
   }
 
   body.theme-dark .error-stage {
-    padding: clamp(96px, 8vh, 144px) 0 clamp(44px, 4vh, 72px);
+    padding: clamp(96px, 8vh, 136px) 0 clamp(44px, 4vh, 64px);
   }
 
-  /* Homepage scaling */
+  /* Homepage proportions (1366px -> 3840px) */
   .hero:has(.hero-brand-logo) {
-    height: clamp(560px, 84vh, 1140px);
+    height: clamp(600px, 85vh, 960px);
   }
 
   .hero:has(.hero-brand-logo) .hero-content {
-    max-width: min(92%, clamp(820px, 58vw, 1440px));
+    max-width: min(92%, 1040px);
   }
 
   .hero-logo-img {
-    height: clamp(150px, 23vh, 340px);
+    height: clamp(160px, 23vh, 280px);
   }
 
   .about {
@@ -837,20 +843,20 @@ body.theme-dark .error-card {
 
   .about-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: clamp(40px, 4.2vw, 112px);
+    gap: clamp(44px, 4vw, 72px);
   }
 
   .slideshow {
-    height: clamp(420px, 52vh, 720px);
+    height: clamp(420px, 48vh, 620px);
   }
 
   .brands {
-    padding-top: clamp(32px, 3.2vh, 64px);
-    padding-bottom: clamp(32px, 3.2vh, 64px);
+    padding-top: clamp(36px, 3.2vh, 56px);
+    padding-bottom: clamp(36px, 3.2vh, 56px);
   }
 
   .cinematic-hub {
-    padding: clamp(68px, 6.2vw, 148px) 0;
+    padding: clamp(72px, 6.5vh, 112px) 0;
   }
 
   .cinematic-hub-content {
@@ -858,13 +864,13 @@ body.theme-dark .error-card {
   }
 
   .cinematic-card {
-    min-height: clamp(280px, 21vw, 420px);
-    padding: clamp(26px, 2.2vw, 52px);
+    min-height: clamp(280px, 21vw, 350px);
+    padding: clamp(28px, 2vw, 40px);
   }
 
-  /* Services page hero + cards + shared detail panel */
+  /* Services page: 3-column grid + Row-3 #07 anchor preserved across desktop */
   .hero:has(+ .services) {
-    padding: clamp(92px, 7vh + 28px, 152px) 0 clamp(26px, 2.6vh + 8px, 56px);
+    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(28px, 2.8vh + 8px, 48px);
   }
 
   #primary-services.services {
@@ -878,7 +884,7 @@ body.theme-dark .error-card {
 
   #primary-services .service-card,
   .supporting-section .support-card {
-    padding: clamp(24px, 1.9vw, 44px);
+    padding: clamp(26px, 2vw, 34px);
   }
 
   .supporting-section {
@@ -886,25 +892,26 @@ body.theme-dark .error-card {
   }
 
   .services-cta-section {
-    padding: clamp(44px, 4.2vh, 84px) 0 clamp(24px, 2.5vh, 48px);
+    padding: clamp(48px, 4.5vh, 72px) 0 clamp(28px, 2.5vh, 44px);
   }
 
   .services-cta-section .services-cta-card {
-    padding: clamp(32px, 2.5vw, 56px);
+    padding: clamp(34px, 2.6vw, 46px);
   }
 
   .service-details-drawer {
-    padding: clamp(28px, 2.2vw, 48px);
+    padding: clamp(28px, 2.2vw, 40px);
   }
 
-  /* About page sections & continuous timeline scaling */
+  /* About page: balanced 2-col hero, aligned editorial sections & readable scrollable timeline */
   .about-hero {
-    padding: clamp(86px, 6.5vh + 24px, 136px) 0 clamp(32px, 3vh + 8px, 64px);
-    gap: clamp(32px, 3.6vw, 88px);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    padding: clamp(92px, 7vh + 20px, 128px) 0 clamp(36px, 3.2vh + 8px, 56px);
+    gap: clamp(32px, 3vw, 60px);
   }
 
   .hero-video {
-    max-width: clamp(440px, 36vw, 880px);
+    max-width: 640px;
   }
 
   .about-who,
@@ -917,12 +924,12 @@ body.theme-dark .error-card {
   .about-who,
   .create-header,
   .about-commitment {
-    grid-template-columns: clamp(210px, 15.5vw, 340px) 1fr;
-    gap: clamp(36px, 3.8vw, 96px);
+    grid-template-columns: clamp(200px, 17vw, 250px) minmax(0, 1fr);
+    gap: clamp(32px, 3.2vw, 60px);
   }
 
   .create-header {
-    padding: clamp(44px, 4vh, 72px) 0 clamp(22px, 2.2vh, 40px);
+    padding: clamp(48px, 4.2vh, 68px) 0 clamp(24px, 2.2vh, 36px);
   }
 
   .create-grid {
@@ -931,12 +938,16 @@ body.theme-dark .error-card {
   }
 
   .create-card {
-    padding: clamp(24px, 1.8vw, 40px);
-    min-height: clamp(176px, 12vw, 250px);
+    padding: clamp(24px, 1.8vw, 32px);
+    min-height: clamp(180px, 12vw, 210px);
+  }
+
+  .workflow-intro {
+    max-width: min(100%, 960px);
   }
 
   .timeline-canvas {
-    --timeline-col-w: clamp(102px, 5.4vw, 118px);
+    --timeline-col-w: 118px;
     padding-inline: 18px 26px;
   }
 
@@ -946,12 +957,13 @@ body.theme-dark .error-card {
   }
 
   .node-label {
-    font-size: clamp(13px, 0.72rem + 0.14vw, 16px);
+    font-size: 13.5px;
+    line-height: 1.45;
   }
 
-  /* Contact, Visual Gallery, Work, Archive, Project & Brainstorm desktop rhythm */
+  /* Contact, Visual Gallery, Work (locked 3-col), Archive, Project & Brainstorm aligned shell */
   .hero:has(+ .contact-section) {
-    padding: clamp(92px, 7vh + 28px, 148px) 0 clamp(24px, 2.5vh + 8px, 48px);
+    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(24px, 2.5vh + 8px, 44px);
   }
 
   .contact-section {
@@ -959,24 +971,24 @@ body.theme-dark .error-card {
   }
 
   .contact-grid {
-    gap: clamp(32px, 3vw, 76px);
+    gap: clamp(32px, 3vw, 56px);
   }
 
   .contact-card {
-    padding: clamp(28px, 2.3vw, 56px);
+    padding: clamp(32px, 2.5vw, 48px);
   }
 
   .contact-card h2,
   .contact-card h3 {
-    font-size: clamp(24px, 1.35vw + 6px, 44px);
+    font-size: clamp(26px, 1.8vw + 4px, 38px);
   }
 
   .contact-card p {
-    font-size: clamp(14.5px, 0.72rem + 0.16vw, 18px);
+    font-size: clamp(14.5px, 0.84rem + 0.1vw, 16px);
   }
 
   .contact-links a {
-    font-size: clamp(11px, 0.4vw + 5.2px, 15px);
+    font-size: clamp(11px, 0.62rem + 0.08vw, 12.5px);
   }
 
   .contact-section input,
@@ -985,8 +997,8 @@ body.theme-dark .error-card {
   .wizard-section input[type="email"],
   .wizard-section input[type="date"],
   .wizard-section textarea {
-    font-size: clamp(14.5px, 0.72rem + 0.16vw, 18px);
-    padding: clamp(16px, 1.05vw, 24px) clamp(20px, 1.25vw, 28px);
+    font-size: clamp(14.5px, 0.84rem + 0.1vw, 16px);
+    padding: clamp(16px, 1.1vw, 20px) clamp(20px, 1.3vw, 24px);
   }
 
   .contact-section input::placeholder,
@@ -997,22 +1009,22 @@ body.theme-dark .error-card {
   }
 
   .submit-btn {
-    font-size: clamp(10.5px, 0.38vw + 5px, 14.5px);
-    padding: clamp(15px, 0.9vw, 22px);
+    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
+    padding: clamp(15px, 0.9vw, 18px);
   }
 
   .contact-card a.submit-btn {
-    font-size: clamp(10.5px, 0.38vw + 5px, 14.5px);
-    padding: clamp(14px, 0.85vw, 21px) clamp(26px, 1.8vw, 44px) !important;
+    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
+    padding: clamp(14px, 0.85vw, 17px) clamp(26px, 1.8vw, 34px) !important;
   }
 
   .hero:has(+ .container + .gallery) {
-    padding: clamp(92px, 7vh + 28px, 148px) 0 clamp(24px, 2.5vh + 8px, 48px);
+    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(24px, 2.5vh + 8px, 44px);
   }
 
   .filter-row {
-    margin-bottom: clamp(24px, 2.4vh, 44px);
-    gap: clamp(10px, 0.9vw, 18px);
+    margin-bottom: clamp(24px, 2.4vh, 40px);
+    gap: clamp(10px, 0.9vw, 14px);
   }
 
   .gallery {
@@ -1022,21 +1034,21 @@ body.theme-dark .error-card {
   .hero:has(+ .intro + .filters),
   .hero:has(+ .filters + .archive-body),
   .hero:has(+ .project-meta-section) {
-    height: clamp(340px, 45vh, 720px);
+    height: clamp(360px, 46vh, 560px);
   }
 
   .hero:has(+ .intro + .filters) .hero-content,
   .hero:has(+ .filters + .archive-body) .hero-content,
   .hero:has(+ .project-meta-section) .hero-content {
-    padding-bottom: clamp(34px, 4vh, 76px);
+    padding-bottom: clamp(40px, 4.5vh, 68px);
   }
 
   .intro {
-    padding: clamp(30px, 3vh, 56px) 0 clamp(12px, 1.4vh, 24px);
+    padding: clamp(36px, 3.2vh, 52px) 0 clamp(14px, 1.5vh, 22px);
   }
 
   .filters {
-    padding: clamp(12px, 1.4vh, 26px) 0 clamp(22px, 2.4vh, 42px);
+    padding: clamp(14px, 1.5vh, 24px) 0 clamp(24px, 2.4vh, 38px);
   }
 
   .featured-projects {
@@ -1048,161 +1060,91 @@ body.theme-dark .error-card {
   }
 
   .project-card {
-    height: clamp(340px, 36vh + 40px, 560px);
+    height: clamp(350px, 34vh + 40px, 460px);
   }
 
   .archive-body {
-    padding: clamp(18px, 2vh, 36px) 0 var(--rs-section-py);
+    padding: clamp(18px, 2vh, 34px) 0 var(--rs-section-py);
   }
 
   .archive-body .project-row,
   body:not(.theme-dark) .body-section .project-row {
-    grid-template-columns: clamp(240px, 18vw, 380px) 1fr;
-    gap: clamp(28px, 2.8vw, 60px);
-    padding: clamp(26px, 2vw, 44px);
+    grid-template-columns: clamp(240px, 18vw, 320px) 1fr;
+    gap: clamp(28px, 2.6vw, 48px);
+    padding: clamp(26px, 2vw, 38px);
   }
 
   .project-meta-section {
-    padding: clamp(28px, 2.8vh, 52px) 0 clamp(14px, 1.5vh, 26px);
+    padding: clamp(32px, 3vh, 48px) 0 clamp(16px, 1.6vh, 24px);
   }
 
   .body-section {
-    padding: clamp(24px, 2.4vh, 44px) 0 var(--rs-section-py);
+    padding: clamp(24px, 2.4vh, 42px) 0 var(--rs-section-py);
   }
 
+  /* Brainstorm aligned inside shared ~1440px shell with focused step measure */
   .wizard-section {
-    padding: clamp(92px, 8vh + 20px, 144px) 0 clamp(44px, 4vh, 72px);
+    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(48px, 4.5vh, 72px);
   }
 
   .wizard-title {
-    font-size: clamp(30px, 2.6vw + 6px, 68px);
+    font-size: clamp(32px, 2.6vw + 6px, 52px);
+    max-width: min(100%, 880px);
   }
 
   .wizard-subtitle {
     font-size: var(--rs-body-size);
-    margin-bottom: clamp(24px, 2.5vh, 44px);
+    max-width: min(100%, 760px);
+    margin-bottom: clamp(28px, 2.8vh, 42px);
   }
 
   .wizard-section .options-grid {
-    grid-template-columns: repeat(auto-fit, minmax(clamp(230px, 17vw, 340px), 1fr));
-    gap: clamp(14px, 1.1vw, 24px);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(14px, 1.2vw, 20px);
+    max-width: 1040px;
+  }
+
+  .wizard-section input[type="text"],
+  .wizard-section input[type="email"],
+  .wizard-section input[type="date"],
+  .wizard-section textarea,
+  #review-content,
+  #brainstorm-otp-panel,
+  #brainstorm-status,
+  .wizard-nav {
+    max-width: 820px;
   }
 
   .wizard-section .option-card {
-    padding: clamp(20px, 1.4vw, 32px) clamp(22px, 1.6vw, 36px);
+    padding: clamp(20px, 1.4vw, 26px) clamp(22px, 1.6vw, 28px);
   }
 
   .wizard-section .option-card span {
-    font-size: clamp(13.5px, 0.72rem + 0.15vw, 17px);
+    font-size: clamp(14px, 0.78rem + 0.1vw, 15.5px);
   }
 
   .wizard-section .review-label {
-    font-size: clamp(10px, 0.35vw + 5.5px, 13.5px);
+    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
   }
 
   .wizard-section .review-value {
-    font-size: clamp(15px, 0.75rem + 0.18vw, 19px);
+    font-size: clamp(15px, 0.84rem + 0.1vw, 17px);
   }
 
   .wizard-nav {
-    margin-top: clamp(28px, 3vh, 56px);
-    padding-top: clamp(22px, 2vh, 38px);
+    margin-top: clamp(32px, 3vh, 52px);
+    padding-top: clamp(24px, 2.2vh, 34px);
   }
 }
 
-/* Larger Laptop Tier (1440px - 1919px, including 1600x900) */
-@media (min-width: 1440px) {
-  :root {
-    --rs-container-max: 1320px;
-  }
-}
-
-@media (min-width: 1560px) {
-  :root {
-    --rs-container-max: 1460px;
-    --rs-nav-py: 16px;
-    --rs-body-size: 16px;
-    --rs-measure: 720px;
-    --rs-section-py: clamp(50px, 4.8vh, 84px);
-  }
-}
-
-/* Standard Full HD Desktop (1920x1080) */
-@media (min-width: 1840px) {
-  :root {
-    --rs-container-max: 1680px;
-    --rs-nav-py: 18px;
-    --rs-body-size: 17px;
-    --rs-measure: 760px;
-    --rs-hero-h1: clamp(82px, 4.8vw, 128px);
-    --rs-hero-h1-compact: clamp(68px, 4vw, 108px);
-    --rs-section-py: clamp(60px, 5.2vh, 104px);
-  }
-
-  .gallery-grid {
-    column-count: 5;
-  }
-}
-
-/* 27-inch QHD Monitor (2560x1440) */
-@media (min-width: 2200px) {
-  .project-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .service-details-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 2400px) {
-  :root {
-    --rs-container-max: 2120px;
-    --rs-gutter: 120px;
-    --rs-nav-py: 20px;
-    --rs-body-size: 18.5px;
-    --rs-measure: 840px;
-    --rs-hero-h1: clamp(112px, 4.6vw, 152px);
-    --rs-hero-h1-compact: clamp(92px, 3.8vw, 128px);
-    --rs-section-py: clamp(72px, 5.5vh, 124px);
-  }
-
-  .timeline-canvas {
-    --timeline-col-w: 84px;
-  }
-}
-
-/* 32-inch 4K Monitor (3840x2160) */
-@media (min-width: 3200px) {
-  :root {
-    --rs-container-max: 2680px;
-    --rs-gutter: 160px;
-    --rs-nav-py: 24px;
-    --rs-body-size: 20.5px;
-    --rs-measure: 940px;
-    --rs-hero-h1: clamp(138px, 4.1vw, 176px);
-    --rs-hero-h1-compact: clamp(112px, 3.5vw, 148px);
-    --rs-section-py: clamp(88px, 5.8vh, 148px);
-  }
-
-  .gallery-grid {
-    column-count: 6;
-    column-gap: 1.75rem;
-  }
-
-  .timeline-canvas {
-    --timeline-col-w: 112px;
-  }
-}
-
-/* Short-Viewport Laptop Ergonomics (e.g. 1366x768) */
+/* Short-Viewport Laptop Ergonomics (e.g. 1366x768 fold clarity) */
 @media (min-width: 900px) and (max-height: 820px) {
   .hero:has(.hero-brand-logo) {
-    height: clamp(540px, 82vh, 660px);
+    height: clamp(540px, 82vh, 650px);
   }
 
   .slideshow {
-    height: clamp(380px, 50vh, 460px);
+    height: clamp(380px, 48vh, 450px);
   }
 
   .hero:has(+ .services),
