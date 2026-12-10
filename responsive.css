@@ -735,6 +735,22 @@ body.theme-dark .error-card {
   }
 }
 
+/* Cinematic Hub desktop card vertical breathing room (~13.9% taller while keeping widths & horizontal gaps intact) */
+@media (min-width: 1025px) {
+  .cinematic-card {
+    min-height: 376px;
+    padding: 44px clamp(28px, 2.8vw, 36px);
+  }
+
+  .cinematic-card .card-label {
+    margin-bottom: 26px;
+  }
+
+  .cinematic-card p {
+    margin: 14px 0 32px;
+  }
+}
+
 /* Expansive 2K / QHD Desktop Scaling (>= 2200px): widens layout proportionally without shrinking <= 1920px */
 @media (min-width: 2200px) {
   .container,
@@ -772,7 +788,8 @@ body.theme-dark .error-card {
   }
 
   .cinematic-card {
-    min-height: 380px;
+    min-height: 432px;
+    padding: 48px 38px;
   }
 
   .project-card {
@@ -816,7 +833,8 @@ body.theme-dark .error-card {
   }
 
   .cinematic-card {
-    min-height: 420px;
+    min-height: 478px;
+    padding: 52px 40px;
   }
 
   .project-card {
