@@ -560,7 +560,7 @@ z-index:2;
 display:grid;
 grid-template-columns:repeat(3, minmax(0, 1fr));
 gap:24px;
-align-items:stretch;
+align-items:start;
 }
 
 /* Match homepage .cinematic-card translucent frosted glass system */
@@ -706,137 +706,70 @@ color:#E9C7AF;
 box-shadow:0 8px 22px rgba(100, 5, 8, 0.22);
 }
 
-/* Dedicated Full-Width Expanded Details Panel Beneath Grid */
+/* Expandable Connected Services Panel */
 .service-panel{
-display:none;
+display:grid;
+grid-template-rows:0fr;
+opacity:0;
+transition:grid-template-rows .35s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
 }
 
-.service-details-drawer{
-position:relative;
-z-index:2;
-margin-top:28px;
-border-radius:14px;
-padding:32px 34px;
-background:linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 246, 243, 0.82) 100%);
-border:1px solid rgba(220, 9, 21, 0.42);
-box-shadow:0 24px 56px rgba(100, 5, 8, 0.14), 0 8px 22px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-backdrop-filter:blur(18px) saturate(145%);
--webkit-backdrop-filter:blur(18px) saturate(145%);
-scroll-margin-top:104px;
+.service-card.is-open .service-panel{
+grid-template-rows:1fr;
+opacity:1;
 }
 
-.service-details-drawer[hidden]{
-display:none;
+.service-panel-inner{
+overflow:hidden;
 }
 
-.service-details-header{
-display:flex;
-justify-content:space-between;
-align-items:flex-start;
-gap:20px;
-flex-wrap:wrap;
-padding-bottom:18px;
-border-bottom:1px dotted rgba(220, 9, 21, 0.28);
-margin-bottom:20px;
+.service-panel-body{
+margin-top:18px;
+padding-top:16px;
+border-top:1px solid rgba(0, 0, 0, 0.08);
 }
 
-.service-details-meta{
-max-width:740px;
-min-width:0;
-}
-
-.service-details-eyebrow{
+.service-panel-label{
 display:block;
-font-size:10px;
+font-size:9.5px;
 letter-spacing:.26em;
 text-transform:uppercase;
 color:#DC0915;
 font-weight:700;
-margin-bottom:8px;
+margin-bottom:12px;
 }
 
-.service-details-title-row{
-display:flex;
-align-items:baseline;
-flex-wrap:wrap;
-gap:8px 16px;
-margin-bottom:8px;
-}
-
-.service-details-title{
-font-family:var(--font-heading) !important;
-font-size:clamp(22px, 2.2vw, 30px);
-line-height:1.15;
-letter-spacing:.04em;
-text-transform:uppercase;
-font-weight:700;
-color:#000000;
-margin:0;
-}
-
-.service-details-count{
-font-size:10px;
-letter-spacing:.18em;
-text-transform:uppercase;
-color:rgba(0, 0, 0, 0.56);
-font-weight:600;
-white-space:nowrap;
-}
-
-.service-details-desc{
-font-size:14.5px;
-line-height:1.65;
-color:rgba(0, 0, 0, 0.74);
-margin:0;
-}
-
-.service-details-close{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-min-height:44px;
-padding:10px 20px;
-border-radius:999px;
-border:1px solid rgba(0, 0, 0, 0.2);
-background:rgba(255, 255, 255, 0.82);
-color:#000000;
-font-size:10px;
-font-weight:600;
-letter-spacing:.2em;
-text-transform:uppercase;
-cursor:pointer;
-flex-shrink:0;
-transition:all .25s ease;
-}
-
-.service-details-close:hover{
-border-color:#DC0915;
-color:#DC0915;
-background:#FFFFFF;
-}
-
-.service-details-list{
+.service-list{
 list-style:none;
 display:grid;
-grid-template-columns:repeat(3, minmax(0, 1fr));
-gap:12px 28px;
+grid-template-columns:1fr;
+gap:8px;
 margin:0;
 padding:0;
 }
 
-.service-details-list li{
+.service-card--wide .service-list{
+grid-template-columns:repeat(3, minmax(0, 1fr));
+gap:10px 24px;
+}
+
+.service-list li{
 display:flex;
 align-items:baseline;
 gap:10px;
-font-size:14px;
+font-size:13.5px;
 line-height:1.5;
 color:#000000;
 font-weight:500;
-padding:7px 0;
+padding:5px 0;
 border-bottom:1px solid rgba(0, 0, 0, 0.06);
 }
 
-.service-details-list li::before{
+.service-list li:last-child{
+border-bottom:none;
+}
+
+.service-list li::before{
 content:'';
 width:5px;
 height:5px;
@@ -1046,7 +979,8 @@ background:#FFFFFF;
 
 @media(min-width:1025px){
 .service-card:not(.service-card--wide) .service-card-head{
-min-height:3em;
+min-height:86px;
+align-content:flex-start;
 }
 .service-card:not(.service-card--wide) .service-desc{
 min-height:6.7em;
@@ -1061,7 +995,7 @@ gap:20px;
 .service-content h2{
 font-size:clamp(17px, 2.3vw, 21px);
 }
-.service-details-list{
+.service-card--wide .service-list{
 grid-template-columns:repeat(2, minmax(0, 1fr));
 }
 }
@@ -1077,16 +1011,12 @@ padding:24px 20px;
 .service-content h2{
 font-size:19.5px;
 }
-.service-details-drawer{
-padding:24px 20px;
-margin-top:20px;
-}
-.service-details-list{
-grid-template-columns:1fr;
-}
 .supporting-grid{
 grid-template-columns:1fr;
 gap:16px;
+}
+.service-card--wide .service-list{
+grid-template-columns:1fr;
 }
 .services-cta-card{
 padding:28px 22px;
@@ -1578,22 +1508,6 @@ letter-spacing:0.05em;
 
         </div>
 
-        <!-- DEDICATED FULL-WIDTH DETAILS PANEL BENEATH GRID -->
-        <div class="service-details-drawer" id="service-details-panel" role="region" aria-labelledby="details-panel-title" aria-hidden="true" hidden>
-            <div class="service-details-header">
-                <div class="service-details-meta">
-                    <span class="service-details-eyebrow">Connected Services</span>
-                    <div class="service-details-title-row">
-                        <h3 class="service-details-title" id="details-panel-title"></h3>
-                        <span class="service-details-count" id="details-panel-count"></span>
-                    </div>
-                    <p class="service-details-desc" id="details-panel-desc"></p>
-                </div>
-                <button type="button" class="service-details-close" id="details-panel-close">Close</button>
-            </div>
-            <ul class="service-details-list" id="details-panel-list"></ul>
-        </div>
-
     </div>
 </section>
 
@@ -1682,97 +1596,36 @@ letter-spacing:0.05em;
 <script>
 (function () {
     const cards = Array.from(document.querySelectorAll('[data-category-card]'));
-    const drawer = document.getElementById('service-details-panel');
-    const drawerTitle = document.getElementById('details-panel-title');
-    const drawerCount = document.getElementById('details-panel-count');
-    const drawerDesc = document.getElementById('details-panel-desc');
-    const drawerList = document.getElementById('details-panel-list');
-    const drawerCloseBtn = document.getElementById('details-panel-close');
-    let activeCard = null;
 
-    function resetCards() {
-        cards.forEach((card) => {
-            card.classList.remove('is-open');
-            const btn = card.querySelector('.service-explore-btn');
-            if (btn) {
-                btn.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-
-    function closeDetails(returnFocus) {
-        const previousCard = activeCard;
-        activeCard = null;
-        resetCards();
-        if (drawer) {
-            drawer.hidden = true;
-            drawer.setAttribute('aria-hidden', 'true');
-        }
-        if (returnFocus && previousCard) {
-            const btn = previousCard.querySelector('.service-explore-btn');
-            if (btn) btn.focus();
-        }
-    }
-
-    function openDetails(card, shouldScroll) {
-        if (!card || !drawer || !drawerTitle || !drawerCount || !drawerDesc || !drawerList) return;
-        resetCards();
-        activeCard = card;
-        card.classList.add('is-open');
-
+    function setCardState(card, open) {
         const btn = card.querySelector('.service-explore-btn');
-        if (btn) {
-            btn.setAttribute('aria-expanded', 'true');
-        }
-
-        const heading = card.querySelector('.service-card-head h2');
-        const count = card.querySelector('.service-count-hint');
-        const desc = card.querySelector('.service-desc');
-        const sourceItems = Array.from(card.querySelectorAll('.service-list li'));
-
-        drawerTitle.textContent = heading ? heading.textContent.trim() : '';
-        drawerCount.textContent = count ? count.textContent.trim() : '';
-        drawerDesc.textContent = desc ? desc.textContent.trim() : '';
-
-        drawerList.textContent = '';
-        sourceItems.forEach((item) => {
-            const li = document.createElement('li');
-            li.textContent = item.textContent.trim();
-            drawerList.appendChild(li);
-        });
-
-        drawer.hidden = false;
-        drawer.setAttribute('aria-hidden', 'false');
-
-        if (shouldScroll) {
-            drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const panel = card.querySelector('.service-panel');
+        if (!btn || !panel) return;
+        card.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        const labelSpan = btn.querySelector('span');
+        if (labelSpan) {
+            labelSpan.textContent = 'VIEW DETAILS';
         }
     }
 
     cards.forEach((card) => {
         const btn = card.querySelector('.service-explore-btn');
         if (!btn) return;
-        btn.setAttribute('aria-controls', 'service-details-panel');
         btn.addEventListener('click', () => {
-            if (activeCard === card && drawer && !drawer.hidden) {
-                closeDetails(false);
-            } else {
-                openDetails(card, true);
-            }
+            const isCurrentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+            setCardState(card, !isCurrentlyOpen);
         });
     });
 
-    if (drawerCloseBtn) {
-        drawerCloseBtn.addEventListener('click', () => closeDetails(true));
-    }
-
-    // Preserve About page #anchor deep-links by activating the matching card in the shared panel
+    // Preserve About page #anchor deep-links by opening the matching card inline
     const hash = window.location.hash ? window.location.hash.slice(1) : '';
     if (hash) {
         const targetEl = document.getElementById(hash);
         const targetCard = targetEl ? targetEl.closest('[data-category-card]') : null;
         if (targetCard) {
-            openDetails(targetCard, false);
+            setCardState(targetCard, true);
         }
     }
 })();
