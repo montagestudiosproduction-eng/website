@@ -1451,7 +1451,7 @@ padding-top: 20px;
 
 <div style="margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
     <a href="work.html" class="book-btn" style="display:inline-block; padding:16px 34px; font-size:11px;">View Portfolio</a>
-    <div class="tech-stamp" id="hero-timecode">REC <span class="rec-dot">&#9679;</span> <span id="hero-timecode-value">[00:00:00:00]</span> // 2.39:1 // 4K 24FPS</div>
+    <div class="tech-stamp" id="hero-timecode">REC <span class="rec-dot">&#9679;</span> <span id="hero-timecode-value"><span id="hero-timecode-time">[00:00:00]</span> // <span id="hero-timecode-date">[00.00.00]</span></span> // 4K 24FPS</div>
 </div>
 
 </div>
@@ -1778,37 +1778,61 @@ slides[currentSlide].classList.add('active');
 
 },3000);
 
-/* DYNAMIC 24FPS SMPTE TIMECODE (HH:MM:SS:FF, FF strictly 00-23) */
-(function initHeroTimecode() {
-    const FPS = 24;
-    const valueEl = document.getElementById('hero-timecode-value');
-    if (!valueEl) return;
+/* LIVE CAMERA HUD (LOCAL DEVICE TIME HH:MM:SS // DATE DD.MM.YY // 4K 24FPS) */
+(function initHeroCameraHud() {
+    const hudEl = document.getElementById('hero-timecode');
+    const timeEl = document.getElementById('hero-timecode-time');
+    const dateEl = document.getElementById('hero-timecode-date');
+    if (!hudEl || !timeEl || !dateEl || hudEl.dataset.hudInit === '1') return;
+    hudEl.dataset.hudInit = '1';
 
-    const startTime = performance.now();
-    let lastFrame = -1;
+    let lastTime = '';
+    let lastDate = '';
+    let timerId = null;
 
-    function formatSmpte24(totalFrames) {
-        const safeFrames = Math.max(0, Math.floor(totalFrames));
-        const ff = safeFrames % FPS;
-        const totalSeconds = Math.floor(safeFrames / FPS);
-        const ss = totalSeconds % 60;
-        const totalMinutes = Math.floor(totalSeconds / 60);
-        const mm = totalMinutes % 60;
-        const hh = Math.floor(totalMinutes / 60) % 24;
-        return `[${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}:${String(ff).padStart(2, '0')}]`;
+    function formatHudParts(now) {
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        const yy = String(now.getFullYear() % 100).padStart(2, '0');
+        return {
+            timeStr: `[${hh}:${mm}:${ss}]`,
+            dateStr: `[${dd}.${mo}.${yy}]`
+        };
     }
 
-    function tick() {
-        const elapsedMs = Math.max(0, performance.now() - startTime);
-        const currentFrame = Math.floor((elapsedMs * FPS) / 1000);
-        if (currentFrame !== lastFrame) {
-            lastFrame = currentFrame;
-            valueEl.textContent = formatSmpte24(currentFrame);
+    function render(now) {
+        const { timeStr, dateStr } = formatHudParts(now);
+        if (timeStr !== lastTime) {
+            lastTime = timeStr;
+            timeEl.textContent = timeStr;
         }
-        requestAnimationFrame(tick);
+        if (dateStr !== lastDate) {
+            lastDate = dateStr;
+            dateEl.textContent = dateStr;
+        }
     }
 
-    tick();
+    function scheduleNext() {
+        if (timerId !== null) {
+            clearTimeout(timerId);
+            timerId = null;
+        }
+        const now = new Date();
+        render(now);
+        const delayMs = 1000 - now.getMilliseconds() + 15;
+        timerId = setTimeout(scheduleNext, delayMs);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            scheduleNext();
+        }
+    });
+
+    scheduleNext();
 })();
 
 </script>

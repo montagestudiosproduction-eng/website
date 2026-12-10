@@ -398,6 +398,17 @@ body:not(.theme-dark) .footer-logo-icon {
   }
 }
 
+@media (max-width: 400px) {
+  #hero-timecode {
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    padding: 5px 10px;
+    gap: 6px;
+    white-space: nowrap;
+    max-width: calc(100vw - 24px);
+  }
+}
+
 @media (max-width: 374px) {
   .navbar .book-btn {
     display: none !important;
