@@ -625,553 +625,201 @@ body.theme-dark .error-card {
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(233, 199, 175, 0.2);
 }
 
-/* Unified Desktop Shell (~1440px max-width architecture; preserves <= 899px mobile & tablet) */
+/* Desktop vertical rhythm compaction (preserve mobile & tablet below 900px) */
 @media (min-width: 900px) {
-  :root {
-    --rs-container-max: 1440px;
-    --rs-gutter: clamp(64px, 6vw, 128px);
-    --rs-nav-py: 16px;
-    --rs-body-size: clamp(15px, 0.88rem + 0.12vw, 17px);
-    --rs-measure: min(100%, 740px);
-    --rs-hero-h1-editorial: clamp(54px, 3.8vw, 78px);
-    --rs-hero-h1-display: clamp(64px, 5vw, 96px);
-    --rs-hero-h1-compact: clamp(46px, 3.3vw, 66px);
-    --rs-section-py: clamp(52px, 5vh, 84px);
-    --rs-card-gap: clamp(20px, 1.8vw, 28px);
+  .navbar {
+    padding: 16px 0;
   }
 
-  /* One consistent editorial container width & horizontal rail across nav, content & footer */
+  .logo {
+    font-size: 20px;
+  }
+
+  .nav-logo-icon {
+    height: 27px;
+  }
+
+  body:not(.theme-dark) .footer {
+    padding: 64px 0 40px;
+  }
+
+  body:not(.theme-dark) .footer-bottom {
+    margin-top: 40px;
+    padding-top: 24px;
+  }
+
+  body.theme-dark .error-stage {
+    padding: 112px 0 56px;
+  }
+
+  /* Services page tighter hero + grid cadence */
+  .services {
+    padding: 56px 0 72px;
+  }
+
+  .hero:has(+ .services) {
+    padding: 132px 0 48px;
+  }
+
+  /* Contact page brings brainstorm + inquiry form cleanly into desktop fold */
+  .hero:has(+ .contact-section) {
+    padding: 128px 0 44px;
+  }
+
+  .contact-section {
+    padding: 0 0 72px;
+  }
+
+  /* Visual gallery tighter hero + filter spacing */
+  .hero:has(+ .container + .gallery) {
+    padding: 128px 0 44px;
+  }
+
+  .filter-row {
+    margin-bottom: 36px;
+  }
+
+  .gallery {
+    padding: 0 0 72px;
+  }
+
+  /* Work & Archive video heroes tighter vertical balance */
+  .hero:has(+ .intro + .filters),
+  .hero:has(+ .filters + .archive-body),
+  .hero:has(+ .project-meta-section) {
+    height: clamp(460px, 58vh, 580px);
+  }
+
+  .hero:has(+ .intro + .filters) .hero-content,
+  .hero:has(+ .filters + .archive-body) .hero-content,
+  .hero:has(+ .project-meta-section) .hero-content {
+    padding-bottom: 48px;
+  }
+
+  .intro {
+    padding: 44px 0 18px;
+  }
+
+  .filters {
+    padding: 16px 0 32px;
+  }
+
+  .featured-projects {
+    padding: 12px 0 72px;
+  }
+
+  .archive-body {
+    padding: 20px 0 72px;
+  }
+
+  .project-meta-section {
+    padding: 36px 0 16px;
+  }
+
+  .body-section {
+    padding: 28px 0 64px;
+  }
+
+  /* Brainstorm tighter desktop cadence */
+  .wizard-section {
+    padding: 120px 0 64px;
+  }
+
+  .wizard-subtitle {
+    margin-bottom: 32px;
+  }
+
+  .wizard-nav {
+    margin-top: 40px;
+    padding-top: 28px;
+  }
+}
+
+/* Expansive 2K / QHD Desktop Scaling (>= 2200px): widens layout proportionally without shrinking <= 1920px */
+@media (min-width: 2200px) {
   .container,
   .nav-wrapper,
   .cinematic-hub-content,
   .about-hero,
   .create-header,
   .create-grid,
-  .about-commitment,
-  .wizard-content {
-    width: min(var(--rs-container-max), calc(100% - var(--rs-gutter))) !important;
-    max-width: none !important;
-    margin-inline: auto;
+  .about-commitment {
+    width: min(1600px, 86%);
+    max-width: 1600px;
   }
 
-  .container > .project-grid {
-    width: 100% !important;
-    max-width: none !important;
+  .wizard-content {
+    width: min(920px, 86%);
+    max-width: 920px;
   }
 
   .about-who,
   .about-workflow {
-    padding-inline: max(calc(var(--rs-gutter) / 2), calc((100% - var(--rs-container-max)) / 2)) !important;
-  }
-
-  /* Controlled navbar chrome (consistent proportions across 1366px -> 3840px) */
-  .navbar {
-    padding: var(--rs-nav-py) 0;
-  }
-
-  .logo {
-    font-size: clamp(20px, 1.15rem + 0.15vw, 24px);
-    gap: clamp(9px, 0.6vw, 12px);
-  }
-
-  .nav-logo-icon {
-    height: clamp(28px, 1.45vw + 4px, 34px);
-  }
-
-  .nav-right {
-    gap: clamp(24px, 2vw, 36px);
-  }
-
-  .nav-links {
-    gap: clamp(24px, 2vw, 38px);
-    font-size: clamp(11px, 0.65rem + 0.1vw, 13px);
-  }
-
-  .nav-links a {
-    font-size: inherit;
-  }
-
-  .navbar .book-btn {
-    font-size: clamp(10px, 0.6rem + 0.08vw, 12px);
-    padding: clamp(11px, 0.6vw + 2px, 13px) clamp(22px, 1.4vw, 28px);
-  }
-
-  /* Controlled fluid typography preserving H1 / H2 / body / label hierarchy */
-  .hero:has(+ .services) h1,
-  .hero:has(+ .contact-section) h1,
-  .hero:has(+ .container + .gallery) h1 {
-    font-size: var(--rs-hero-h1-editorial);
-    max-width: min(100%, 1040px);
-  }
-
-  .hero:has(+ .intro + .filters) h1,
-  .hero:has(+ .filters + .archive-body) h1 {
-    font-size: var(--rs-hero-h1-display);
-    max-width: min(100%, 1180px);
-  }
-
-  .hero:has(+ .project-meta-section) h1,
-  .about-hero .hero-headline {
-    font-size: var(--rs-hero-h1-compact);
-  }
-
-  .hero p,
-  .hero-subcopy,
-  .intro p,
-  .about p,
-  .who-text,
-  .create-subtext,
-  .workflow-subtext,
-  .commitment-text {
-    font-size: var(--rs-body-size);
-    max-width: var(--rs-measure);
-    line-height: 1.68;
-  }
-
-  .hero-subtext {
-    font-size: var(--rs-body-size);
-    max-width: min(100%, 560px);
-    line-height: 1.68;
-  }
-
-  .hero-engagement-note {
-    font-size: calc(var(--rs-body-size) * 0.94);
-    max-width: var(--rs-measure);
-  }
-
-  .about h2,
-  .who-headline,
-  .create-headline,
-  .workflow-headline,
-  .commitment-headline {
-    font-size: clamp(34px, 2.5vw + 4px, 54px);
-  }
-
-  .services-section-title,
-  .supporting-title,
-  .services-cta-title {
-    font-size: clamp(24px, 1.5vw + 4px, 34px);
-  }
-
-  .cinematic-card h2 {
-    font-size: clamp(24px, 1.4vw + 6px, 34px);
-    min-height: 2.25em;
-  }
-
-  .service-content h2,
-  .create-card .card-title,
-  .supporting-section .support-card h3 {
-    font-size: clamp(19px, 0.9vw + 5px, 23px);
-  }
-
-  .service-desc,
-  .service-details-desc,
-  .supporting-section .support-card p,
-  .create-card .card-desc,
-  .cinematic-card p,
-  .services-cta-text,
-  .supporting-lead,
-  .services-section-hint {
-    font-size: clamp(14px, 0.78rem + 0.1vw, 15.5px);
-    line-height: 1.62;
-  }
-
-  .editorial-kicker,
-  .hero-eyebrow,
-  .services-eyebrow,
-  .who-eyebrow,
-  .create-eyebrow,
-  .workflow-eyebrow,
-  .commitment-eyebrow,
-  .services-cta-eyebrow,
-  .card-badge {
-    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
-  }
-
-  .cinematic-btn,
-  .service-explore-btn,
-  .services-cta-primary,
-  .services-cta-secondary,
-  .filter-btn,
-  .btn-nav {
-    font-size: clamp(10.5px, 0.58rem + 0.08vw, 12px);
-    padding: clamp(11px, 0.6vw + 2px, 14px) clamp(22px, 1.4vw, 28px);
-  }
-
-  /* Consistent Footer anchored to shared container rails */
-  body:not(.theme-dark) .footer {
-    padding: clamp(56px, 5vh, 84px) 0 clamp(36px, 3.2vh, 52px);
-  }
-
-  body:not(.theme-dark) .footer-brand {
-    max-width: 360px;
-  }
-
-  body:not(.theme-dark) .footer-logo {
-    font-size: clamp(28px, 1.4vw + 6px, 34px) !important;
-    white-space: nowrap;
-  }
-
-  body:not(.theme-dark) .footer-logo-icon {
-    height: clamp(36px, 1.8vw + 6px, 42px) !important;
-  }
-
-  body:not(.theme-dark) .footer-statement,
-  body:not(.theme-dark) .footer-bottom {
-    font-size: clamp(13px, 0.72rem + 0.08vw, 14.5px);
-  }
-
-  body:not(.theme-dark) .footer-nav a,
-  body:not(.theme-dark) .footer-social a {
-    font-size: clamp(11.5px, 0.64rem + 0.08vw, 13px);
-  }
-
-  body:not(.theme-dark) .footer-bottom {
-    margin-top: clamp(36px, 3.2vh, 52px);
-    padding-top: clamp(22px, 2vh, 28px);
-  }
-
-  body.theme-dark .error-stage {
-    padding: clamp(96px, 8vh, 136px) 0 clamp(44px, 4vh, 64px);
-  }
-
-  /* Homepage proportions (1366px -> 3840px) */
-  .hero:has(.hero-brand-logo) {
-    height: clamp(600px, 85vh, 960px);
-  }
-
-  .hero:has(.hero-brand-logo) .hero-content {
-    max-width: min(92%, 1040px);
+    padding-inline: max(2rem, calc((100% - 1600px) / 2));
   }
 
   .hero-logo-img {
-    height: clamp(160px, 23vh, 280px);
+    height: clamp(240px, 24vh, 360px);
   }
 
-  .about {
-    padding: var(--rs-section-py) 0;
-  }
-
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: clamp(44px, 4vw, 72px);
-  }
-
+  /* Preserve tall portrait proportion on Cultural Connectors slideshow */
   .slideshow {
-    height: clamp(420px, 48vh, 620px);
+    height: 820px;
   }
 
-  .brands {
-    padding-top: clamp(36px, 3.2vh, 56px);
-    padding-bottom: clamp(36px, 3.2vh, 56px);
-  }
-
-  .cinematic-hub {
-    padding: clamp(72px, 6.5vh, 112px) 0;
-  }
-
-  .cinematic-hub-content {
-    gap: var(--rs-card-gap);
+  .about h2 {
+    font-size: clamp(76px, 3.2vw, 96px);
   }
 
   .cinematic-card {
-    min-height: clamp(280px, 21vw, 350px);
-    padding: clamp(28px, 2vw, 40px);
+    min-height: 380px;
   }
 
-  /* Services page: 3-column grid + Row-3 #07 anchor preserved across desktop */
-  .hero:has(+ .services) {
-    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(28px, 2.8vh + 8px, 48px);
-  }
-
-  #primary-services.services {
-    padding: var(--rs-section-py) 0;
-  }
-
-  .services-grid,
-  .supporting-grid {
-    gap: var(--rs-card-gap);
-  }
-
-  #primary-services .service-card,
-  .supporting-section .support-card {
-    padding: clamp(26px, 2vw, 34px);
-  }
-
-  .supporting-section {
-    padding: var(--rs-section-py) 0;
-  }
-
-  .services-cta-section {
-    padding: clamp(48px, 4.5vh, 72px) 0 clamp(28px, 2.5vh, 44px);
-  }
-
-  .services-cta-section .services-cta-card {
-    padding: clamp(34px, 2.6vw, 46px);
-  }
-
-  .service-details-drawer {
-    padding: clamp(28px, 2.2vw, 40px);
-  }
-
-  /* About page: balanced 2-col hero, aligned editorial sections & readable scrollable timeline */
-  .about-hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    padding: clamp(92px, 7vh + 20px, 128px) 0 clamp(36px, 3.2vh + 8px, 56px);
-    gap: clamp(32px, 3vw, 60px);
+  .project-card {
+    height: 600px;
   }
 
   .hero-video {
-    max-width: 640px;
-  }
-
-  .about-who,
-  .about-workflow,
-  .about-commitment {
-    padding-top: var(--rs-section-py);
-    padding-bottom: var(--rs-section-py);
-  }
-
-  .about-who,
-  .create-header,
-  .about-commitment {
-    grid-template-columns: clamp(200px, 17vw, 250px) minmax(0, 1fr);
-    gap: clamp(32px, 3.2vw, 60px);
-  }
-
-  .create-header {
-    padding: clamp(48px, 4.2vh, 68px) 0 clamp(24px, 2.2vh, 36px);
-  }
-
-  .create-grid {
-    gap: var(--rs-card-gap);
-    padding: 0 0 var(--rs-section-py);
-  }
-
-  .create-card {
-    padding: clamp(24px, 1.8vw, 32px);
-    min-height: clamp(180px, 12vw, 210px);
-  }
-
-  .workflow-intro {
-    max-width: min(100%, 960px);
-  }
-
-  .timeline-canvas {
-    --timeline-col-w: 118px;
-    padding-inline: 18px 26px;
-  }
-
-  .timeline-stages-grid,
-  .timeline-stages-bar {
-    padding-right: 22px;
-  }
-
-  .node-label {
-    font-size: 13.5px;
-    line-height: 1.45;
-  }
-
-  /* Contact, Visual Gallery, Work (locked 3-col), Archive, Project & Brainstorm aligned shell */
-  .hero:has(+ .contact-section) {
-    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(24px, 2.5vh + 8px, 44px);
-  }
-
-  .contact-section {
-    padding: 0 0 var(--rs-section-py);
-  }
-
-  .contact-grid {
-    gap: clamp(32px, 3vw, 56px);
-  }
-
-  .contact-card {
-    padding: clamp(32px, 2.5vw, 48px);
-  }
-
-  .contact-card h2,
-  .contact-card h3 {
-    font-size: clamp(26px, 1.8vw + 4px, 38px);
-  }
-
-  .contact-card p {
-    font-size: clamp(14.5px, 0.84rem + 0.1vw, 16px);
-  }
-
-  .contact-links a {
-    font-size: clamp(11px, 0.62rem + 0.08vw, 12.5px);
-  }
-
-  .contact-section input,
-  .contact-section textarea,
-  .wizard-section input[type="text"],
-  .wizard-section input[type="email"],
-  .wizard-section input[type="date"],
-  .wizard-section textarea {
-    font-size: clamp(14.5px, 0.84rem + 0.1vw, 16px);
-    padding: clamp(16px, 1.1vw, 20px) clamp(20px, 1.3vw, 24px);
-  }
-
-  .contact-section input::placeholder,
-  .contact-section textarea::placeholder,
-  .wizard-section input::placeholder,
-  .wizard-section textarea::placeholder {
-    font-size: inherit;
-  }
-
-  .submit-btn {
-    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
-    padding: clamp(15px, 0.9vw, 18px);
-  }
-
-  .contact-card a.submit-btn {
-    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
-    padding: clamp(14px, 0.85vw, 17px) clamp(26px, 1.8vw, 34px) !important;
-  }
-
-  .hero:has(+ .container + .gallery) {
-    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(24px, 2.5vh + 8px, 44px);
-  }
-
-  .filter-row {
-    margin-bottom: clamp(24px, 2.4vh, 40px);
-    gap: clamp(10px, 0.9vw, 14px);
-  }
-
-  .gallery {
-    padding: 0 0 var(--rs-section-py);
-  }
-
-  .hero:has(+ .intro + .filters),
-  .hero:has(+ .filters + .archive-body),
-  .hero:has(+ .project-meta-section) {
-    height: clamp(360px, 46vh, 560px);
-  }
-
-  .hero:has(+ .intro + .filters) .hero-content,
-  .hero:has(+ .filters + .archive-body) .hero-content,
-  .hero:has(+ .project-meta-section) .hero-content {
-    padding-bottom: clamp(40px, 4.5vh, 68px);
-  }
-
-  .intro {
-    padding: clamp(36px, 3.2vh, 52px) 0 clamp(14px, 1.5vh, 22px);
-  }
-
-  .filters {
-    padding: clamp(14px, 1.5vh, 24px) 0 clamp(24px, 2.4vh, 38px);
-  }
-
-  .featured-projects {
-    padding: 8px 0 var(--rs-section-py);
-  }
-
-  .project-grid {
-    gap: var(--rs-card-gap);
-  }
-
-  .project-card {
-    height: clamp(350px, 34vh + 40px, 460px);
-  }
-
-  .archive-body {
-    padding: clamp(18px, 2vh, 34px) 0 var(--rs-section-py);
-  }
-
-  .archive-body .project-row,
-  body:not(.theme-dark) .body-section .project-row {
-    grid-template-columns: clamp(240px, 18vw, 320px) 1fr;
-    gap: clamp(28px, 2.6vw, 48px);
-    padding: clamp(26px, 2vw, 38px);
-  }
-
-  .project-meta-section {
-    padding: clamp(32px, 3vh, 48px) 0 clamp(16px, 1.6vh, 24px);
-  }
-
-  .body-section {
-    padding: clamp(24px, 2.4vh, 42px) 0 var(--rs-section-py);
-  }
-
-  /* Brainstorm aligned inside shared ~1440px shell with focused step measure */
-  .wizard-section {
-    padding: clamp(104px, 8vh + 20px, 140px) 0 clamp(48px, 4.5vh, 72px);
-  }
-
-  .wizard-title {
-    font-size: clamp(32px, 2.6vw + 6px, 52px);
-    max-width: min(100%, 880px);
-  }
-
-  .wizard-subtitle {
-    font-size: var(--rs-body-size);
-    max-width: min(100%, 760px);
-    margin-bottom: clamp(28px, 2.8vh, 42px);
-  }
-
-  .wizard-section .options-grid {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: clamp(14px, 1.2vw, 20px);
-    max-width: 1040px;
-  }
-
-  .wizard-section input[type="text"],
-  .wizard-section input[type="email"],
-  .wizard-section input[type="date"],
-  .wizard-section textarea,
-  #review-content,
-  #brainstorm-otp-panel,
-  #brainstorm-status,
-  .wizard-nav {
-    max-width: 820px;
-  }
-
-  .wizard-section .option-card {
-    padding: clamp(20px, 1.4vw, 26px) clamp(22px, 1.6vw, 28px);
-  }
-
-  .wizard-section .option-card span {
-    font-size: clamp(14px, 0.78rem + 0.1vw, 15.5px);
-  }
-
-  .wizard-section .review-label {
-    font-size: clamp(10.5px, 0.6rem + 0.08vw, 12px);
-  }
-
-  .wizard-section .review-value {
-    font-size: clamp(15px, 0.84rem + 0.1vw, 17px);
-  }
-
-  .wizard-nav {
-    margin-top: clamp(32px, 3vh, 52px);
-    padding-top: clamp(24px, 2.2vh, 34px);
+    max-width: 720px;
   }
 }
 
-/* Short-Viewport Laptop Ergonomics (e.g. 1366x768 fold clarity) */
-@media (min-width: 900px) and (max-height: 820px) {
-  .hero:has(.hero-brand-logo) {
-    height: clamp(540px, 82vh, 650px);
+/* Expansive 4K Ultra-Wide Desktop Scaling (>= 3200px) */
+@media (min-width: 3200px) {
+  .container,
+  .nav-wrapper,
+  .cinematic-hub-content,
+  .about-hero,
+  .create-header,
+  .create-grid,
+  .about-commitment {
+    width: min(1880px, 80%);
+    max-width: 1880px;
+  }
+
+  .wizard-content {
+    width: min(1040px, 80%);
+    max-width: 1040px;
+  }
+
+  .about-who,
+  .about-workflow {
+    padding-inline: max(2rem, calc((100% - 1880px) / 2));
+  }
+
+  .hero-logo-img {
+    height: clamp(280px, 24vh, 420px);
   }
 
   .slideshow {
-    height: clamp(380px, 48vh, 450px);
+    height: 920px;
   }
 
-  .hero:has(+ .services),
-  .hero:has(+ .contact-section),
-  .hero:has(+ .container + .gallery) {
-    padding-top: 94px;
-    padding-bottom: 24px;
-  }
-
-  .hero:has(+ .intro + .filters),
-  .hero:has(+ .filters + .archive-body),
-  .hero:has(+ .project-meta-section) {
-    height: 330px;
+  .cinematic-card {
+    min-height: 420px;
   }
 
   .project-card {
-    height: 340px;
+    height: 660px;
   }
 }
