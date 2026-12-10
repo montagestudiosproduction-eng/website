@@ -398,6 +398,17 @@ body:not(.theme-dark) .footer-logo-icon {
   }
 }
 
+@media (max-width: 400px) {
+  #hero-timecode {
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    padding: 5px 10px;
+    gap: 6px;
+    white-space: nowrap;
+    max-width: calc(100vw - 24px);
+  }
+}
+
 @media (max-width: 374px) {
   .navbar .book-btn {
     display: none !important;
@@ -721,5 +732,112 @@ body.theme-dark .error-card {
   .wizard-nav {
     margin-top: 40px;
     padding-top: 28px;
+  }
+}
+
+/* Cinematic Hub desktop card vertical breathing room (~13.9% taller while keeping widths & horizontal gaps intact) */
+@media (min-width: 1025px) {
+  .cinematic-card {
+    min-height: 376px;
+    padding: 44px clamp(28px, 2.8vw, 36px);
+  }
+
+  .cinematic-card .card-label {
+    margin-bottom: 26px;
+  }
+
+  .cinematic-card p {
+    margin: 14px 0 32px;
+  }
+}
+
+/* Expansive 2K / QHD Desktop Scaling (>= 2200px): widens layout proportionally without shrinking <= 1920px */
+@media (min-width: 2200px) {
+  .container,
+  .nav-wrapper,
+  .cinematic-hub-content,
+  .about-hero,
+  .create-header,
+  .create-grid,
+  .about-commitment {
+    width: min(1600px, 86%);
+    max-width: 1600px;
+  }
+
+  .wizard-content {
+    width: min(920px, 86%);
+    max-width: 920px;
+  }
+
+  .about-who,
+  .about-workflow {
+    padding-inline: max(2rem, calc((100% - 1600px) / 2));
+  }
+
+  .hero-logo-img {
+    height: clamp(240px, 24vh, 360px);
+  }
+
+  /* Preserve tall portrait proportion on Cultural Connectors slideshow */
+  .slideshow {
+    height: 820px;
+  }
+
+  .about h2 {
+    font-size: clamp(76px, 3.2vw, 96px);
+  }
+
+  .cinematic-card {
+    min-height: 432px;
+    padding: 48px 38px;
+  }
+
+  .project-card {
+    height: 600px;
+  }
+
+  .hero-video {
+    max-width: 720px;
+  }
+}
+
+/* Expansive 4K Ultra-Wide Desktop Scaling (>= 3200px) */
+@media (min-width: 3200px) {
+  .container,
+  .nav-wrapper,
+  .cinematic-hub-content,
+  .about-hero,
+  .create-header,
+  .create-grid,
+  .about-commitment {
+    width: min(1880px, 80%);
+    max-width: 1880px;
+  }
+
+  .wizard-content {
+    width: min(1040px, 80%);
+    max-width: 1040px;
+  }
+
+  .about-who,
+  .about-workflow {
+    padding-inline: max(2rem, calc((100% - 1880px) / 2));
+  }
+
+  .hero-logo-img {
+    height: clamp(280px, 24vh, 420px);
+  }
+
+  .slideshow {
+    height: 920px;
+  }
+
+  .cinematic-card {
+    min-height: 478px;
+    padding: 52px 40px;
+  }
+
+  .project-card {
+    height: 660px;
   }
 }

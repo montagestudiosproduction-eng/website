@@ -564,8 +564,10 @@ a {
 .workflow-scroll-wrap {
     width: 100%;
     overflow-x: auto;
-    padding-bottom: 2.5rem;
+    padding-bottom: 1.75rem;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #DC0915 rgba(0, 0, 0, 0.08);
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar {
@@ -573,13 +575,13 @@ a {
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.06);
-    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar-thumb {
-    background: rgba(220, 9, 21, 0.35);
-    border-radius: 3px;
+    background: rgba(220, 9, 21, 0.55);
+    border-radius: 999px;
 }
 
 .workflow-scroll-wrap::-webkit-scrollbar-thumb:hover {
@@ -587,16 +589,23 @@ a {
 }
 
 .timeline-canvas {
-    min-width: 1320px;
+    --timeline-col-w: 114px;
+    --timeline-stage-gap: 1.75rem;
+    --timeline-divider-pad: 1.5rem;
+    width: max-content;
+    min-width: 100%;
     position: relative;
     padding: 1.25rem 0;
 }
 
 .timeline-stages-bar {
     display: grid;
-    grid-template-columns: 7fr 8fr 7fr;
-    gap: 2.25rem;
-    margin-bottom: 2.5rem;
+    grid-template-columns:
+        calc(7 * var(--timeline-col-w) + var(--timeline-divider-pad))
+        calc(8 * var(--timeline-col-w) + var(--timeline-divider-pad))
+        calc(7 * var(--timeline-col-w));
+    gap: var(--timeline-stage-gap);
+    margin-bottom: 2.25rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid rgba(220, 9, 21, 0.25);
 }
@@ -617,13 +626,16 @@ a {
 .timeline-stages-bar .stage-title-pre,
 .timeline-stages-bar .stage-title-prod {
     border-right: 1px solid rgba(220, 9, 21, 0.22);
-    padding-right: 1.5rem;
+    padding-right: var(--timeline-divider-pad);
 }
 
 .timeline-stages-grid {
     display: grid;
-    grid-template-columns: 7fr 8fr 7fr;
-    gap: 2.25rem;
+    grid-template-columns:
+        calc(7 * var(--timeline-col-w) + var(--timeline-divider-pad))
+        calc(8 * var(--timeline-col-w) + var(--timeline-divider-pad))
+        calc(7 * var(--timeline-col-w));
+    gap: var(--timeline-stage-gap);
     position: relative;
     min-height: 440px;
 }
@@ -631,21 +643,23 @@ a {
 .timeline-axis-line {
     position: absolute;
     top: 50%;
+    transform: translateY(-50%);
     left: 0;
-    right: 14px;
-    height: 1.5px;
+    right: 12px;
+    height: 2px;
     background: #DC0915;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
 }
 
 .timeline-axis-arrow {
     position: absolute;
     right: 0;
-    top: calc(50% - 6px);
+    top: 50%;
+    transform: translateY(-50%);
     width: 14px;
     height: 12px;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
 }
 
@@ -653,22 +667,23 @@ a {
     position: relative;
     display: grid;
     height: 100%;
+    z-index: 1;
 }
 
 .stage-group.stage-pre {
-    grid-template-columns: repeat(7, 1fr);
-    border-right: 1px solid rgba(220, 9, 21, 0.18);
-    padding-right: 1.5rem;
+    grid-template-columns: repeat(7, var(--timeline-col-w));
+    border-right: 1px solid rgba(220, 9, 21, 0.16);
+    padding-right: var(--timeline-divider-pad);
 }
 
 .stage-group.stage-prod {
-    grid-template-columns: repeat(8, 1fr);
-    border-right: 1px solid rgba(220, 9, 21, 0.18);
-    padding-right: 1.5rem;
+    grid-template-columns: repeat(8, var(--timeline-col-w));
+    border-right: 1px solid rgba(220, 9, 21, 0.16);
+    padding-right: var(--timeline-divider-pad);
 }
 
 .stage-group.stage-post {
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, var(--timeline-col-w));
 }
 
 .timeline-col {
@@ -677,7 +692,7 @@ a {
     align-items: center;
     position: relative;
     height: 100%;
-    z-index: 2;
+    z-index: 3;
     padding: 0 4px;
     transition: all 0.3s ease;
 }
@@ -1226,12 +1241,6 @@ a {
 
     <div class="workflow-scroll-wrap">
         <div class="timeline-canvas">
-            <!-- Central Horizontal Axis Line with Arrow -->
-            <div class="timeline-axis-line"></div>
-            <svg class="timeline-axis-arrow" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 1L12 6L0 11V1Z" fill="#DC0915"/>
-            </svg>
-
             <!-- Stage Titles Bar -->
             <div class="timeline-stages-bar">
                 <div class="stage-title stage-title-pre">PRE-PRODUCTION</div>
@@ -1241,6 +1250,11 @@ a {
 
             <!-- Staggered Timeline Nodes Grid -->
             <div class="timeline-stages-grid">
+                <!-- Continuous Horizontal Axis Line & Single End Arrow Across Complete Timeline -->
+                <div class="timeline-axis-line" aria-hidden="true"></div>
+                <svg class="timeline-axis-arrow" aria-hidden="true" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 1L12 6L0 11V1Z" fill="#DC0915"/>
+                </svg>
                 <!-- PRE-PRODUCTION (7 Columns) -->
                 <div class="stage-group stage-pre">
                     <!-- Col 1: Concept Development (Top) -->
