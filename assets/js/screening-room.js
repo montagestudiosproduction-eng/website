@@ -108,16 +108,26 @@
         );
       }).join('');
 
+      var durationBadge = (project.video && project.video.duration)
+        ? ' <span style="opacity:0.78;margin-left:6px;">' + escapeHtml(project.video.duration) + '</span>'
+        : '';
       var watchBtn = hasVideo
-        ? '<button type="button" class="sr-btn sr-btn-red" id="sr-spot-watch"><span aria-hidden="true">▶</span> Watch Film</button>'
+        ? '<button type="button" class="sr-btn sr-btn-red" id="sr-spot-watch"><span aria-hidden="true">▶</span> Watch Film' + durationBadge + '</button>'
         : '';
 
+      var hasStills = (project.sections || []).some(function (s) { return s.type === 'gallery' && s.items && s.items.length; });
       var exploreBtn =
         '<a href="project.html?id=' + encodeURIComponent(project.id) + '" class="sr-btn ' + (hasVideo ? 'sr-btn-link-light' : 'sr-btn-red') + '">' +
           'Explore Project <span aria-hidden="true">→</span>' +
         '</a>';
+      var photosBtn = (hasVideo && hasStills)
+        ? '<a href="project.html?id=' + encodeURIComponent(project.id) + '#stills" class="sr-btn sr-btn-link-light">View Photography</a>'
+        : '';
 
-      var visualCls = project.heroImage.scopeCrop ? ' class="sr-scope-crop"' : '';
+      var visualClasses = [];
+      if (project.heroImage.scopeCrop) visualClasses.push('sr-scope-crop');
+      if (project.heroImage.contain) visualClasses.push('is-contain');
+      var visualCls = visualClasses.length ? ' class="' + visualClasses.join(' ') + '"' : '';
       var visualPos = project.heroImage.position ? ' style="object-position:' + escapeHtml(project.heroImage.position) + '"' : '';
 
       spotCopy.classList.add('is-updating');
@@ -134,9 +144,10 @@
           '<h2 class="sr-spotlight-title" id="sr-spotlight-title">' + escapeHtml(project.title) + '</h2>' +
           '<p class="sr-spotlight-desc">' + escapeHtml(project.shortDescription) + '</p>' +
           '<div class="sr-spotlight-credits" aria-label="Verified details and credits">' + creditsHtml + '</div>' +
-          '<div class="sr-spotlight-actions">' + watchBtn + exploreBtn + '</div>'
+          '<div class="sr-spotlight-actions">' + watchBtn + photosBtn + exploreBtn + '</div>'
         );
 
+        spotVisual.classList.toggle('has-contain', !!project.heroImage.contain);
         spotVisual.innerHTML = (
           '<img src="' + escapeHtml(project.heroImage.src) + '"' + visualCls + visualPos +
             ' alt="' + escapeHtml(project.heroImage.alt || project.title) + '">' +

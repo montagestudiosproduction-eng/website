@@ -77,19 +77,25 @@
       );
     }).join('');
 
+    var durBadge = (project.video && project.video.duration)
+      ? ' <span style="opacity:0.78;margin-left:6px;">' + escapeHtml(project.video.duration) + '</span>'
+      : '';
     var heroActions = hasVideo
-      ? '<a href="#film" class="sr-btn sr-btn-red" id="sr-watch-trigger"><span aria-hidden="true">▶</span> Watch Film</a>' +
-        (project.sections.some(function (s) { return s.type === 'gallery'; })
-          ? '<a href="#stills" class="sr-btn sr-btn-link-light">View Stills <span aria-hidden="true">↓</span></a>'
+      ? '<a href="#film" class="sr-btn sr-btn-red" id="sr-watch-trigger"><span aria-hidden="true">▶</span> Watch Film' + durBadge + '</a>' +
+        (project.sections.some(function (s) { return s.type === 'gallery' && s.items && s.items.length; })
+          ? '<a href="#stills" class="sr-btn sr-btn-link-light">View Photography <span aria-hidden="true">↓</span></a>'
           : '')
-      : '<a href="#stills" class="sr-btn sr-btn-red">View Stills <span aria-hidden="true">↓</span></a>';
+      : '<a href="#stills" class="sr-btn sr-btn-red">View Photography <span aria-hidden="true">↓</span></a>';
 
     if (project.galleryLink) {
       heroActions += '<a href="' + escapeHtml(project.galleryLink.href) + '" class="sr-btn sr-btn-link-light">' +
         escapeHtml(project.galleryLink.label) + '</a>';
     }
 
-    var visualCls = project.heroImage.scopeCrop ? ' class="sr-scope-crop"' : '';
+    var visualClasses = [];
+    if (project.heroImage.scopeCrop) visualClasses.push('sr-scope-crop');
+    if (project.heroImage.contain) visualClasses.push('is-contain');
+    var visualCls = visualClasses.length ? ' class="' + visualClasses.join(' ') + '"' : '';
     var visualPos = project.heroImage.position ? ' style="object-position:' + escapeHtml(project.heroImage.position) + '"' : '';
 
     var sectionsHtml = (project.sections || []).map(function (sec) {
@@ -116,7 +122,7 @@
       if (sec.type === 'gallery' && Array.isArray(sec.items) && sec.items.length) {
         var label = sec.id === 'bts' ? 'Behind the Scenes' : 'The Stills';
         var isPortrait = project.aspect === '2 / 3' || project.aspect === '4 / 5';
-        var countCls = sec.items.length <= 3 ? ' count-' + sec.items.length : '';
+        var countCls = (sec.items.length <= 3 || sec.items.length === 9) ? ' count-' + sec.items.length : '';
 
         var tiles = sec.items.map(function (item, idx) {
           var gIdx = lightboxItems.length;
@@ -129,7 +135,7 @@
             '<button type="button" class="sr-still-tile' + (isPortrait ? ' is-portrait' : '') + '"' +
               ' data-lightbox-index="' + gIdx + '"' +
               ' aria-label="View full-size image ' + (idx + 1) + ': ' + escapeHtml(item.caption || project.title) + '">' +
-              '<img src="' + escapeHtml(item.src) + '"' +
+              '<img src="' + escapeHtml(item.thumb || item.src) + '"' +
                 (sec.scopeCrop ? ' class="sr-scope-crop"' : '') +
                 ' loading="' + (idx < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
                 ' alt="' + escapeHtml(item.alt || item.caption || project.title) + '">' +
@@ -209,7 +215,7 @@
             '<div class="sr-spotlight-credits" aria-label="Verified credits">' + creditsHtml + '</div>' +
             '<div class="sr-spotlight-actions">' + heroActions + '</div>' +
           '</div>' +
-          '<div class="sr-spotlight-visual">' +
+          '<div class="sr-spotlight-visual' + (project.heroImage.contain ? ' has-contain' : '') + '">' +
             '<img src="' + escapeHtml(project.heroImage.src) + '"' + visualCls + visualPos +
               ' alt="' + escapeHtml(project.heroImage.alt || project.title) + '">' +
             '<span class="sr-spotlight-tag">' + escapeHtml(project.classification) + '</span>' +

@@ -87,7 +87,9 @@ test('screening-room-data: every referenced image, srcset, video, poster, and ga
     }
     assertLocalFile(p.heroImage.src, `${p.id}.heroImage.src`);
     if (p.video) {
-      assertLocalFile(p.video.src, `${p.id}.video.src`);
+      if (!p.video.localOnly) {
+        assertLocalFile(p.video.src, `${p.id}.video.src`);
+      }
       assertLocalFile(p.video.poster, `${p.id}.video.poster`);
     } else {
       assert.notEqual(p.contentMode, 'video-only');
@@ -97,6 +99,7 @@ test('screening-room-data: every referenced image, srcset, video, poster, and ga
       if (sec.type === 'gallery') {
         for (const item of sec.items || []) {
           assertLocalFile(item.src, `${p.id}.${sec.id}`);
+          if (item.thumb) assertLocalFile(item.thumb, `${p.id}.${sec.id}.thumb`);
           assert.ok(item.alt && item.alt.trim().length > 4);
         }
       }
@@ -172,6 +175,24 @@ test('screening-room controllers support spotlight updates, click-to-highlight, 
   assert.ok(pvJs.includes('data-lightbox-index'));
   assert.ok(pvJs.includes('touchstart') && pvJs.includes('touchend'));
   assert.ok(pvJs.includes('Project Not Found'));
+});
+
+test('duet-saree: integrated as lead project with 9 stills, no fabricated year/BTS, and gitignored large MP4', () => {
+  const catalog = loadCatalog();
+  const duet = catalog.PROJECTS[0];
+  assert.equal(duet.id, 'duet-saree');
+  assert.equal(duet.year, null, 'Do not fabricate unverified year');
+  assert.equal(duet.location, null, 'Do not fabricate unverified location');
+  assert.equal(duet.video.duration, '0:22');
+  assert.equal(duet.video.localOnly, true);
+
+  const stillsSec = duet.sections.find((s) => s.type === 'gallery');
+  assert.ok(stillsSec && stillsSec.items.length === 9, 'Expected all 9 Duet Saree portraits');
+  assert.ok(!duet.sections.some((s) => s.id === 'bts'), 'Missing BTS material must stay hidden');
+
+  const gitignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
+  assert.ok(gitignore.includes('assets/portfolio/*/film/*.mp4'), 'Large local MP4s must be gitignored');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/portfolio/README.md')), 'Reusable project template guide missing');
 });
 
 test('screening-room media hygiene: no newly oversized raster assets inside assets/images/sr', () => {

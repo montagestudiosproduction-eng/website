@@ -11,3 +11,6 @@ tailwindcss.exe
 .env
 .env.*
 supabase/.temp/
+# Large local portfolio master videos (host externally before production deploy)
+assets/portfolio/*/film/*.mp4
+assets/portfolio/*/film/*.mov

@@ -21,8 +21,128 @@
 
   var PROJECTS = [
     {
-      id: 'yash-visual-film',
+      id: 'duet-saree',
       indexLabel: '01',
+      title: 'Duet Saree',
+      categoryLabel: 'Fashion / Saree Editorial',
+      classification: 'Film + 9 Studio Portraits',
+      contentMode: 'mixed-media',
+      categories: ['films-motion', 'photography', 'campaigns'],
+      layoutSpan: 'span-lead',
+      aspect: '2 / 3',
+      year: null,
+      location: null,
+      pullQuote: 'Two sarees, shifting window shadow, and paired studio poise across sand and teal.',
+      shortDescription:
+        'A studio fashion duet combining a 22-second vertical motion film with nine portraits across warm sand and deep teal backdrops.',
+      description:
+        'Presented in two distinct studio chapters — shimmering sage-green drape against warm sand and olive-gold silk with crimson accents against deep teal — paired with a vertical duet motion film uniting both looks beneath hard window-shadow light.',
+      cover: {
+        src: 'assets/portfolio/duet-saree/cover/cover-card.webp',
+        srcset: 'assets/portfolio/duet-saree/thumbnails/cover-sm.webp 600w, assets/portfolio/duet-saree/cover/cover-card.webp 900w',
+        sizes: '(max-width: 768px) 100vw, 33vw',
+        width: 900,
+        height: 1600,
+        alt: 'Two women posed together in sage-green and olive-gold sarees against a deep teal studio backdrop'
+      },
+      heroImage: {
+        src: 'assets/portfolio/duet-saree/cover/cover-hero.webp',
+        position: 'center center',
+        contain: true,
+        alt: 'Duet Saree hero portrait showing both models lit by window shadows against a teal studio wall'
+      },
+      video: {
+        src: 'assets/portfolio/duet-saree/film/duet-saree.mp4',
+        poster: 'assets/portfolio/duet-saree/film/poster.webp',
+        duration: '0:22',
+        preview: false,
+        localOnly: true,
+        label: 'Duet Saree Film (1080×1920)',
+        aspect: '9 / 16'
+      },
+      productionDetails: [
+        { label: 'Format', value: 'Vertical Film (0:22) + 9 Stills' },
+        { label: 'Film Spec', value: '1080×1920 · 22.1s MP4 (9:16)' },
+        { label: 'Photography', value: '9 Studio Portraits (1024×1536 WebP)' },
+        { label: 'BTS Media', value: 'None Supplied (Section Hidden)' }
+      ],
+      credits: [
+        { role: 'Production', name: 'RED SWITCH' }
+      ],
+      sections: [
+        {
+          id: 'film',
+          label: 'The Film',
+          type: 'video'
+        },
+        {
+          id: 'stills',
+          label: 'Photography',
+          type: 'gallery',
+          items: [
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-sage-01.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-sage-01-sm.webp',
+              caption: 'Look 01 — Sage saree portrait against warm sand backdrop',
+              alt: 'Portrait in sage-green embroidered saree with dark green blouse against warm beige wall'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-sage-02.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-sage-02-sm.webp',
+              caption: 'Look 01 — Three-quarter glance under window shadow',
+              alt: 'Three-quarter portrait in sage saree with diagonal window light on backdrop'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-sage-03.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-sage-03-sm.webp',
+              caption: 'Look 01 — Quiet downward gaze',
+              alt: 'Serene studio portrait in sage-green saree looking downward'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-sage-04.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-sage-04-sm.webp',
+              caption: 'Look 01 — Editorial movement study',
+              alt: 'Editorial studio portrait with raised arms in sage-green saree'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-sage-05.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-sage-05-sm.webp',
+              caption: 'Look 01 — Close portrait framing',
+              alt: 'Close studio portrait in shimmering sage-green saree'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-teal-01.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-teal-01-sm.webp',
+              caption: 'Look 02 — Olive-gold saree against deep teal backdrop',
+              alt: 'Portrait in olive-gold saree and magenta-red blouse against teal studio backdrop'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-teal-02.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-teal-02-sm.webp',
+              caption: 'Look 02 — Standing studio frame',
+              alt: 'Standing studio portrait in olive-gold saree with window-shadow pattern'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-teal-03.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-teal-03-sm.webp',
+              caption: 'Look 02 — Alternate studio select',
+              alt: 'Alternate portrait framing in olive-gold saree against teal wall'
+            },
+            {
+              src: 'assets/portfolio/duet-saree/photography/duet-teal-04.webp',
+              thumb: 'assets/portfolio/duet-saree/thumbnails/duet-teal-04-sm.webp',
+              caption: 'Look 02 — Sweeping drape study',
+              alt: 'Portrait displaying sweeping drape of olive-gold saree against teal backdrop'
+            }
+          ]
+        }
+      ],
+      assetNote: 'Source master Couple Saree 2.mp4 (43.88 MB) is kept outside Git for local preview only — host externally before production deploy. Confirm client name, talent credits, and shoot year before public release.',
+      relatedIds: ['heritage-saree-series', 'crimson-portrait-study', 'yash-visual-film']
+    },
+    {
+      id: 'yash-visual-film',
+      indexLabel: '02',
       title: 'Yash — Selected Frames',
       categoryLabel: 'Film Stills / Music Visuals',
       classification: 'Verified Production Stills',
@@ -97,7 +217,7 @@
     },
     {
       id: 'crimson-portrait-study',
-      indexLabel: '02',
+      indexLabel: '03',
       title: 'Nocturne in Crimson',
       categoryLabel: 'Photography / Editorial',
       classification: 'Editorial Portrait Study',
@@ -153,7 +273,7 @@
     },
     {
       id: 'heritage-saree-series',
-      indexLabel: '03',
+      indexLabel: '04',
       title: 'Calcutta Doorways',
       categoryLabel: 'Fashion / Heritage Campaign',
       classification: 'Mixed-Media Saree Series',
@@ -225,7 +345,7 @@
     },
     {
       id: 'studio-sessions-bts',
-      indexLabel: '04',
+      indexLabel: '05',
       title: 'Inside the Red Light',
       categoryLabel: 'Behind the Scenes / Studio',
       classification: 'Behind the Scenes & Studio Reel',
@@ -295,7 +415,7 @@
     },
     {
       id: 'midnight-elixir',
-      indexLabel: '05',
+      indexLabel: '06',
       title: 'After Hours — Hospitality',
       categoryLabel: 'Hospitality / Motion Study',
       classification: 'Video-Only Visual Study',
@@ -353,7 +473,7 @@
     },
     {
       id: 'obsidian-scent',
-      indexLabel: '06',
+      indexLabel: '07',
       title: 'Botanical Still — Product Study',
       categoryLabel: 'Product / Macro Motion',
       classification: 'Concept Visual Study',
@@ -421,7 +541,7 @@
     },
     {
       id: 'resort-daylight',
-      indexLabel: '07',
+      indexLabel: '08',
       title: 'Greenhouse Daylight',
       categoryLabel: 'Photography / Resort Study',
       classification: 'Editorial Portrait Series',
@@ -477,7 +597,7 @@
     },
     {
       id: 'crimson-silk-motion',
-      indexLabel: '08',
+      indexLabel: '09',
       title: 'Signal Red — Texture & Motion',
       categoryLabel: 'Experimental / Brand Loop',
       classification: 'Experimental Motion Texture',

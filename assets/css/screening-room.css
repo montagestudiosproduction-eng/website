@@ -471,6 +471,16 @@ body.sr-page a.sr-back-link:hover,
   object-position: center 28%;
 }
 
+.sr-spotlight-visual img.is-contain {
+  object-fit: contain;
+  object-position: center center;
+  padding: 18px 28px;
+}
+
+.sr-spotlight-visual.has-contain::after {
+  background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0) 14%);
+}
+
 /* Smooth fade from hero image into left black copy column — just like mockup */
 .sr-spotlight-visual::after {
   content: '';
@@ -1214,7 +1224,8 @@ body.sr-page a.sr-back-link:hover,
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.sr-stills-strip.count-3 {
+.sr-stills-strip.count-3,
+.sr-stills-strip.count-9 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -1709,6 +1720,15 @@ body.sr-page .footer-bottom {
     aspect-ratio: 16 / 9;
     min-height: 260px;
     width: 100%;
+  }
+
+  .sr-spotlight-visual.has-contain {
+    aspect-ratio: 4 / 5;
+    min-height: 360px;
+  }
+
+  .sr-spotlight-visual.has-contain img.is-contain {
+    padding: 12px 12px 0;
   }
 
   .sr-spotlight-tag {
