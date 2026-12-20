@@ -6,24 +6,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Portfolio &amp; Commercial Film Showreel | RED SWITCH</title>
+<title>Screening Room &amp; Portfolio | RED SWITCH</title>
 
-<meta name="description" content="Explore commercial films, fashion campaigns, music videos, and visual storytelling engineered for modern digital attention by RED SWITCH.">
+<meta name="description" content="RED SWITCH Screening Room — curated films, visual series, photography studies, and behind-the-scenes work from our creative production studio.">
 <link rel="canonical" href="https://redswitchstudios.com/work.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Portfolio &amp; Commercial Film Showreel | RED SWITCH">
-<meta property="og:description" content="Explore commercial films, fashion campaigns, music videos, and visual storytelling engineered for modern digital attention by RED SWITCH.">
+<meta property="og:title" content="Screening Room &amp; Portfolio | RED SWITCH">
+<meta property="og:description" content="Curated films, visual series, photography studies, and behind-the-scenes work from RED SWITCH.">
 <meta property="og:url" content="https://redswitchstudios.com/work.html">
 <meta property="og:site_name" content="RED SWITCH">
-<meta property="og:image" content="https://redswitchstudios.com/Photo4.webp">
+<meta property="og:image" content="https://redswitchstudios.com/yash/yash_60.webp">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Portfolio &amp; Commercial Film Showreel | RED SWITCH">
-<meta name="twitter:description" content="Explore commercial films, fashion campaigns, music videos, and visual storytelling engineered for modern digital attention by RED SWITCH.">
-<meta name="twitter:image" content="https://redswitchstudios.com/Photo4.webp">
+<meta name="twitter:title" content="Screening Room &amp; Portfolio | RED SWITCH">
+<meta name="twitter:description" content="Curated films, visual series, photography studies, and behind-the-scenes work from RED SWITCH.">
+<meta name="twitter:image" content="https://redswitchstudios.com/yash/yash_60.webp">
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Work",
+      "name": "Screening Room",
       "item": "https://redswitchstudios.com/work.html"
     }
   ]
@@ -50,705 +50,27 @@
 <link rel="icon" type="image/png" href="assets/images/redswitch-logo.png">
 <link rel="apple-touch-icon" href="assets/images/redswitch-logo.png">
 
-<link rel="stylesheet" href="tailwind-build.css">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="cursor.css">
-<script src="cursor.js" defer></script>
-
-<style>
-
-:root {
-    --bg-main: #FFFFFF;
-    --bg-surface: #FAF6F3;
-    --bg-cream: #E9C7AF;
-    --color-accent-red: #DC0915;
-    --color-accent-hover: #B00711;
-    --color-cream: #E9C7AF;
-    --color-cream-muted: rgba(0, 0, 0, 0.65);
-    --border-subtle: rgba(0, 0, 0, 0.1);
-    --border-red: rgba(220, 9, 21, 0.28);
-    --font-heading: 'Cinzel', serif;
-    --font-serif: 'Cinzel', serif;
-    --font-body: 'Inter', sans-serif;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background: #FFFFFF;
-    color: #000000;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-.container {
-    width: min(1280px, 92%);
-    margin: auto;
-}
-
-/* =========================================================
-   GLOBAL TYPOGRAPHY UNIFICATION
-========================================================= */
-
-h1, h2, h3, h4, 
-.hero-headline, 
-.page-title, 
-.section-title, 
-.card-title,
-.workflow-title {
-    font-family: 'Cinzel', serif !important;
-    letter-spacing: -0.01em;
-}
-
-body, p, span, a, button, 
-.subtext, 
-.eyebrow, 
-.timeline-node-label {
-    font-family: 'Inter', sans-serif !important;
-}
-
-/* =========================================================
-   NAVBAR (UNIFIED FROSTED WHITE STYLE)
-========================================================= */
-
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 22px 0;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    z-index: 999;
-}
-
-.nav-wrapper {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: min(1280px, 92%);
-    margin: auto;
-}
-
-.logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Cinzel', serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #000000;
-    text-decoration: none;
-    transition: opacity .3s ease;
-}
-
-.nav-logo-icon {
-    height: 30px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-}
-
-.logo:hover {
-    opacity: 0.8;
-}
-
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-
-.nav-links {
-    display: flex;
-    gap: 36px;
-    font-size: 11px;
-    letter-spacing: .3em;
-    text-transform: uppercase;
-    color: #000000;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: inherit;
-    transition: color .3s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #DC0915;
-}
-
-.book-btn {
-    padding: 12px 26px;
-    border-radius: 999px;
-    border: 1px solid #DC0915;
-    background: #DC0915;
-    font-size: 10px;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    text-decoration: none;
-    transition: all .35s ease;
-}
-
-.book-btn:hover {
-    background: #B00711;
-    border-color: #B00711;
-    color: #FFFFFF;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28);
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    position: relative;
-    height: 76vh;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    background: #000000;
-    border-top: none;
-    border-bottom: none;
-}
-
-.hero::before {
-    content: none;
-}
-
-.hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 48px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.72) 72%, #FFFFFF 100%);
-    pointer-events: none;
-    z-index: 2;
-}
-
-.hero video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: none !important;
-    opacity: 1 !important;
-}
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-        to bottom,
-        rgba(0,0,0,.1) 0%,
-        rgba(0,0,0,.42) 55%,
-        rgba(0,0,0,.78) 100%
-    );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 3;
-    padding-bottom: 95px;
-}
-
-.hero-label {
-    font-size: 11px;
-    letter-spacing: .45em;
-    text-transform: uppercase;
-    color: #E9C7AF;
-    opacity: 0.92;
-}
-
-.hero h1 {
-    margin-top: 18px;
-    font-family: 'Cinzel', serif;
-    font-size: clamp(64px, 9vw, 150px);
-    font-weight: 700;
-    line-height: .92;
-    letter-spacing: -0.02em;
-    color: #FFFFFF;
-}
-
-/* =========================================================
-   INTRO
-========================================================= */
-
-.intro {
-    padding: 70px 0 30px;
-    background: #FFFFFF;
-}
-
-.intro p {
-    max-width: 760px;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.15rem;
-    line-height: 1.8;
-    color: rgba(0, 0, 0, 0.65);
-    font-weight: 400;
-}
-
-/* =========================================================
-   FILTERS
-========================================================= */
-
-.filters {
-    padding: 20px 0 50px;
-    background: #FFFFFF;
-}
-
-.filter-row {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    padding-bottom: 10px;
-}
-
-.filter-btn {
-    white-space: nowrap;
-    padding: 14px 24px;
-    border-radius: 999px;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    background: rgba(233, 199, 175, 0.35);
-    color: #000000;
-    font-family: 'Inter', sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .25em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all .3s ease;
-}
-
-.filter-btn:hover {
-    background: rgba(220, 9, 21, 0.1);
-    border-color: #DC0915;
-    color: #DC0915;
-    box-shadow: 0 4px 12px rgba(220, 9, 21, 0.1);
-}
-
-.filter-btn.active {
-    background: #DC0915;
-    color: #FFFFFF;
-    font-weight: 700;
-    border-color: #DC0915;
-    box-shadow: 0 6px 18px rgba(220, 9, 21, 0.22);
-}
-
-/* =========================================================
-   PROJECT GRID & CARDS
-========================================================= */
-
-.featured-projects {
-    padding: 20px 0 120px;
-    background: #FFFFFF;
-}
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 2rem 0;
-}
-
-@media(max-width: 1024px) {
-    .project-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-    }
-}
-
-@media(max-width: 680px) {
-    .project-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-}
-
-.project-card {
-    position: relative;
-    height: 520px;
-    border-radius: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    background: #FFFFFF;
-    border: 1px solid rgba(220, 9, 21, 0.18);
-    transition: all .35s ease;
-}
-
-.project-card:hover {
-    border-color: #DC0915;
-    box-shadow: 0 12px 30px rgba(220, 9, 21, 0.15);
-    transform: translateY(-4px);
-}
-
-.project-card img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s ease;
-    filter: none !important;
-    opacity: 1 !important;
-}
-
-.project-card:hover img {
-    transform: scale(1.04);
-}
-
-.project-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, .86) 0%,
-        rgba(0, 0, 0, .35) 50%,
-        rgba(0, 0, 0, 0) 100%
-    );
-}
-
-.project-content {
-    position: absolute;
-    bottom: 34px;
-    left: 34px;
-    right: 34px;
-}
-
-.project-category {
-    font-family: 'Inter', sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .35em;
-    text-transform: uppercase;
-    color: #E9C7AF;
-    opacity: 0.9;
-}
-
-.project-title {
-    margin-top: 14px;
-    font-family: 'Cinzel', serif;
-    font-size: 38px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-    color: #FFFFFF;
-}
-
-.project-description {
-    margin-top: 14px;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
-    font-weight: 400;
-}
-
-.project-link {
-    display: inline-flex;
-    margin-top: 22px;
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: #E9C7AF;
-    border-bottom: 1px solid rgba(233, 199, 175, 0.55);
-    padding-bottom: 6px;
-    transition: all .3s ease;
-}
-
-.project-card:hover .project-link {
-    color: #ffffff;
-    border-bottom-color: #DC0915;
-}
-
-/* =========================================================
-   FOOTER (SEAMLESS WHITE EDITORIAL STYLE)
-========================================================= */
-
-.footer {
-    padding: 100px 0 60px;
-    background: #FFFFFF;
-    color: #000000;
-    border-top: none;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 60px;
-    flex-wrap: wrap;
-}
-
-.footer-brand {
-    max-width: 320px;
-}
-
-.footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    font-family: 'Cinzel', serif;
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #000000;
-}
-
-.footer-logo-icon {
-    height: 44px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-    filter: none;
-}
-
-.footer-statement {
-    margin-top: 16px;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-    color: rgba(0, 0, 0, 0.65);
-}
-
-.footer-nav,
-.footer-social {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.footer-nav a,
-.footer-social a {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    letter-spacing: .25em;
-    text-transform: uppercase;
-    color: #000000;
-    text-decoration: none;
-    transition: color .3s ease;
-}
-
-.footer-nav a:hover,
-.footer-social a:hover {
-    color: #DC0915;
-}
-
-.footer-bottom {
-    margin-top: 60px;
-    padding-top: 30px;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.55);
-}
-
-.footer-bottom p {
-    color: rgba(0, 0, 0, 0.55);
-}
-
-/* =========================================================
-   RESPONSIVE MEDIA QUERIES
-========================================================= */
-
-@media(max-width:768px){
-
-.navbar { padding: 18px 0; }
-.logo { font-size: 20px; }
-.nav-links { gap: 14px; font-size: 7px; }
-.book-btn { padding: 10px 14px; font-size: 7px; }
-
-.hero {
-    height: 62vh;
-}
-
-.hero::after {
-    height: 110px;
-}
-
-.hero-content {
-    padding-bottom: 84px;
-}
-
-.hero h1 {
-    font-size: clamp(48px, 12vw, 74px);
-    letter-spacing: -0.02em;
-}
-
-.intro {
-    padding: 50px 0 24px;
-}
-
-.intro p {
-    font-size: 1.05rem;
-    line-height: 1.7;
-}
-
-.filters {
-    padding: 12px 0 40px;
-}
-
-.filter-btn {
-    padding: 12px 18px;
-    font-size: 8px;
-}
-
-.featured-projects {
-    padding: 10px 0 90px;
-}
-
-.project-card {
-    height: 420px;
-    border-radius: 12px;
-}
-
-.project-content {
-    left: 24px;
-    right: 24px;
-    bottom: 24px;
-}
-
-.project-title {
-    font-size: 28px;
-}
-
-.project-description {
-    font-size: 13px;
-}
-
-.footer {
-    padding: 70px 0 40px;
-}
-.footer-content {
-    flex-direction: column;
-    gap: 36px;
-}
-.footer-logo {
-    font-size: 28px;
-}
-.footer-bottom {
-    margin-top: 40px;
-    padding-top: 20px;
-}
-
-}
-
-/* =========================================================
-   LIGHTBOX
-========================================================= */
-
-.lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-}
-
-.lightbox.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #E9C7AF;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    cursor: pointer;
-    z-index: 10000;
-    transition: color 0.3s ease;
-}
-
-.lightbox-close:hover {
-    color: #ffffff;
-}
-
-.lightbox-content {
-    width: 90%;
-    max-width: 1280px;
-    aspect-ratio: 16 / 9;
-    background: #0a0a0a;
-    border: 1px solid rgba(233, 199, 175, 0.2);
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
-}
-
-.lightbox-content iframe, .lightbox-content video {
-    width: 100%;
-    height: 100%;
-    border: none;
-    object-fit: contain;
-}
-
-</style>
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="assets/css/screening-room.css">
+
+<script src="cursor.js" defer></script>
 <script src="nav.js" defer></script>
+<script src="assets/js/screening-room-data.js" defer></script>
+<script src="assets/js/screening-room.js" defer></script>
 
 </head>
 
-<body>
+<body class="sr-page theme-dark">
 
+<a href="#screening-catalog" class="sr-skip-link">Skip to selected work</a>
 <div class="custom-cursor"></div>
 
-<!-- UNIFIED LUXURY GLASS NAVBAR -->
+<!-- SHARED NAVBAR (DARK EDITORIAL VARIANT) -->
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
@@ -756,15 +78,13 @@ body, p, span, a, button,
             <span class="brand-wordmark"><span class="brand-red">RED</span> SWITCH</span>
         </a>
         <div class="nav-right">
-            <nav class="nav-links">
+            <nav class="nav-links" aria-label="Primary navigation">
                 <a href="work.html" class="active">Work</a>
                 <a href="services.html">Services</a>
                 <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
             </nav>
-            <a href="contact.html" class="book-btn">
-                Book Now
-            </a>
+            <a href="contact.html" class="book-btn">Book Now</a>
             <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
                 <span class="nav-toggle-bar"></span>
                 <span class="nav-toggle-bar"></span>
@@ -774,254 +94,123 @@ body, p, span, a, button,
     </div>
 </header>
 
-<section class="hero">
-
-<video autoplay muted loop playsinline webkit-playsinline preload="auto">
-
-<source src="bg.mp4" type="video/mp4">
-
-</video>
-
-<div class="overlay"></div>
-
-<div class="container hero-content">
-
-<div class="hero-label">
-Screening Room
-</div>
-
-<h1>
-Cinematic Vision.
-</h1>
-
-</div>
-
-</section>
-
-<section class="intro">
-
-<div class="container">
-
-<p>
-A premium cinematic viewing experience for music visuals, luxury storytelling and modern brand films engineered for digital attention.
-</p>
-
-</div>
-
-</section>
-
-<section class="filters">
-
-<div class="container">
-
-<div class="filter-row">
-
-<button class="filter-btn active" data-filter="all">All</button>
-<button class="filter-btn" data-filter="music-videos">Music Videos</button>
-<button class="filter-btn" data-filter="cafe">Cafe</button>
-<button class="filter-btn" data-filter="product">Product</button>
-<button class="filter-btn" data-filter="saree">Saree</button>
-<button class="filter-btn" data-filter="fashion">Fashion</button>
-<button class="filter-btn" data-filter="luxury">Luxury</button>
-<button class="filter-btn" data-filter="commercial">Commercial</button>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="featured-projects">
-
-<div class="container">
-
-<div class="project-grid">
-
-<div class="project-card" data-video-type="local" data-video-src="About 1.mp4" data-category="fashion saree luxury commercial">
-
-<img loading="lazy" src="Photo1.webp" alt="Veloura Fabrics Luxury Fashion Campaign">
-
-<div class="project-overlay"></div>
-
-<div class="project-content">
-
-<div class="project-category">
-Fashion / Campaign
-</div>
-
-<h2 class="project-title">
-Veloura Fabrics
-</h2>
-
-<p class="project-description">
-Luxury cinematic storytelling crafted for modern digital fashion branding.
-</p>
-
-<div class="project-link">
-Play Film
-</div>
-
-</div>
-
-</div>
-
-<div class="project-card" data-video-type="local" data-video-src="About 1.mp4" data-category="music-videos luxury">
-
-<img loading="lazy" src="Photo3.webp" alt="Midnight Echo Atmospheric Music Video">
-
-<div class="project-overlay"></div>
-
-<div class="project-content">
-
-<div class="project-category">
-Music Video
-</div>
-
-<h2 class="project-title">
-Midnight Echo
-</h2>
-
-<p class="project-description">
-Atmospheric visuals engineered using immersive low-light production.
-</p>
-
-<div class="project-link">
-Play Film
-</div>
-
-</div>
-
-</div>
-
-<div class="project-card" data-video-type="local" data-video-src="About 1.mp4" data-category="cafe commercial product">
-
-<img loading="lazy" src="Photo2.webp" alt="Noir Coffee Social-First Cinematic Campaign">
-
-<div class="project-overlay"></div>
-
-<div class="project-content">
-
-<div class="project-category">
-Cafe / Commercial
-</div>
-
-<h2 class="project-title">
-Noir Coffee
-</h2>
-
-<p class="project-description">
-Social-first cinematic campaign optimized for modern reel retention.
-</p>
-
-<div class="project-link">
-Play Film
-</div>
-
-</div>
-
-</div>
-
-<div class="project-card" data-video-type="local" data-video-src="assets/videos/product2.mp4" data-category="product commercial luxury">
-
-<img loading="lazy" src="assets/images/product.jpg" alt="Vanta Goods Minimal Product Commercial">
-
-<div class="project-overlay"></div>
-
-<div class="project-content">
-
-<div class="project-category">
-Product / Commercial
-</div>
-
-<h2 class="project-title">
-Vanta Goods
-</h2>
-
-<p class="project-description">
-Minimal product storytelling crafted with precision, texture, and cinematic details
-</p>
-
-<div class="project-link">
-Play Film
-</div>
-
-</div>
-
-</div>
-
-<div class="project-card" data-video-type="local" data-video-src="assets/videos/saree2.mp4" data-category="saree fashion luxury commercial">
-
-<img loading="lazy" src="assets/images/saree.jpg" alt="Aavira Silks Contemporary Saree Campaign">
-
-<div class="project-overlay"></div>
-
-<div class="project-content">
-
-<div class="project-category">
-Saree / Campaign
-</div>
-
-<h2 class="project-title">
-Aavira Silks
-</h2>
-
-<p class="project-description">
-Heritage woven into contemporary visual storytelling for modern Indian elegance
-</p>
-
-<div class="project-link">
-Play Film
-</div>
-
-</div>
-
-</div>
-
-<div class="project-card" data-video-type="local" data-video-src="assets/videos/luxury2.mp4" data-category="luxury commercial fashion">
-
-<img loading="lazy" src="assets/images/luxury.jpg" alt="Maison Veyra Refined Luxury Campaign">
-
-<div class="project-overlay"></div>
-
-<div class="project-content">
-
-<div class="project-category">
-Luxury / Campaign
-</div>
-
-<h2 class="project-title">
-Maison Veyra
-</h2>
-
-<p class="project-description">
-Editorial aesthetic meeting high-end cinematic direction for timeless luxury brands
-</p>
-
-<div class="project-link">
-Play Film
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<div class="lightbox" id="video-lightbox">
-    <div class="lightbox-close" id="lightbox-close">Close</div>
-    <div class="lightbox-content" id="lightbox-container">
-        <!-- Video injected via JS -->
+<main>
+
+    <!-- CINEMATIC HERO -->
+    <section class="sr-hero" aria-label="Screening Room introduction">
+        <div class="sr-hero-media">
+            <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="yash/yash_60.webp" aria-hidden="true">
+                <source src="bg.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="sr-hero-scrim" aria-hidden="true"></div>
+
+        <div class="sr-hero-index-bar" aria-hidden="true">
+            <span class="sr-hero-index-dot"></span>
+            <span>RED SWITCH · Curated Portfolio Publication</span>
+        </div>
+
+        <div class="sr-container sr-hero-inner">
+            <div>
+                <span class="sr-eyebrow">RED SWITCH · Index</span>
+                <h1 class="sr-hero-title">
+                    Screening
+                    <em>Room</em>
+                </h1>
+            </div>
+
+            <div class="sr-hero-meta">
+                <p class="sr-hero-copy">
+                    A quiet viewing room for moving image, editorial photography, visual studies, and life on the studio floor. Select any plate to open its introduction or step inside the full presentation.
+                </p>
+                <div class="sr-hero-actions">
+                    <a href="#screening-catalog" class="sr-btn sr-btn-primary">
+                        Browse Selected Work <span aria-hidden="true">↓</span>
+                    </a>
+                    <a href="project.html?id=yash-visual-film" class="sr-btn sr-btn-ghost">
+                        Open Lead Feature
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORY FILTER BAR -->
+    <section class="sr-controls" aria-label="Filter Screening Room catalog">
+        <div class="sr-container sr-controls-inner">
+            <div class="sr-filter-row" id="sr-filter-row" role="group" aria-label="Project categories">
+                <!-- Populated by assets/js/screening-room.js -->
+            </div>
+            <div class="sr-results-meta" id="sr-results-meta" aria-live="polite">
+                Loading catalog…
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITORIAL MIXED-MEDIA PORTFOLIO GRID -->
+    <section class="sr-collection" id="screening-catalog" aria-labelledby="sr-catalog-heading">
+        <div class="sr-container">
+            <div class="sr-section-head">
+                <div>
+                    <span class="sr-eyebrow">Curated Archive</span>
+                    <h2 id="sr-catalog-heading" style="margin-top:12px;">Selected Plates &amp; Motion</h2>
+                </div>
+                <p>
+                    Films, visual studies, portraiture, and set documentation arranged in one continuous sequence — without separating photography from motion.
+                </p>
+            </div>
+
+            <div class="sr-grid" id="sr-project-grid">
+                <div class="sr-state-panel" role="status">
+                    <h3>Preparing Screening Room…</h3>
+                    <p>Loading curated entries from the RED SWITCH studio archive.</p>
+                </div>
+            </div>
+
+            <noscript>
+                <div class="sr-state-panel" style="margin-top:24px;">
+                    <h3>JavaScript Required for Interactive Filtering</h3>
+                    <p>Explore the full visual archive directly via the links below.</p>
+                    <a href="visual-gallery.html" class="sr-btn sr-btn-primary">Open Visual Gallery</a>
+                </div>
+            </noscript>
+        </div>
+    </section>
+
+    <!-- COMPANION ARCHIVE LINKS -->
+    <section class="sr-companion" aria-label="Further exploration">
+        <div class="sr-container sr-companion-grid">
+            <a href="visual-gallery.html" class="sr-companion-card">
+                <div>
+                    <span class="sr-eyebrow">Complete Frame Library</span>
+                    <h3>Visual Gallery</h3>
+                    <p>Browse the complete photographic archive including all 77 frames from the Yash series.</p>
+                </div>
+                <span class="sr-companion-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="contact.html" class="sr-companion-card">
+                <div>
+                    <span class="sr-eyebrow">Production Enquiries</span>
+                    <h3>Start a Project</h3>
+                    <p>Share a treatment, brief, or shooting window with the RED SWITCH production desk.</p>
+                </div>
+                <span class="sr-companion-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- PROJECT INTRODUCTION MODAL / EDITORIAL SHEET -->
+<div class="sr-intro-modal" id="sr-intro-modal" role="dialog" aria-modal="true" aria-labelledby="sr-intro-title" aria-hidden="true">
+    <div class="sr-intro-sheet" id="sr-intro-sheet" tabindex="-1">
+        <!-- Populated dynamically by assets/js/screening-room.js -->
     </div>
 </div>
 
-<!-- UNIFIED LUXURY FOOTER -->
+<!-- DARK EDITORIAL FOOTER -->
 <footer class="footer">
-    <div class="container footer-content">
+    <div class="sr-container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
                 <img src="assets/images/redswitch-logo.png" alt="" class="footer-logo-icon">
@@ -1035,88 +224,21 @@ Play Film
             <a href="index.html">Home</a>
             <a href="work.html">Work</a>
             <a href="services.html">Services</a>
+            <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
         </div>
         <div class="footer-social">
-            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="mailto:create@redswitchstudios.com">Email</a>
-            <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://wa.me/916290094957" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
     </div>
-    <div class="container footer-bottom">
+    <div class="sr-container footer-bottom">
         <p>© 2026 <span class="brand-red">RED</span> SWITCH</p>
+        <p>Screening Room · Kolkata</p>
     </div>
 </footer>
-
-<script>
-
-
-// Filter Functionality
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-
-        projectCards.forEach(card => {
-            const categories = (card.getAttribute('data-category') || '').split(' ');
-            if (filter === 'all' || categories.includes(filter)) {
-                card.style.display = '';
-                requestAnimationFrame(() => {
-                    card.style.opacity = '1';
-                    card.style.transform = 'scale(1)';
-                });
-            } else {
-                card.style.opacity = '0';
-                card.style.transform = 'scale(0.96)';
-                setTimeout(() => {
-                    card.style.display = 'none';
-                }, 350);
-            }
-        });
-    });
-});
-
-
-// Lightbox Functionality
-const lightbox = document.getElementById('video-lightbox');
-const lightboxClose = document.getElementById('lightbox-close');
-const lightboxContainer = document.getElementById('lightbox-container');
-
-projectCards.forEach(card => {
-    card.addEventListener('click', () => {
-        const type = card.getAttribute('data-video-type');
-        const src = card.getAttribute('data-video-src');
-        
-        lightboxContainer.innerHTML = ''; // clear previous
-        
-        if (type === 'youtube') {
-            lightboxContainer.innerHTML = `<iframe src="https://www.youtube.com/embed/${src}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-        } else if (type === 'vimeo') {
-            lightboxContainer.innerHTML = `<iframe src="https://player.vimeo.com/video/${src}?autoplay=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-        } else {
-            lightboxContainer.innerHTML = `<video controls autoplay playsinline><source src="${src}" type="video/mp4"></video>`;
-        }
-        
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    });
-});
-
-lightboxClose.addEventListener('click', () => {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-    setTimeout(() => { lightboxContainer.innerHTML = ''; }, 400); // clear after fade out
-});
-
-</script>
 
 </body>
 
 </html>
-
-
