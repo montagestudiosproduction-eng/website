@@ -97,6 +97,11 @@ test('work.html and project.html preserve shared navigation, SEO, white site can
   }
 
   assert.ok(workHtml.includes('sr-landing-hero'), 'work.html missing fresh cinematic intro');
+  assert.ok(workHtml.includes('id="sr-hero-video"'), 'work.html missing showreel hero video');
+  assert.ok(workHtml.includes('muted') && workHtml.includes('loop') && workHtml.includes('playsinline'), 'hero video must be muted, loop, playsinline');
+  assert.ok(workHtml.includes('assets/portfolio/showreel/cover/poster.webp'), 'work.html missing showreel poster image');
+  assertLocalFile('assets/portfolio/showreel/cover/poster.webp', 'showreel.poster');
+  assertLocalFile('assets/portfolio/showreel/cover/poster-mobile.webp', 'showreel.posterMobile');
   assert.ok(workHtml.includes('id="sr-featured-list"'), 'work.html missing data-driven featured list');
   assert.ok(workHtml.includes('id="sr-landing-player"'), 'work.html missing inline film player');
   assert.ok(!workHtml.includes('sr-slash-filters'), 'work.html should not show obsolete category filters/counts yet');

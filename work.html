@@ -17,13 +17,13 @@
 <meta property="og:description" content="Presenting selected film and photography productions from RED SWITCH.">
 <meta property="og:url" content="https://redswitchstudios.com/work.html">
 <meta property="og:site_name" content="RED SWITCH">
-<meta property="og:image" content="https://redswitchstudios.com/assets/portfolio/duet-saree/cover/cover-hero.webp">
+<meta property="og:image" content="https://redswitchstudios.com/assets/portfolio/showreel/cover/poster.webp">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Screening Room | RED SWITCH">
 <meta name="twitter:description" content="Presenting selected film and photography productions from RED SWITCH.">
-<meta name="twitter:image" content="https://redswitchstudios.com/assets/portfolio/duet-saree/cover/cover-hero.webp">
+<meta name="twitter:image" content="https://redswitchstudios.com/assets/portfolio/showreel/cover/poster.webp">
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
@@ -96,8 +96,35 @@
 
 <main>
 
-    <!-- CINEMATIC SCREENING ROOM INTRODUCTION (Panel 1 — Top-Left Mockup) -->
+    <!-- FULL-WIDTH CINEMATIC SHOWREEL HERO -->
     <section class="sr-landing-hero" aria-label="Screening Room introduction">
+        <div class="sr-hero-media" aria-hidden="true">
+            <img
+                src="assets/portfolio/showreel/cover/poster.webp"
+                srcset="assets/portfolio/showreel/cover/poster-mobile.webp 960w, assets/portfolio/showreel/cover/poster.webp 1920w"
+                sizes="100vw"
+                alt=""
+                class="sr-hero-fallback"
+                loading="eager"
+                decoding="async">
+            <video
+                id="sr-hero-video"
+                class="sr-hero-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                poster="assets/portfolio/showreel/cover/poster.webp"
+                data-src-desktop="assets/portfolio/showreel/film/music-video-showreel-1080p.mp4"
+                data-src-mobile="assets/portfolio/showreel/film/music-video-showreel-720p.mp4"
+                disablepictureinpicture
+                aria-hidden="true">
+                <source src="assets/portfolio/showreel/film/music-video-showreel-1080p.mp4" type="video/mp4">
+            </video>
+            <div class="sr-hero-scrim"></div>
+        </div>
+
         <div class="sr-landing-inner">
             <div class="sr-landing-copy">
                 <span class="sr-landing-kicker">Screening Room · No. 001</span>
@@ -116,10 +143,17 @@
                     </a>
                 </div>
             </div>
-            <div class="sr-landing-visual">
-                <img src="assets/portfolio/duet-saree/cover/cover-hero.webp" alt="Duet Saree editorial portrait — two models lit by window shadows against a deep teal studio wall">
-            </div>
         </div>
+
+        <button
+            type="button"
+            id="sr-hero-toggle"
+            class="sr-hero-toggle"
+            aria-label="Pause background showreel"
+            aria-pressed="false">
+            <span class="sr-hero-toggle-icon" aria-hidden="true">❚❚</span>
+            <span class="sr-hero-toggle-label">Pause Reel</span>
+        </button>
     </section>
 
     <!-- FRESH SELECTED WORK SECTION (Data-Driven — Real Productions Only) -->

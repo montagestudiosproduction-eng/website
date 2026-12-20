@@ -23,7 +23,95 @@
       .replace(/'/g, '&#39;');
   }
 
+  function initHeroVideo() {
+    var video = document.getElementById('sr-hero-video');
+    var toggle = document.getElementById('sr-hero-toggle');
+    if (!video) return;
+
+    // Guarantee muted background playback (never autoplay with sound)
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    // Use lightweight 720p stream on narrow mobile viewports
+    var isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    var desiredSrc = isMobile
+      ? video.getAttribute('data-src-mobile')
+      : video.getAttribute('data-src-desktop');
+    var sourceEl = video.querySelector('source');
+    if (desiredSrc && sourceEl && sourceEl.getAttribute('src') !== desiredSrc) {
+      sourceEl.setAttribute('src', desiredSrc);
+      video.poster = isMobile
+        ? 'assets/portfolio/showreel/cover/poster-mobile.webp'
+        : 'assets/portfolio/showreel/cover/poster.webp';
+      video.load();
+    }
+
+    function markReady() {
+      video.classList.add('is-ready');
+    }
+
+    if (video.readyState >= 2) {
+      markReady();
+    } else {
+      video.addEventListener('loadeddata', markReady, { once: true });
+      video.addEventListener('canplay', markReady, { once: true });
+    }
+
+    function updateToggle(isPaused) {
+      if (!toggle) return;
+      var icon = toggle.querySelector('.sr-hero-toggle-icon');
+      var label = toggle.querySelector('.sr-hero-toggle-label');
+      toggle.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+      toggle.setAttribute('aria-label', isPaused ? 'Play background showreel' : 'Pause background showreel');
+      if (icon) icon.textContent = isPaused ? '▶' : '❚❚';
+      if (label) label.textContent = isPaused ? 'Play Reel' : 'Pause Reel';
+    }
+
+    if (prefersReducedMotion) {
+      try { video.pause(); } catch (_) {}
+      updateToggle(true);
+    } else {
+      var playPromise = null;
+      try {
+        playPromise = video.play();
+      } catch (_) {}
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(function () {
+          markReady();
+          updateToggle(false);
+        }).catch(function () {
+          // Graceful fallback to poster image if browser blocks autoplay
+          updateToggle(true);
+        });
+      }
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        if (video.paused) {
+          video.muted = true;
+          var p = video.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              markReady();
+              updateToggle(false);
+            }).catch(function () {});
+          } else {
+            markReady();
+            updateToggle(false);
+          }
+        } else {
+          video.pause();
+          updateToggle(true);
+        }
+      });
+    }
+  }
+
   function initLanding() {
+    initHeroVideo();
     var listEl = document.getElementById('sr-featured-list');
     var playerWrap = document.getElementById('sr-landing-player');
     var playerLabel = document.getElementById('sr-landing-player-label');
