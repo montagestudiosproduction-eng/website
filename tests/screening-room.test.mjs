@@ -185,8 +185,15 @@ test('screening-room controllers support all 3 Duet Saree actions, graceful sing
   assert.ok(srJs.includes('Explore Project'), 'Landing missing Explore Project action');
 
   assert.ok(pvJs.includes('adj.prev || adj.next'), 'project-view.js must hide prev/next bar for single project');
+  assert.ok(pvJs.includes('syncVideoAspect'), 'project-view.js must adapt dynamically to intrinsic video aspect ratio');
   assert.ok(pvJs.includes('The Film') && pvJs.includes('The Stills'));
   assert.ok(pvJs.includes('sr-copy-link'));
+
+  const css = fs.readFileSync(path.join(ROOT, 'assets/css/screening-room.css'), 'utf8');
+  const vertVideoBlock = css.slice(css.indexOf('.sr-video-stage.is-vertical video'), css.indexOf('.sr-video-meta'));
+  assert.ok(vertVideoBlock.includes('object-fit: contain'), 'Portrait video player must use object-fit: contain');
+  assert.ok(!vertVideoBlock.includes('object-fit: cover'), 'Portrait video player must never use object-fit: cover');
+  assert.ok(css.includes('.sr-landing-inline-player video') && css.slice(css.indexOf('.sr-landing-inline-player video')).includes('object-fit: contain'), 'Inline landing player must use object-fit: contain');
 
   const gitignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
   assert.ok(gitignore.includes('assets/portfolio/*/film/*.mp4'), 'Large local MP4s must be gitignored');

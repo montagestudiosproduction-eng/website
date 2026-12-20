@@ -100,19 +100,25 @@
 
     var sectionsHtml = (project.sections || []).map(function (sec) {
       if (sec.type === 'video' && hasVideo) {
-        var isVert = project.video.aspect === '9 / 16';
+        var declaredAspect = project.video.aspect || '16 / 9';
+        var aspectParts = declaredAspect.split('/').map(function (n) { return parseFloat(n.trim()); });
+        var isVert = aspectParts.length === 2 && aspectParts[0] > 0 && aspectParts[1] > 0
+          ? aspectParts[1] > aspectParts[0]
+          : false;
+        var stageCls = isVert ? ' is-vertical' : ' is-landscape';
         return (
           '<section class="sr-case-section" id="' + escapeHtml(sec.id) + '">' +
             '<div class="sr-case-label">The Film</div>' +
-            '<div class="sr-video-stage' + (isVert ? ' is-vertical' : '') + '">' +
+            '<div class="sr-video-stage' + stageCls + '" id="sr-video-stage">' +
               '<video id="sr-project-video" controls playsinline preload="metadata"' +
+                ' style="aspect-ratio:' + escapeHtml(declaredAspect) + ';"' +
                 ' poster="' + escapeHtml(project.video.poster || project.heroImage.src) + '">' +
                 '<source src="' + escapeHtml(project.video.src) + '" type="video/mp4">' +
                 'Your browser does not support HTML5 video playback.' +
               '</video>' +
               '<div class="sr-video-meta">' +
                 '<span>' + escapeHtml(project.video.label || project.title) + '</span>' +
-                '<span>Aspect ' + escapeHtml(project.video.aspect || '16 / 9') + ' · User-Initiated Sound</span>' +
+                '<span id="sr-video-aspect-label">Aspect ' + escapeHtml(declaredAspect) + ' · User-Initiated Sound</span>' +
               '</div>' +
             '</div>' +
           '</section>'
@@ -299,6 +305,23 @@
     );
 
     // Watch Film button smoothly scrolls to video and starts user-initiated playback
+    // Adapt video stage dynamically to the source video's real intrinsic aspect ratio
+    var projectVideo = document.getElementById('sr-project-video');
+    var videoStage = document.getElementById('sr-video-stage');
+    if (projectVideo && videoStage) {
+      function syncVideoAspect() {
+        var vw = projectVideo.videoWidth;
+        var vh = projectVideo.videoHeight;
+        if (!vw || !vh) return;
+        projectVideo.style.aspectRatio = vw + ' / ' + vh;
+        var portrait = vh > vw;
+        videoStage.classList.toggle('is-vertical', portrait);
+        videoStage.classList.toggle('is-landscape', !portrait);
+      }
+      if (projectVideo.readyState >= 1) syncVideoAspect();
+      else projectVideo.addEventListener('loadedmetadata', syncVideoAspect, { once: true });
+    }
+
     var watchTrigger = document.getElementById('sr-watch-trigger');
     var videoEl = document.getElementById('sr-project-video');
     if (watchTrigger && videoEl) {

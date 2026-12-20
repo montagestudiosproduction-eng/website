@@ -97,13 +97,29 @@
       if (playerWrap) playerWrap.hidden = true;
     }
 
+    function applyInlineAspect(vw, vh) {
+      if (!playerWrap || !playerVideo || !vw || !vh) return;
+      playerVideo.style.aspectRatio = vw + ' / ' + vh;
+      var portrait = vh > vw;
+      playerWrap.classList.toggle('is-vertical', portrait);
+      playerWrap.classList.toggle('is-landscape', !portrait);
+    }
+
     function playProjectVideo(project) {
       if (!project || !project.video || !project.video.src || !playerWrap || !playerVideo) return;
       if (playerLabel) {
         playerLabel.textContent = project.title + ' — ' + (project.video.label || 'Film');
       }
+      var declared = project.video.aspect || '16 / 9';
+      var parts = declared.split('/').map(function (n) { return parseFloat(n.trim()); });
+      if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) {
+        applyInlineAspect(parts[0], parts[1]);
+      }
       playerVideo.poster = project.video.poster || project.heroImage.src;
       playerVideo.src = project.video.src;
+      playerVideo.onloadedmetadata = function () {
+        applyInlineAspect(playerVideo.videoWidth, playerVideo.videoHeight);
+      };
       playerWrap.hidden = false;
       playerWrap.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
       try {
