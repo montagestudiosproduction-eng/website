@@ -1856,8 +1856,9 @@ body.sr-page .footer-bottom {
 
 /* =========================================================
    CLEAN FULL-WIDTH CINEMATIC SHOWREEL HERO
-   Uninterrupted bar-free 2.40:1 muted looping background reel.
-   Zero overlay text, zero buttons, zero floating controls.
+   Uninterrupted bar-free 2.40:1 muted looping background reel
+   with minimal lower-left editorial introduction typography.
+   Zero buttons, zero slogans, zero floating playback controls.
    ========================================================= */
 .sr-landing-hero {
   position: relative;
@@ -1900,6 +1901,71 @@ body.sr-page .footer-bottom {
 
 .sr-hero-video.is-ready {
   opacity: 1;
+}
+
+/* Soft gradient localized strictly behind lower-left text safe area */
+.sr-hero-safe-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.30) 28%, rgba(0, 0, 0, 0.0) 56%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.16) 36%, rgba(0, 0, 0, 0.0) 60%);
+}
+
+.sr-hero-editorial {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(28px, 4.5vw, 60px);
+  pointer-events: none;
+}
+
+.sr-hero-intro {
+  max-width: 520px;
+  padding-left: 16px;
+  border-left: 2px solid var(--sr-red);
+}
+
+.sr-hero-title {
+  margin: 0;
+  font-family: var(--sr-font-display) !important;
+  font-size: clamp(24px, 2.5vw, 38px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sr-white);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.sr-hero-subtitle {
+  margin: 10px 0 0;
+  font-family: var(--sr-font-body);
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sr-cream);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
+}
+
+.sr-hero-categories {
+  margin: 12px 0 0;
+  font-family: var(--sr-font-body);
+  font-size: clamp(9px, 0.72vw, 10.5px);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(249, 239, 233, 0.90);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.sr-hero-categories .sr-slash-accent {
+  color: var(--sr-red);
+  padding: 0 6px;
 }
 
 /* Featured Editorial Plate List on #FFFFFF (data-driven, 1 or more real projects) */
@@ -2010,9 +2076,43 @@ body.sr-page .footer-bottom {
 @media (max-width: 768px) {
   .sr-landing-hero {
     margin-top: 72px;
-    aspect-ratio: 16 / 9;
-    min-height: 220px;
+    aspect-ratio: 16 / 10;
+    min-height: 240px;
     max-height: 56svh;
+  }
+
+  .sr-hero-safe-scrim {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0.36) 50%, rgba(0, 0, 0, 0.0) 85%);
+  }
+
+  .sr-hero-editorial {
+    padding-bottom: 18px;
+  }
+
+  .sr-hero-intro {
+    padding-left: 12px;
+    max-width: 100%;
+  }
+
+  .sr-hero-title {
+    font-size: 20px;
+    letter-spacing: 0.12em;
+  }
+
+  .sr-hero-subtitle {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .sr-hero-categories {
+    margin-top: 8px;
+    font-size: 8.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .sr-hero-categories .sr-slash-accent {
+    padding: 0 4px;
   }
 }
 

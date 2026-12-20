@@ -100,12 +100,14 @@ test('work.html and project.html preserve shared navigation, SEO, white site can
   assert.ok(workHtml.includes('id="sr-hero-video"'), 'work.html missing showreel hero video');
   assert.ok(workHtml.includes('muted') && workHtml.includes('loop') && workHtml.includes('playsinline'), 'hero video must be muted, loop, playsinline');
   assert.ok(workHtml.includes('assets/portfolio/showreel/cover/poster.webp'), 'work.html missing showreel poster image');
+  assert.ok(workHtml.includes('sr-hero-title">Screening Room</h1>'), 'work.html missing minimal Screening Room hero heading');
+  assert.ok(workHtml.includes('Films, photographs &amp; visual stories by RED SWITCH Studios.'), 'work.html missing hero description');
+  assert.ok(workHtml.includes('sr-hero-categories'), 'work.html missing hero supporting category line');
   assert.ok(!workHtml.includes('We Make'), 'work.html hero must not contain removed slogan "We Make"');
   assert.ok(!workHtml.includes('Enter Screening Room'), 'work.html hero must not contain removed "Enter Screening Room" button');
   assert.ok(!workHtml.includes('Pause Reel') && !workHtml.includes('sr-hero-toggle'), 'work.html hero must not contain floating playback controls');
   assert.ok(!workHtml.includes('Screening Room · No. 001'), 'work.html hero must not contain removed kicker label');
   assert.ok(!workHtml.includes('sr-landing-disciplines'), 'work.html hero must not contain removed disciplines row');
-  assert.ok(!workHtml.includes('sr-hero-scrim'), 'work.html clean hero should not have unnecessary overlay scrim');
   assertLocalFile('assets/portfolio/showreel/cover/poster.webp', 'showreel.poster');
   assertLocalFile('assets/portfolio/showreel/cover/poster-mobile.webp', 'showreel.posterMobile');
   assert.ok(workHtml.includes('id="sr-featured-list"'), 'work.html missing data-driven featured list');
