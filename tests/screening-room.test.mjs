@@ -24,13 +24,14 @@ function assertLocalFile(relPath, label) {
   assert.ok(fs.existsSync(abs), `Missing local asset for ${label}: ${relPath} (${abs})`);
 }
 
-test('screening-room-data: contains only verified real projects (Duet Saree, MoYna, Sonar Bangla, O Sajan)', () => {
+test('screening-room-data: contains only verified real projects (Duet Saree, MoYna, Bawali Farm House, O Sajan) with zero BTS and empty Notes ready', () => {
   const catalog = loadCatalog();
-  assert.equal(catalog.PROJECTS.length, 4, 'Expected 4 real projects: duet-saree, moyna, sonar-bangla, o-sajan');
+  assert.equal(catalog.PROJECTS.length, 4, 'Expected 4 real projects: duet-saree, moyna, bawali-farm-house, o-sajan');
   assert.equal(
     catalog.PROJECTS.map((p) => p.id).join(','),
-    'duet-saree,moyna,sonar-bangla,o-sajan'
+    'duet-saree,moyna,bawali-farm-house,o-sajan'
   );
+  assert.equal(catalog.getProjectById('sonar-bangla'), null, 'Old slug sonar-bangla must be replaced');
 
   const duet = catalog.getProjectById('duet-saree');
   assert.equal(duet.title, 'Duet Saree');
@@ -38,7 +39,6 @@ test('screening-room-data: contains only verified real projects (Duet Saree, MoY
   assert.equal(duet.location, null, 'Do not fabricate unverified location');
   assert.equal(duet.video.duration, '0:22');
   assert.equal(duet.video.localOnly, true);
-  assert.ok(!duet.sections.some((s) => s.id === 'bts'), 'Missing BTS material must stay hidden');
   assert.equal(duet.sections.find((s) => s.type === 'gallery').items.length, 9);
 
   const moyna = catalog.getProjectById('moyna');
@@ -47,15 +47,13 @@ test('screening-room-data: contains only verified real projects (Duet Saree, MoY
   assert.equal(moyna.year, 2026, 'Verified from burned-in title card');
   assert.equal(moyna.video.duration, '1:27');
   assert.equal(moyna.sections.find((s) => s.type === 'gallery').items.length, 8);
-  assert.ok(!moyna.sections.some((s) => s.id === 'bts'));
 
-  const sonar = catalog.getProjectById('sonar-bangla');
-  assert.equal(sonar.title, 'Sonar Bangla');
-  assert.equal(sonar.categoryLabel, 'Hotel Commercial / Hospitality Film');
-  assert.equal(sonar.year, null, 'Do not fabricate unverified year');
-  assert.equal(sonar.video.duration, '2:20');
-  assert.equal(sonar.sections.find((s) => s.type === 'gallery').items.length, 7);
-  assert.ok(!sonar.sections.some((s) => s.id === 'bts'));
+  const bawali = catalog.getProjectById('bawali-farm-house');
+  assert.equal(bawali.title, 'Bawali Farm House');
+  assert.equal(bawali.categoryLabel, 'Hotel Commercial / Hospitality Film');
+  assert.equal(bawali.year, null, 'Do not fabricate unverified year');
+  assert.equal(bawali.video.duration, '2:20');
+  assert.equal(bawali.sections.find((s) => s.type === 'gallery').items.length, 7);
 
   const osajan = catalog.getProjectById('o-sajan');
   assert.equal(osajan.title, 'O Sajan');
@@ -63,10 +61,14 @@ test('screening-room-data: contains only verified real projects (Duet Saree, MoY
   assert.equal(osajan.year, null, 'Do not fabricate unverified year');
   assert.equal(osajan.video.duration, '3:15');
   assert.equal(osajan.sections.find((s) => s.type === 'gallery').items.length, 3);
-  assert.ok(!osajan.sections.some((s) => s.id === 'bts'));
 
-  // Each project links to the other 3 (no self-links)
+  // Global checks: zero BTS sections/rows, no Sonar Bangla title text, notes default null (no invented placeholders)
   for (const p of catalog.PROJECTS) {
+    assert.ok(!p.sections.some((s) => s.id === 'bts' || s.type === 'bts'), `${p.id} must not have BTS section`);
+    assert.ok(!(p.productionDetails || []).some((d) => /bts/i.test(d.label)), `${p.id} must not have BTS detail row`);
+    assert.equal(p.notes, null, `${p.id} notes must remain null until owner supplies real notes`);
+    assert.ok(!/sonar bangla/i.test(p.title), `${p.id} title must not reference Sonar Bangla`);
+    assert.ok(!/sonar bangla/i.test(p.description), `${p.id} description must not reference Sonar Bangla`);
     const adj = catalog.getAdjacentProjects(p.id);
     assert.ok(adj.prev && adj.prev.id !== p.id);
     assert.ok(adj.next && adj.next.id !== p.id);
@@ -78,6 +80,12 @@ test('screening-room-data: contains only verified real projects (Duet Saree, MoY
   // Distinct descriptions & quotes per project
   assert.equal(new Set(catalog.PROJECTS.map((p) => p.shortDescription)).size, 4);
   assert.equal(new Set(catalog.PROJECTS.map((p) => p.pullQuote)).size, 4);
+
+  // Verify project-view template globally guards BTS and supports hidden-when-empty Notes
+  const pvJs = fs.readFileSync(path.join(ROOT, 'assets/js/project-view.js'), 'utf8');
+  assert.ok(pvJs.includes("sec.id === 'bts'"), 'project-view.js must skip BTS sections');
+  assert.ok(pvJs.includes('id="notes"'), 'project-view.js must include Notes section template');
+  assert.ok(!/behind the scenes/i.test(pvJs), 'project-view.js must have zero Behind the Scenes text');
 });
 
 test('screening-room-data: every referenced image, srcset, thumb, and poster exists locally', () => {

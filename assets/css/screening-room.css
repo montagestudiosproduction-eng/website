@@ -5,7 +5,7 @@
      · The Screening Room / slash filters / Grid+List toggle
        + asymmetrical overlay grid (top-right mockup)
      · 2-col Project Presentation with pull-quote rail,
-       / THE FILM, / THE STILLS, / BEHIND THE SCENES (bottom-right)
+       / THE FILM, / THE STILLS, / NOTES (when supplied)
    Page canvas: #FFFFFF consistent with rest of website.
    Official Canva Brand Kit Palette:
      White #FFFFFF · Black #000000 · Warm Cream #F9EFE9
@@ -1124,7 +1124,7 @@ body.sr-page a.sr-back-link:hover,
 
 /* =========================================================
    INDIVIDUAL PROJECT PRESENTATION (Bottom-Right Mockup!)
-   2-col on #FFFFFF: Left (/ THE FILM, / THE STILLS, / BTS)
+   2-col on #FFFFFF: Left (/ THE FILM, / THE STILLS, / NOTES)
                      Right (italic pull-quote, /, DETAILS, SHARE)
    ========================================================= */
 .sr-case-body {
@@ -1381,6 +1381,24 @@ body.sr-page a.sr-back-link:hover,
   background: var(--sr-red);
   border-color: var(--sr-red);
   color: var(--sr-white);
+}
+
+/* Dedicated Notes section (hidden when project.notes is empty/null) */
+.sr-notes-body {
+  padding: 20px 24px;
+  background: var(--sr-offwhite);
+  border-left: 2px solid var(--sr-red);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sr-notes-body p {
+  margin: 0;
+  font-family: var(--sr-font-body);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: rgba(0, 0, 0, 0.84);
 }
 
 /* Related + Prev/Next on #FFFFFF */

@@ -53,9 +53,9 @@
       productionDetails: [
         { label: 'Format', value: 'Vertical Film (0:22) + 9 Stills' },
         { label: 'Film Spec', value: '1080×1920 · 22.1s MP4 (9:16)' },
-        { label: 'Photography', value: '9 Studio Portraits (1024×1536 WebP)' },
-        { label: 'BTS Media', value: 'None Supplied (Section Hidden)' }
+        { label: 'Photography', value: '9 Studio Portraits (1024×1536 WebP)' }
       ],
+      notes: null,
       credits: [
         { role: 'Production', name: 'RED SWITCH' }
       ],
@@ -128,7 +128,7 @@
         }
       ],
       assetNote: 'Source master Couple Saree 2.mp4 (43.88 MB) is kept outside Git for local preview only — host externally before production deploy. Confirm client name, talent credits, and shoot year before public release.',
-      relatedIds: ['moyna', 'sonar-bangla', 'o-sajan']
+      relatedIds: ['moyna', 'bawali-farm-house', 'o-sajan']
     },
     {
       id: 'moyna',
@@ -172,9 +172,9 @@
       productionDetails: [
         { label: 'Format', value: 'Music Video (1:27) + 8 Stills' },
         { label: 'Film Spec', value: '1920×1080 · 86.9s MP4 (23.976 fps)' },
-        { label: 'Photography', value: '8 Production Portraits (WebP)' },
-        { label: 'BTS Media', value: 'None Supplied (Section Hidden)' }
+        { label: 'Photography', value: '8 Production Portraits (WebP)' }
       ],
+      notes: null,
       credits: [
         { role: 'Artist', name: 'BEATURTLE' },
         { role: 'Shot & Edited', name: 'MIDNIB_EDITOR' },
@@ -252,23 +252,24 @@
         }
       ],
       assetNote: 'Credits and 2026 copyright verified directly from the burned-in title card in MOYNA 2.mp4. Local web film (30.27 MB, transcoded from 772.19 MB master) is kept outside Git — host externally before production deploy.',
-      relatedIds: ['duet-saree', 'sonar-bangla', 'o-sajan']
+      relatedIds: ['duet-saree', 'bawali-farm-house', 'o-sajan']
     },
     {
-      id: 'sonar-bangla',
+      id: 'bawali-farm-house',
       indexLabel: '03',
-      title: 'Sonar Bangla',
+      title: 'Bawali Farm House',
       categoryLabel: 'Hotel Commercial / Hospitality Film',
       classification: 'Hospitality Film + 7 Architectural Stills',
       contentMode: 'mixed-media',
       categories: ['films-motion', 'photography', 'campaigns'],
       year: null,
       location: null,
+      notes: null,
       pullQuote: 'Bougainvillea over still water, timber verandas, and unhurried dining framed for the guest’s arrival.',
       shortDescription:
         'A hospitality commercial and architectural still series capturing shaded garden pavilions, poolside dining, guest rooms, and traditional thali and evening table service.',
       description:
-        'Filmed as a slow, sensory walk-through of the property, Sonar Bangla moves from a painted café facade and arched white villa entrance into guest rooms, wrought-iron stairwells, garden fountains, and both traditional brass-thali lunches and evening dining inside the glass-walled circular restaurant. Seven architectural photographs pair dense foliage, terracotta trim, timber verandas, and the bougainvillea-framed curved pool.',
+        'Filmed as a slow, sensory walk-through of the property, Bawali Farm House moves from a painted café facade and arched white villa entrance into guest rooms, wrought-iron stairwells, garden fountains, and both traditional brass-thali lunches and evening dining inside the glass-walled circular restaurant. Seven architectural photographs pair dense foliage, terracotta trim, timber verandas, and the bougainvillea-framed curved pool.',
       cover: {
         src: 'assets/portfolio/sonar-bangla/cover/cover-card.webp',
         srcset: 'assets/portfolio/sonar-bangla/thumbnails/cover-sm.webp 640w, assets/portfolio/sonar-bangla/cover/cover-card.webp 1200w',
@@ -282,7 +283,7 @@
         src: 'assets/portfolio/sonar-bangla/cover/cover-hero.webp',
         position: 'center center',
         contain: true,
-        alt: 'Sonar Bangla curved timber-deck pool shaded by blooming bougainvillea vines'
+        alt: 'Bawali Farm House curved timber-deck pool shaded by blooming bougainvillea vines'
       },
       video: {
         src: 'assets/portfolio/sonar-bangla/film/sonar-bangla.mp4',
@@ -290,7 +291,7 @@
         duration: '2:20',
         preview: false,
         localOnly: true,
-        label: 'Sonar Bangla — Hospitality Film (1920×1080)',
+        label: 'Bawali Farm House — Hospitality Film (1920×1080)',
         aspect: '16 / 9'
       },
       productionDetails: [
@@ -358,7 +359,7 @@
           ]
         }
       ],
-      assetNote: 'Source video file is named Bawali WEB.mp4 (612.67 MB master; transcoded 39.34 MB local preview kept outside Git). Confirm official property name/location, release year, and client/crew credits before public release.',
+      assetNote: 'Source video file is Bawali WEB.mp4 (612.67 MB master; transcoded 39.34 MB local preview kept outside Git). Confirm official property location, release year, and client/crew credits before public release.',
       relatedIds: ['duet-saree', 'moyna', 'o-sajan']
     },
     {
@@ -403,9 +404,9 @@
       productionDetails: [
         { label: 'Format', value: 'Music Video (3:15) + 3 Portraits' },
         { label: 'Film Spec', value: '1920×1080 · 195.2s MP4 (25 fps)' },
-        { label: 'Photography', value: '3 Rooftop & Garden Portraits (WebP)' },
-        { label: 'BTS Media', value: 'None Supplied (Section Hidden)' }
+        { label: 'Photography', value: '3 Rooftop & Garden Portraits (WebP)' }
       ],
+      notes: null,
       credits: [
         { role: 'Singer', name: 'Afrin Aura' },
         { role: 'Lyrics / Composer / Mix', name: 'Abhishek Saha' },
@@ -453,7 +454,7 @@
         }
       ],
       assetNote: 'Credits verified directly from the end-credit cards in O Sajan Final.mp4 (originally released under our legacy banner, Montage Studios Production). Local web film is kept outside Git — host externally before production deploy. Confirm release year and shoot location before publishing.',
-      relatedIds: ['duet-saree', 'moyna', 'sonar-bangla']
+      relatedIds: ['duet-saree', 'moyna', 'bawali-farm-house']
     }
   ];
 

@@ -3,7 +3,7 @@
    Matched to Bottom-Left & Bottom-Right panels of the mockup:
      · Split dark hero (write-up left, hero image fading right)
      · 2-column #FFFFFF editorial body:
-         Left:  / THE FILM, / THE STILLS, / BEHIND THE SCENES
+         Left:  / THE FILM, / THE STILLS, / NOTES (when supplied)
          Right: italic pull-quote, red /, PROJECT DETAILS, SHARE
      · Fullscreen #000000 keyboard/touch-swipe lightbox
      · Related strip + Prev/Next project navigation
@@ -119,8 +119,13 @@
         );
       }
 
+      // BTS sections globally removed from Screening Room presentation
+      if (sec.id === 'bts' || sec.type === 'bts') {
+        return '';
+      }
+
       if (sec.type === 'gallery' && Array.isArray(sec.items) && sec.items.length) {
-        var label = sec.id === 'bts' ? 'Behind the Scenes' : 'The Stills';
+        var label = 'The Stills';
         var isPortrait = project.aspect === '2 / 3' || project.aspect === '4 / 5';
         var countCls = (sec.items.length <= 3 || sec.items.length === 7 || sec.items.length === 9) ? ' count-' + sec.items.length : '';
 
@@ -154,6 +159,24 @@
 
       return '';
     }).join('');
+
+    // Dedicated Notes section — rendered ONLY when real editorial notes are supplied
+    var rawNotes = Array.isArray(project.notes)
+      ? project.notes.map(function (n) { return String(n || '').trim(); }).filter(Boolean)
+      : (typeof project.notes === 'string' && project.notes.trim() ? [project.notes.trim()] : []);
+
+    var notesSectionHtml = rawNotes.length
+      ? (
+        '<section class="sr-case-section sr-notes-section" id="notes">' +
+          '<div class="sr-case-label">Notes</div>' +
+          '<div class="sr-notes-body">' +
+            rawNotes.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('') +
+          '</div>' +
+        '</section>'
+      )
+      : '';
+
+    sectionsHtml += notesSectionHtml;
 
     var detailRows = [];
     if (project.year) detailRows.push({ label: 'Year', value: String(project.year) });
