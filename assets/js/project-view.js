@@ -137,6 +137,7 @@
               ' aria-label="View full-size image ' + (idx + 1) + ': ' + escapeHtml(item.caption || project.title) + '">' +
               '<img src="' + escapeHtml(item.thumb || item.src) + '"' +
                 (sec.scopeCrop ? ' class="sr-scope-crop"' : '') +
+                (item.position ? ' style="object-position:' + escapeHtml(item.position) + ';"' : '') +
                 ' loading="' + (idx < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
                 ' alt="' + escapeHtml(item.alt || item.caption || project.title) + '">' +
             '</button>'

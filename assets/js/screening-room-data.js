@@ -128,7 +128,7 @@
         }
       ],
       assetNote: 'Source master Couple Saree 2.mp4 (43.88 MB) is kept outside Git for local preview only — host externally before production deploy. Confirm client name, talent credits, and shoot year before public release.',
-      relatedIds: ['moyna', 'sonar-bangla']
+      relatedIds: ['moyna', 'sonar-bangla', 'o-sajan']
     },
     {
       id: 'moyna',
@@ -252,7 +252,7 @@
         }
       ],
       assetNote: 'Credits and 2026 copyright verified directly from the burned-in title card in MOYNA 2.mp4. Local web film (30.27 MB, transcoded from 772.19 MB master) is kept outside Git — host externally before production deploy.',
-      relatedIds: ['duet-saree', 'sonar-bangla']
+      relatedIds: ['duet-saree', 'sonar-bangla', 'o-sajan']
     },
     {
       id: 'sonar-bangla',
@@ -359,7 +359,101 @@
         }
       ],
       assetNote: 'Source video file is named Bawali WEB.mp4 (612.67 MB master; transcoded 39.34 MB local preview kept outside Git). Confirm official property name/location, release year, and client/crew credits before public release.',
-      relatedIds: ['duet-saree', 'moyna']
+      relatedIds: ['duet-saree', 'moyna', 'o-sajan']
+    },
+    {
+      id: 'o-sajan',
+      indexLabel: '04',
+      title: 'O Sajan',
+      categoryLabel: 'Music Video',
+      classification: 'Music Video + 3 Editorial Portraits',
+      contentMode: 'mixed-media',
+      categories: ['films-motion', 'photography'],
+      year: null,
+      location: null,
+      pullQuote: 'Daylight rooftops, still blue water, and warm-lit night frames tracing a quiet story of closeness.',
+      shortDescription:
+        'A romantic music video moving from bright rooftop pool daylight into crimson-toned evening scenes, paired with three garden and skyline editorial portraits.',
+      description:
+        'O Sajan unfolds across two contrasting light worlds — open-air daylight above the city skyline beside still pool water, shifting into warm lantern-lit night frames, intimate cafe moments, and crimson-accented solo portraits. Vocal performance, movement, and lyric-driven pacing carry the narrative from quiet tension to evening celebration, accompanied by three companion editorial portraits framed against lush rooftop greenery and open sky.',
+      cover: {
+        src: 'assets/portfolio/o-sajan/cover/cover-card.webp',
+        srcset: 'assets/portfolio/o-sajan/thumbnails/cover-sm.webp 640w, assets/portfolio/o-sajan/cover/cover-card.webp 1200w',
+        sizes: '(max-width: 768px) 100vw, 46vw',
+        width: 1200,
+        height: 800,
+        contain: true,
+        alt: 'Two leads posed on a stone rooftop bench against dense green garden foliage and open blue sky for O Sajan'
+      },
+      heroImage: {
+        src: 'assets/portfolio/o-sajan/cover/cover-hero.webp',
+        position: 'center center',
+        contain: true,
+        alt: 'Editorial rooftop garden portrait duo from O Sajan set against bright greenery and blue sky'
+      },
+      video: {
+        src: 'assets/portfolio/o-sajan/film/o-sajan.mp4',
+        poster: 'assets/portfolio/o-sajan/film/poster.webp',
+        duration: '3:15',
+        preview: false,
+        localOnly: true,
+        label: 'O Sajan — Official Music Video (1920×1080)',
+        aspect: '16 / 9'
+      },
+      productionDetails: [
+        { label: 'Format', value: 'Music Video (3:15) + 3 Portraits' },
+        { label: 'Film Spec', value: '1920×1080 · 195.2s MP4 (25 fps)' },
+        { label: 'Photography', value: '3 Rooftop & Garden Portraits (WebP)' },
+        { label: 'BTS Media', value: 'None Supplied (Section Hidden)' }
+      ],
+      credits: [
+        { role: 'Singer', name: 'Afrin Aura' },
+        { role: 'Lyrics / Composer / Mix', name: 'Abhishek Saha' },
+        { role: 'Rap', name: 'Yash' },
+        { role: 'Directed By', name: 'Amit Chakraborty' },
+        { role: 'Executive Producer', name: 'Bipasha Saha' },
+        { role: 'Cinematography & Color', name: 'Rishi Dhar' },
+        { role: 'Editing', name: 'Avirup Biswas' },
+        { role: 'Makeup', name: 'Ratna Das' }
+      ],
+      sections: [
+        {
+          id: 'film',
+          label: 'The Film',
+          type: 'video'
+        },
+        {
+          id: 'stills',
+          label: 'Photography',
+          type: 'gallery',
+          items: [
+            {
+              src: 'assets/portfolio/o-sajan/photography/o-sajan-01.webp',
+              thumb: 'assets/portfolio/o-sajan/thumbnails/o-sajan-01-sm.webp',
+              caption: 'Rooftop garden duo framed on stone seating against bamboo greenery',
+              alt: 'Editorial duo seated on a grey stone garden bench beneath blue sky'
+            },
+            {
+              src: 'assets/portfolio/o-sajan/photography/o-sajan-02.webp',
+              thumb: 'assets/portfolio/o-sajan/thumbnails/o-sajan-02-sm.webp',
+              portrait: true,
+              position: 'center 62%',
+              caption: 'Full-length daylight terrace fashion portrait',
+              alt: 'Vertical garden terrace portrait showing both leads beneath open blue sky'
+            },
+            {
+              src: 'assets/portfolio/o-sajan/photography/o-sajan-03.webp',
+              thumb: 'assets/portfolio/o-sajan/thumbnails/o-sajan-03-sm.webp',
+              portrait: true,
+              position: 'center 78%',
+              caption: 'Close rooftop gaze above the blurred city horizon',
+              alt: 'Close romantic profile portrait of both leads with soft city skyline behind'
+            }
+          ]
+        }
+      ],
+      assetNote: 'Credits verified directly from the end-credit cards in O Sajan Final.mp4 (originally released under our legacy banner, Montage Studios Production). Local web film is kept outside Git — host externally before production deploy. Confirm release year and shoot location before publishing.',
+      relatedIds: ['duet-saree', 'moyna', 'sonar-bangla']
     }
   ];
 
