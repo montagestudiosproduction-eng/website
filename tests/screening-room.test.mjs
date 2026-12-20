@@ -182,6 +182,26 @@ test('screening-room controllers support all 3 Duet Saree actions, graceful sing
   assert.ok(css.includes('.sr-landing-inline-player video') && css.slice(css.indexOf('.sr-landing-inline-player video')).includes('object-fit: contain'), 'Inline landing player must use object-fit: contain');
 
   const gitignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
-  assert.ok(gitignore.includes('assets/portfolio/*/film/*.mp4'), 'Large local MP4s must be gitignored');
+  assert.ok(gitignore.includes('assets/portfolio/*/film/*.mov'), 'Raw .mov masters must stay gitignored');
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/portfolio/README.md')), 'Reusable project template guide missing');
+
+  // Verify every active portfolio MP4 exists locally and is strictly < 45 MB for GitHub Pages
+  const catalog = loadCatalog();
+  const maxBytes = 45 * 1024 * 1024;
+  const activeVideos = [
+    'assets/portfolio/showreel/film/web-bg-sr-1080p.mp4',
+    'assets/portfolio/showreel/film/web-bg-sr-720p.mp4'
+  ];
+  for (const p of catalog.PROJECTS) {
+    if (p.video && p.video.src) activeVideos.push(p.video.src);
+    for (const ev of p.extraVideos || []) {
+      if (ev.src) activeVideos.push(ev.src);
+    }
+  }
+  for (const rel of activeVideos) {
+    const abs = path.join(ROOT, rel);
+    assert.ok(fs.existsSync(abs), `Missing production MP4: ${rel}`);
+    const sz = fs.statSync(abs).size;
+    assert.ok(sz < maxBytes, `MP4 exceeds 45 MB limit (${(sz / (1024 * 1024)).toFixed(2)} MB): ${rel}`);
+  }
 });

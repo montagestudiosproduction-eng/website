@@ -11,6 +11,5 @@ tailwindcss.exe
 .env
 .env.*
 supabase/.temp/
-# Large local portfolio master videos (host externally before production deploy)
-assets/portfolio/*/film/*.mp4
+# Keep raw .mov masters outside Git; compressed <45 MB web MP4s are deployed via GitHub Pages
 assets/portfolio/*/film/*.mov
