@@ -25,10 +25,9 @@
 
   function initHeroVideo() {
     var video = document.getElementById('sr-hero-video');
-    var toggle = document.getElementById('sr-hero-toggle');
     if (!video) return;
 
-    // Guarantee muted background playback (never autoplay with sound)
+    // Guarantee uninterrupted muted looping inline playback (never autoplay with sound)
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
@@ -59,55 +58,17 @@
       video.addEventListener('canplay', markReady, { once: true });
     }
 
-    function updateToggle(isPaused) {
-      if (!toggle) return;
-      var icon = toggle.querySelector('.sr-hero-toggle-icon');
-      var label = toggle.querySelector('.sr-hero-toggle-label');
-      toggle.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
-      toggle.setAttribute('aria-label', isPaused ? 'Play background showreel' : 'Pause background showreel');
-      if (icon) icon.textContent = isPaused ? '▶' : '❚❚';
-      if (label) label.textContent = isPaused ? 'Play Reel' : 'Pause Reel';
-    }
-
     if (prefersReducedMotion) {
       try { video.pause(); } catch (_) {}
-      updateToggle(true);
-    } else {
-      var playPromise = null;
-      try {
-        playPromise = video.play();
-      } catch (_) {}
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise.then(function () {
-          markReady();
-          updateToggle(false);
-        }).catch(function () {
-          // Graceful fallback to poster image if browser blocks autoplay
-          updateToggle(true);
-        });
-      }
+      return;
     }
 
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        if (video.paused) {
-          video.muted = true;
-          var p = video.play();
-          if (p && typeof p.then === 'function') {
-            p.then(function () {
-              markReady();
-              updateToggle(false);
-            }).catch(function () {});
-          } else {
-            markReady();
-            updateToggle(false);
-          }
-        } else {
-          video.pause();
-          updateToggle(true);
-        }
-      });
-    }
+    try {
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(markReady).catch(function () {});
+      }
+    } catch (_) {}
   }
 
   function initLanding() {
