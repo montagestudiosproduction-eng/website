@@ -52,7 +52,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="cursor.css">
 <link rel="stylesheet" href="responsive.css">
@@ -67,10 +67,10 @@
 
 <body class="sr-page">
 
-<a href="#screening-catalog" class="sr-skip-link">Skip to selected work</a>
+<a href="#screening-catalog" class="sr-skip-link">Skip to Screening Room archive</a>
 <div class="custom-cursor"></div>
 
-<!-- SHARED NAVBAR (DARK EDITORIAL VARIANT) -->
+<!-- SHARED FROSTED WHITE NAVBAR -->
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
@@ -96,70 +96,74 @@
 
 <main>
 
-    <!-- CINEMATIC HERO -->
-    <section class="sr-hero" aria-label="Screening Room introduction">
-        <div class="sr-hero-media">
-            <video autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="yash/yash_60.webp" aria-hidden="true">
-                <source src="bg.mp4" type="video/mp4">
-            </video>
-        </div>
-        <div class="sr-hero-scrim" aria-hidden="true"></div>
-
-        <div class="sr-hero-index-bar" aria-hidden="true">
-            <span class="sr-hero-index-dot"></span>
-            <span>RED SWITCH · Curated Portfolio Publication</span>
-        </div>
-
-        <div class="sr-container sr-hero-inner">
-            <div>
-                <span class="sr-eyebrow">RED SWITCH · Index</span>
-                <h1 class="sr-hero-title">
-                    Screening
-                    <em>Room</em>
-                </h1>
+    <!-- INTERACTIVE SPOTLIGHT HERO (Bottom-Left Mockup Layout)
+         Updates immediately & highlights the clicked item below -->
+    <section class="sr-spotlight" id="sr-spotlight" aria-label="Selected project spotlight">
+        <div class="sr-spotlight-inner">
+            <div class="sr-spotlight-copy" id="sr-spotlight-copy">
+                <!-- Populated dynamically by assets/js/screening-room.js -->
             </div>
-
-            <div class="sr-hero-meta">
-                <p class="sr-hero-copy">
-                    A quiet viewing room for moving image, editorial photography, visual studies, and life on the studio floor. Select any plate to open its introduction or step inside the full presentation.
-                </p>
-                <div class="sr-hero-actions">
-                    <a href="#screening-catalog" class="sr-btn sr-btn-primary">
-                        Browse Selected Work <span aria-hidden="true">↓</span>
-                    </a>
-                    <a href="project.html?id=yash-visual-film" class="sr-btn sr-btn-ghost">
-                        Open Lead Feature
-                    </a>
+            <div class="sr-spotlight-visual" id="sr-spotlight-visual">
+                <!-- Populated dynamically by assets/js/screening-room.js -->
+            </div>
+        </div>
+        <div class="sr-spotlight-player" id="sr-spotlight-player" hidden>
+            <div class="sr-container sr-spotlight-player-inner">
+                <div class="sr-spotlight-player-head">
+                    <span id="sr-spotlight-player-label">Now Playing</span>
+                    <button type="button" class="sr-player-close" id="sr-spotlight-player-close" aria-label="Close video player">Close ✕</button>
                 </div>
+                <video id="sr-spotlight-video" controls playsinline preload="metadata"></video>
             </div>
         </div>
     </section>
 
-    <!-- CATEGORY FILTER BAR -->
-    <section class="sr-controls" aria-label="Filter Screening Room catalog">
-        <div class="sr-container sr-controls-inner">
-            <div class="sr-filter-row" id="sr-filter-row" role="group" aria-label="Project categories">
-                <!-- Populated by assets/js/screening-room.js -->
-            </div>
-            <div class="sr-results-meta" id="sr-results-meta" aria-live="polite">
-                Loading catalog…
-            </div>
-        </div>
-    </section>
-
-    <!-- EDITORIAL MIXED-MEDIA PORTFOLIO GRID -->
-    <section class="sr-collection" id="screening-catalog" aria-labelledby="sr-catalog-heading">
+    <!-- SCREENING ROOM ARCHIVE (Top-Right Mockup Layout on #FFFFFF) -->
+    <section class="sr-archive" id="screening-catalog" aria-labelledby="sr-archive-heading">
         <div class="sr-container">
-            <div class="sr-section-head">
-                <div>
-                    <span class="sr-eyebrow">Curated Archive</span>
-                    <h2 id="sr-catalog-heading" style="margin-top:12px;">Selected Plates &amp; Motion</h2>
+
+            <!-- Editorial Header: THE SCREENING ROOM / description -->
+            <div class="sr-archive-head">
+                <div class="sr-archive-title-block">
+                    <span class="sr-archive-kicker">The</span>
+                    <h1 id="sr-archive-heading" class="sr-archive-title">Screening Room</h1>
                 </div>
-                <p>
-                    Films, visual studies, portraiture, and set documentation arranged in one continuous sequence — without separating photography from motion.
+                <span class="sr-slash-divider" aria-hidden="true">/</span>
+                <p class="sr-archive-desc">
+                    A curated collection of films, photographs and visual stories from our studio. Click any plate to highlight it and preview its story above.
                 </p>
             </div>
 
+            <!-- Minimal Slash-Separated Filter Bar + GRID / LIST Toggle -->
+            <div class="sr-toolbar" role="region" aria-label="Filter and view options">
+                <div class="sr-slash-filters" id="sr-filter-row" role="group" aria-label="Project categories">
+                    <!-- Populated by assets/js/screening-room.js -->
+                </div>
+                <div class="sr-toolbar-right">
+                    <span class="sr-results-meta" id="sr-results-meta" aria-live="polite">Loading…</span>
+                    <div class="sr-view-toggle" role="group" aria-label="Layout view">
+                        <button type="button" class="sr-view-btn active" data-view="grid" aria-pressed="true">
+                            <span>Grid</span>
+                            <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">
+                                <rect x="0" y="0" width="6" height="6"></rect>
+                                <rect x="8" y="0" width="6" height="6"></rect>
+                                <rect x="0" y="8" width="6" height="6"></rect>
+                                <rect x="8" y="8" width="6" height="6"></rect>
+                            </svg>
+                        </button>
+                        <button type="button" class="sr-view-btn" data-view="list" aria-pressed="false">
+                            <span>List</span>
+                            <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">
+                                <rect x="0" y="1" width="14" height="2"></rect>
+                                <rect x="0" y="6" width="14" height="2"></rect>
+                                <rect x="0" y="11" width="14" height="2"></rect>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asymmetrical Mixed-Media Grid / List Index -->
             <div class="sr-grid" id="sr-project-grid">
                 <div class="sr-state-panel" role="status">
                     <h3>Preparing Screening Room…</h3>
@@ -169,15 +173,16 @@
 
             <noscript>
                 <div class="sr-state-panel" style="margin-top:24px;">
-                    <h3>JavaScript Required for Interactive Filtering</h3>
-                    <p>Explore the full visual archive directly via the links below.</p>
+                    <h3>JavaScript Required</h3>
+                    <p>Enable JavaScript for interactive filtering and spotlight previews, or open the visual gallery directly.</p>
                     <a href="visual-gallery.html" class="sr-btn sr-btn-primary">Open Visual Gallery</a>
                 </div>
             </noscript>
+
         </div>
     </section>
 
-    <!-- COMPANION ARCHIVE LINKS -->
+    <!-- LIGHT NEUTRAL COMPANION BAND (#FAF6F3) -->
     <section class="sr-companion" aria-label="Further exploration">
         <div class="sr-container sr-companion-grid">
             <a href="visual-gallery.html" class="sr-companion-card">
@@ -191,7 +196,7 @@
             <a href="contact.html" class="sr-companion-card">
                 <div>
                     <span class="sr-eyebrow">Production Enquiries</span>
-                    <h3>Start a Project</h3>
+                    <h3>Let’s Create</h3>
                     <p>Share a treatment, brief, or shooting window with the RED SWITCH production desk.</p>
                 </div>
                 <span class="sr-companion-arrow" aria-hidden="true">↗</span>
@@ -201,14 +206,7 @@
 
 </main>
 
-<!-- PROJECT INTRODUCTION MODAL / EDITORIAL SHEET -->
-<div class="sr-intro-modal" id="sr-intro-modal" role="dialog" aria-modal="true" aria-labelledby="sr-intro-title" aria-hidden="true">
-    <div class="sr-intro-sheet" id="sr-intro-sheet" tabindex="-1">
-        <!-- Populated dynamically by assets/js/screening-room.js -->
-    </div>
-</div>
-
-<!-- DARK EDITORIAL FOOTER -->
+<!-- SEAMLESS WHITE FOOTER -->
 <footer class="footer">
     <div class="sr-container footer-content">
         <div class="footer-brand">

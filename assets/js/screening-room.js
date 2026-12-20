@@ -1,8 +1,12 @@
 /* =========================================================
-   RED SWITCH — SCREENING ROOM LANDING & INTRO CONTROLLER
-   Powers work.html: mixed-media editorial grid, instant
-   filtering, muted hover previews, and Project Introduction
-   modal/sheet with Watch Film + Explore Full Project flow.
+   RED SWITCH — SCREENING ROOM INTERACTIVE CONTROLLER
+   Powers work.html (matched to the approved 4-panel mockup):
+     · Interactive Split Spotlight Hero (image + write-up)
+     · Click ANY tile/row -> highlights it in #DC0915 and
+       updates the Spotlight Hero immediately!
+     · Slash-separated category filters (active highlighted)
+     · Functional GRID / LIST toggle (active highlighted)
+     · Inline Watch Film player + link to full project.html
    ========================================================= */
 
 (function () {
@@ -23,395 +27,363 @@
       .replace(/'/g, '&#39;');
   }
 
-  function mediaBadgeLabel(project) {
-    if (project.contentMode === 'video-only') return 'Film Study';
-    if (project.contentMode === 'mixed-media') return 'Film + Stills';
-    var count = 0;
-    (project.sections || []).forEach(function (s) {
-      if (s.type === 'gallery' && Array.isArray(s.items)) count += s.items.length;
-    });
-    return count > 1 ? count + ' Stills' : 'Still Plate';
-  }
-
   function initScreeningRoom() {
+    var spotlightEl = document.getElementById('sr-spotlight');
+    var spotCopy = document.getElementById('sr-spotlight-copy');
+    var spotVisual = document.getElementById('sr-spotlight-visual');
+    var playerWrap = document.getElementById('sr-spotlight-player');
+    var playerLabel = document.getElementById('sr-spotlight-player-label');
+    var playerVideo = document.getElementById('sr-spotlight-video');
+    var playerClose = document.getElementById('sr-spotlight-player-close');
+
     var filterRow = document.getElementById('sr-filter-row');
     var grid = document.getElementById('sr-project-grid');
     var countEl = document.getElementById('sr-results-meta');
-    var modal = document.getElementById('sr-intro-modal');
-    var sheet = document.getElementById('sr-intro-sheet');
+    var viewBtns = Array.prototype.slice.call(document.querySelectorAll('.sr-view-btn'));
 
-    if (!grid || !filterRow) return;
+    if (!grid || !filterRow || !spotCopy || !spotVisual) return;
 
     var activeFilter = 'all';
-    var activeProjectId = null;
-    var lastTriggerEl = null;
+    var activeView = 'grid';
+    var selectedId = data.PROJECTS[0].id;
 
-    // Resolve optional ?filter=<id>
+    // Resolve optional ?filter= and #<slug>
     try {
       var params = new URLSearchParams(window.location.search);
       var qFilter = params.get('filter');
       if (qFilter && data.CATEGORIES.some(function (c) { return c.id === qFilter; })) {
         activeFilter = qFilter;
       }
+      var hashId = (window.location.hash || '').replace(/^#/, '');
+      if (hashId && data.getProjectById(hashId)) {
+        selectedId = hashId;
+      }
     } catch (_) {}
 
-    function renderFilters() {
-      var html = data.CATEGORIES.map(function (cat) {
-        var count = data.filterProjects(cat.id).length;
-        if (cat.id !== 'all' && count === 0) return '';
-        var isActive = cat.id === activeFilter;
-        return (
-          '<button type="button" class="sr-filter-btn' + (isActive ? ' active' : '') + '"' +
-          ' data-filter="' + escapeHtml(cat.id) + '"' +
-          ' aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
-          '<span>' + escapeHtml(cat.label) + '</span>' +
-          '<span class="sr-filter-count">' + String(count).padStart(2, '0') + '</span>' +
-          '</button>'
-        );
-      }).join('');
-      filterRow.innerHTML = html;
-
-      filterRow.querySelectorAll('.sr-filter-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var next = btn.getAttribute('data-filter') || 'all';
-          if (next === activeFilter) return;
-          activeFilter = next;
-          updateFilterButtons();
-          renderGrid();
-          syncFilterQuery();
-        });
-      });
+    function stopSpotlightVideo() {
+      if (playerVideo) {
+        try { playerVideo.pause(); } catch (_) {}
+      }
+      if (playerWrap) playerWrap.hidden = true;
     }
 
-    function updateFilterButtons() {
-      filterRow.querySelectorAll('.sr-filter-btn').forEach(function (btn) {
-        var isMatch = btn.getAttribute('data-filter') === activeFilter;
-        btn.classList.toggle('active', isMatch);
-        btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-      });
-    }
-
-    function syncFilterQuery() {
+    function playSpotlightVideo(project) {
+      if (!project || !project.video || !project.video.src || !playerWrap || !playerVideo) return;
+      if (playerLabel) playerLabel.textContent = project.title + ' — ' + (project.video.label || 'Film');
+      playerVideo.poster = project.video.poster || project.heroImage.src;
+      playerVideo.src = project.video.src;
+      playerWrap.hidden = false;
+      playerWrap.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
       try {
-        var url = new URL(window.location.href);
-        if (activeFilter === 'all') {
-          url.searchParams.delete('filter');
-        } else {
-          url.searchParams.set('filter', activeFilter);
-        }
-        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+        var p = playerVideo.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
       } catch (_) {}
     }
 
-    function renderCard(project, idx) {
-      var isPhoto = project.contentMode === 'photography-only';
-      var badge = mediaBadgeLabel(project);
-      var yearHtml = project.year
-        ? '<span class="sr-card-year">' + escapeHtml(project.year) + '</span>'
-        : '';
-      var previewHtml = (project.video && project.video.preview && !prefersReducedMotion)
-        ? '<video class="sr-card-preview-video" muted loop playsinline preload="none" poster="' +
-            escapeHtml(project.video.poster || project.cover.src) + '" data-src="' +
-            escapeHtml(project.video.src) + '" aria-hidden="true"></video>'
-        : '';
-      var eager = idx < 2;
-
-      return (
-        '<button type="button" class="sr-card ' + escapeHtml(project.layoutSpan || 'span-third') + '"' +
-        ' data-project-id="' + escapeHtml(project.id) + '"' +
-        ' style="animation-delay:' + Math.min(idx * 55, 360) + 'ms"' +
-        ' aria-label="Open ' + escapeHtml(project.title) + ' — ' + escapeHtml(project.categoryLabel) + '">' +
-          '<div class="sr-card-media">' +
-            '<img src="' + escapeHtml(project.cover.src) + '"' +
-              (project.cover.scopeCrop ? ' class="sr-scope-crop"' : '') +
-              (project.cover.srcset ? ' srcset="' + escapeHtml(project.cover.srcset) + '"' : '') +
-              (project.cover.sizes ? ' sizes="' + escapeHtml(project.cover.sizes) + '"' : '') +
-              ' width="' + escapeHtml(project.cover.width || 1200) + '"' +
-              ' height="' + escapeHtml(project.cover.height || 800) + '"' +
-              ' loading="' + (eager ? 'eager' : 'lazy') + '"' +
-              ' decoding="async"' +
-              ' alt="' + escapeHtml(project.cover.alt || project.title) + '">' +
-            previewHtml +
-            '<div class="sr-card-media-shade" aria-hidden="true"></div>' +
-            '<div class="sr-card-badges">' +
-              '<span class="sr-index-tag">' + escapeHtml(project.indexLabel) + '</span>' +
-              '<span class="sr-media-chip' + (isPhoto ? ' is-photo' : '') + '">' + escapeHtml(badge) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="sr-card-body">' +
-            '<div class="sr-card-meta-row">' +
-              '<span>' + escapeHtml(project.categoryLabel) + '</span>' +
-              yearHtml +
-            '</div>' +
-            '<h3 class="sr-card-title">' + escapeHtml(project.title) + '</h3>' +
-            '<p class="sr-card-desc">' + escapeHtml(project.shortDescription) + '</p>' +
-            '<div class="sr-card-foot">' +
-              '<span class="sr-card-class">' + escapeHtml(project.classification) + '</span>' +
-              '<span class="sr-card-action">Inspect <span aria-hidden="true">→</span></span>' +
-            '</div>' +
-          '</div>' +
-        '</button>'
-      );
+    if (playerClose) {
+      playerClose.addEventListener('click', stopSpotlightVideo);
     }
 
-    function bindCardInteractions() {
-      grid.querySelectorAll('.sr-card').forEach(function (card) {
-        var id = card.getAttribute('data-project-id');
-        card.addEventListener('click', function () {
-          lastTriggerEl = card;
-          openIntro(id);
-        });
+    function renderSpotlight(project, shouldScroll) {
+      if (!project) return;
+      selectedId = project.id;
+      stopSpotlightVideo();
 
-        var previewVideo = card.querySelector('.sr-card-preview-video');
-        if (previewVideo && !prefersReducedMotion) {
-          var startPreview = function () {
-            if (!previewVideo.getAttribute('src')) {
-              previewVideo.setAttribute('src', previewVideo.getAttribute('data-src'));
-            }
-            var playPromise = previewVideo.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-              playPromise.then(function () {
-                card.classList.add('is-previewing');
-              }).catch(function () {});
-            } else {
-              card.classList.add('is-previewing');
-            }
-          };
-          var stopPreview = function () {
-            card.classList.remove('is-previewing');
-            try { previewVideo.pause(); } catch (_) {}
-          };
-          card.addEventListener('mouseenter', startPreview);
-          card.addEventListener('mouseleave', stopPreview);
-          card.addEventListener('focus', startPreview);
-          card.addEventListener('blur', stopPreview);
-        }
-      });
-    }
-
-    function renderGrid() {
-      var list = data.filterProjects(activeFilter);
-      grid.classList.toggle('is-filtered', activeFilter !== 'all');
-
-      if (countEl) {
-        var total = data.PROJECTS.length;
-        countEl.textContent = activeFilter === 'all'
-          ? 'Showing ' + total + ' curated entries'
-          : 'Showing ' + list.length + ' of ' + total + ' entries';
-      }
-
-      if (list.length === 0) {
-        grid.innerHTML = (
-          '<div class="sr-state-panel" role="status">' +
-            '<h3>No projects in this selection</h3>' +
-            '<p>Try another category or reset to view the full Screening Room catalog.</p>' +
-            '<button type="button" class="sr-btn sr-btn-ghost" id="sr-reset-filter">View All Entries</button>' +
-          '</div>'
-        );
-        var resetBtn = document.getElementById('sr-reset-filter');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', function () {
-            activeFilter = 'all';
-            updateFilterButtons();
-            renderGrid();
-            syncFilterQuery();
-          });
-        }
-        return;
-      }
-
-      grid.innerHTML = list.map(renderCard).join('');
-      bindCardInteractions();
-    }
-
-    /* ----- Project Introduction Modal / Sheet ----- */
-    function renderIntroContent(project) {
-      if (!sheet) return;
-      var adj = data.getAdjacentProjects(project.id);
       var hasVideo = !!(project.video && project.video.src);
-      var yearRow = project.year
-        ? '<div class="sr-detail-item"><span class="sr-detail-label">Year</span><span class="sr-detail-value">' + escapeHtml(project.year) + '</span></div>'
-        : '';
+      var metaParts = [project.categoryLabel];
+      if (project.year) metaParts.push(String(project.year));
 
-      var detailsHtml = (project.productionDetails || []).map(function (d) {
-        return (
-          '<div class="sr-detail-item">' +
-            '<span class="sr-detail-label">' + escapeHtml(d.label) + '</span>' +
-            '<span class="sr-detail-value">' + escapeHtml(d.value) + '</span>' +
-          '</div>'
-        );
-      }).join('');
+      var credits = (project.credits || []).concat(
+        (project.productionDetails || []).slice(0, 2).map(function (d) {
+          return { role: d.label, name: d.value };
+        })
+      ).slice(0, 4);
 
-      var creditsHtml = (project.credits || []).map(function (c) {
+      var creditsHtml = credits.map(function (c) {
         return (
-          '<div class="sr-detail-item">' +
-            '<span class="sr-detail-label">' + escapeHtml(c.role) + '</span>' +
-            '<span class="sr-detail-value">' + escapeHtml(c.name) + '</span>' +
+          '<div class="sr-credit-row">' +
+            '<span class="sr-credit-role">' + escapeHtml(c.role) + '</span>' +
+            '<span class="sr-credit-name">' + escapeHtml(c.name) + '</span>' +
           '</div>'
         );
       }).join('');
 
       var watchBtn = hasVideo
-        ? '<button type="button" class="sr-btn sr-btn-primary" id="sr-intro-watch">' +
-            '<span aria-hidden="true">▶</span> Watch Film' +
-          '</button>'
+        ? '<button type="button" class="sr-btn sr-btn-red" id="sr-spot-watch"><span aria-hidden="true">▶</span> Watch Film</button>'
         : '';
 
-      var assetNotice = project.assetNote
-        ? '<p class="sr-intro-note"><strong>Archive Note:</strong> ' + escapeHtml(project.assetNote) + '</p>'
-        : '';
+      var exploreBtn =
+        '<a href="project.html?id=' + encodeURIComponent(project.id) + '" class="sr-btn ' + (hasVideo ? 'sr-btn-link-light' : 'sr-btn-red') + '">' +
+          'Explore Project <span aria-hidden="true">→</span>' +
+        '</a>';
 
-      var inlinePlayerHtml = hasVideo
-        ? '<div class="sr-inline-player-wrap" id="sr-inline-player-wrap">' +
-            '<video id="sr-inline-video" controls playsinline preload="metadata"' +
-              ' poster="' + escapeHtml(project.video.poster || project.heroImage.src) + '">' +
-              '<source src="' + escapeHtml(project.video.src) + '" type="video/mp4">' +
-              'Your browser does not support embedded video playback.' +
-            '</video>' +
-          '</div>'
-        : '';
+      var visualCls = project.heroImage.scopeCrop ? ' class="sr-scope-crop"' : '';
+      var visualPos = project.heroImage.position ? ' style="object-position:' + escapeHtml(project.heroImage.position) + '"' : '';
 
-      sheet.innerHTML = (
-        '<div class="sr-intro-topbar">' +
-          '<div class="sr-intro-crumbs">Screening Room / <strong>' + escapeHtml(project.indexLabel) + ' · ' + escapeHtml(project.title) + '</strong></div>' +
-          '<button type="button" class="sr-icon-btn" id="sr-intro-close" aria-label="Close project introduction">' +
-            'Close <span aria-hidden="true">✕</span>' +
-          '</button>' +
-        '</div>' +
-        '<div class="sr-intro-hero">' +
-          '<img src="' + escapeHtml(project.heroImage.src) + '"' +
-            (project.heroImage.scopeCrop ? ' class="sr-scope-crop"' : '') +
-            (project.heroImage.position ? ' style="object-position:' + escapeHtml(project.heroImage.position) + '"' : '') +
+      spotCopy.classList.add('is-updating');
+      spotVisual.classList.add('is-updating');
+
+      setTimeout(function () {
+        spotCopy.innerHTML = (
+          '<a href="#screening-catalog" class="sr-back-link"><span aria-hidden="true">↓</span> Browse Archive</a>' +
+          '<div class="sr-spotlight-meta">' +
+            '<span>' + escapeHtml(project.indexLabel) + '</span>' +
+            '<span class="sr-slash-accent" aria-hidden="true">/</span>' +
+            '<span>' + escapeHtml(metaParts.join(' · ')) + '</span>' +
+          '</div>' +
+          '<h2 class="sr-spotlight-title" id="sr-spotlight-title">' + escapeHtml(project.title) + '</h2>' +
+          '<p class="sr-spotlight-desc">' + escapeHtml(project.shortDescription) + '</p>' +
+          '<div class="sr-spotlight-credits" aria-label="Verified details and credits">' + creditsHtml + '</div>' +
+          '<div class="sr-spotlight-actions">' + watchBtn + exploreBtn + '</div>'
+        );
+
+        spotVisual.innerHTML = (
+          '<img src="' + escapeHtml(project.heroImage.src) + '"' + visualCls + visualPos +
             ' alt="' + escapeHtml(project.heroImage.alt || project.title) + '">' +
-          '<div class="sr-intro-hero-scrim" aria-hidden="true"></div>' +
-          '<div class="sr-intro-hero-copy">' +
-            '<span class="sr-eyebrow">' + escapeHtml(project.categoryLabel) + '</span>' +
-            '<h2 id="sr-intro-title">' + escapeHtml(project.title) + '</h2>' +
-          '</div>' +
-        '</div>' +
-        '<div class="sr-intro-body">' +
-          '<div>' +
-            '<p class="sr-intro-desc">' + escapeHtml(project.description) + '</p>' +
-            assetNotice +
-            '<div class="sr-intro-actions">' +
-              watchBtn +
-              '<a href="project.html?id=' + encodeURIComponent(project.id) + '" class="sr-btn ' + (hasVideo ? 'sr-btn-crimson' : 'sr-btn-primary') + '">' +
-                'Explore Project <span aria-hidden="true">→</span>' +
-              '</a>' +
-            '</div>' +
-          '</div>' +
-          '<aside class="sr-detail-list" aria-label="Production details and verified credits">' +
-            yearRow +
-            detailsHtml +
-            creditsHtml +
-          '</aside>' +
-        '</div>' +
-        inlinePlayerHtml +
-        '<div class="sr-intro-footer-nav">' +
-          '<button type="button" class="sr-icon-btn" data-jump-project="' + escapeHtml(adj.prev.id) + '">' +
-            '<span aria-hidden="true">←</span> ' + escapeHtml(adj.prev.title) +
-          '</button>' +
-          '<button type="button" class="sr-icon-btn" data-jump-project="' + escapeHtml(adj.next.id) + '">' +
-            escapeHtml(adj.next.title) + ' <span aria-hidden="true">→</span>' +
-          '</button>' +
-        '</div>'
-      );
+          '<span class="sr-spotlight-tag">' + escapeHtml(project.classification) + '</span>'
+        );
 
-      sheet.scrollTop = 0;
+        var watchTrigger = document.getElementById('sr-spot-watch');
+        if (watchTrigger) {
+          watchTrigger.addEventListener('click', function () {
+            playSpotlightVideo(project);
+          });
+        }
 
-      var closeBtn = document.getElementById('sr-intro-close');
-      if (closeBtn) closeBtn.addEventListener('click', closeIntro);
+        spotCopy.classList.remove('is-updating');
+        spotVisual.classList.remove('is-updating');
+      }, 90);
 
-      var watchTrigger = document.getElementById('sr-intro-watch');
-      var playerWrap = document.getElementById('sr-inline-player-wrap');
-      var inlineVideo = document.getElementById('sr-inline-video');
-      if (watchTrigger && playerWrap && inlineVideo) {
-        watchTrigger.addEventListener('click', function () {
-          playerWrap.classList.add('is-active');
-          playerWrap.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      syncSelectionHighlight();
+
+      try {
+        var url = new URL(window.location.href);
+        window.history.replaceState({}, '', url.pathname + url.search + '#' + project.id);
+      } catch (_) {}
+
+      if (shouldScroll && spotlightEl) {
+        var rect = spotlightEl.getBoundingClientRect();
+        if (rect.top < -80 || rect.bottom < 160) {
+          spotlightEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    }
+
+    function syncSelectionHighlight() {
+      grid.querySelectorAll('[data-project-id]').forEach(function (el) {
+        var isSel = el.getAttribute('data-project-id') === selectedId;
+        el.classList.toggle('is-selected', isSel);
+        el.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+      });
+    }
+
+    function renderFilters() {
+      var cats = data.CATEGORIES.filter(function (c) {
+        return c.id === 'all' || data.filterProjects(c.id).length > 0;
+      });
+      filterRow.innerHTML = cats.map(function (cat, i) {
+        var isActive = cat.id === activeFilter;
+        var sep = i > 0 ? '<span class="sr-slash-sep" aria-hidden="true">/</span>' : '';
+        var count = data.filterProjects(cat.id).length;
+        return (
+          sep +
+          '<button type="button" class="sr-filter-link' + (isActive ? ' active' : '') + '"' +
+            ' data-filter="' + escapeHtml(cat.id) + '"' +
+            ' aria-pressed="' + (isActive ? 'true' : 'false') + '">' +
+            '<span>' + escapeHtml(cat.label) + '</span>' +
+            '<span class="sr-filter-count">' + String(count).padStart(2, '0') + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
+      filterRow.querySelectorAll('.sr-filter-link').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var next = btn.getAttribute('data-filter') || 'all';
+          if (next === activeFilter) return;
+          activeFilter = next;
+          filterRow.querySelectorAll('.sr-filter-link').forEach(function (b) {
+            var match = b.getAttribute('data-filter') === activeFilter;
+            b.classList.toggle('active', match);
+            b.setAttribute('aria-pressed', match ? 'true' : 'false');
+          });
+          renderCollection();
           try {
-            var p = inlineVideo.play();
-            if (p && typeof p.catch === 'function') p.catch(function () {});
+            var url = new URL(window.location.href);
+            if (activeFilter === 'all') url.searchParams.delete('filter');
+            else url.searchParams.set('filter', activeFilter);
+            window.history.replaceState({}, '', url.pathname + url.search + url.hash);
           } catch (_) {}
         });
-      }
+      });
+    }
 
-      sheet.querySelectorAll('[data-jump-project]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          stopInlineVideo();
-          openIntro(btn.getAttribute('data-jump-project'));
+    viewBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var view = btn.getAttribute('data-view') || 'grid';
+        if (view === activeView) return;
+        activeView = view;
+        viewBtns.forEach(function (b) {
+          var match = b.getAttribute('data-view') === activeView;
+          b.classList.toggle('active', match);
+          b.setAttribute('aria-pressed', match ? 'true' : 'false');
         });
+        renderCollection();
       });
-
-      if (closeBtn) closeBtn.focus({ preventScroll: true });
-    }
-
-    function stopInlineVideo() {
-      var v = document.getElementById('sr-inline-video');
-      if (v) {
-        try { v.pause(); } catch (_) {}
-      }
-    }
-
-    function openIntro(id) {
-      var project = data.getProjectById(id);
-      if (!project || !modal) return;
-      activeProjectId = project.id;
-      renderIntroContent(project);
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      try {
-        window.history.replaceState({}, '', window.location.pathname + window.location.search + '#' + project.id);
-      } catch (_) {}
-    }
-
-    function closeIntro() {
-      if (!modal || !modal.classList.contains('is-open')) return;
-      stopInlineVideo();
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      activeProjectId = null;
-      try {
-        window.history.replaceState({}, '', window.location.pathname + window.location.search);
-      } catch (_) {}
-      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-        lastTriggerEl.focus({ preventScroll: true });
-      }
-    }
-
-    if (modal) {
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeIntro();
-      });
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if (!modal || !modal.classList.contains('is-open')) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeIntro();
-      } else if (e.key === 'ArrowRight' && activeProjectId) {
-        e.preventDefault();
-        stopInlineVideo();
-        openIntro(data.getAdjacentProjects(activeProjectId).next.id);
-      } else if (e.key === 'ArrowLeft' && activeProjectId) {
-        e.preventDefault();
-        stopInlineVideo();
-        openIntro(data.getAdjacentProjects(activeProjectId).prev.id);
-      }
     });
 
-    // Render UI
-    renderFilters();
-    renderGrid();
-
-    // Open deep-linked project intro if URL has #<slug>
-    var hashId = (window.location.hash || '').replace(/^#/, '');
-    if (hashId && data.getProjectById(hashId)) {
-      openIntro(hashId);
+    function tileSlotClass(idx, isFiltered) {
+      if (isFiltered) return 'slot-row';
+      if (idx === 0) return 'slot-tall';
+      if (idx <= 4) return 'slot-rect';
+      return 'slot-row';
     }
+
+    function renderGridTile(project, idx, isFiltered) {
+      var isSel = project.id === selectedId;
+      var hasVideo = !!(project.video && project.video.src);
+      var slot = tileSlotClass(idx, isFiltered);
+      var wideCls = project.cover.width > project.cover.height ? ' is-wide-frame' : '';
+      var scopeCls = project.cover.scopeCrop ? ' sr-scope-crop' : '';
+      var previewHtml = (hasVideo && project.video.preview && !prefersReducedMotion)
+        ? '<video class="sr-tile-preview" muted loop playsinline preload="none" poster="' +
+            escapeHtml(project.video.poster || project.cover.src) + '" data-src="' +
+            escapeHtml(project.video.src) + '" aria-hidden="true"></video>'
+        : '';
+
+      return (
+        '<div role="button" tabindex="0" class="sr-tile ' + slot + wideCls + (isSel ? ' is-selected' : '') + '"' +
+          ' data-project-id="' + escapeHtml(project.id) + '"' +
+          ' aria-pressed="' + (isSel ? 'true' : 'false') + '"' +
+          ' aria-label="Select and highlight ' + escapeHtml(project.title) + '"' +
+          ' style="animation-delay:' + Math.min(idx * 45, 280) + 'ms">' +
+          '<img src="' + escapeHtml(project.cover.src) + '" class="' + scopeCls.trim() + '"' +
+            (project.cover.srcset ? ' srcset="' + escapeHtml(project.cover.srcset) + '"' : '') +
+            ' loading="' + (idx < 5 ? 'eager' : 'lazy') + '" decoding="async"' +
+            ' alt="' + escapeHtml(project.cover.alt || project.title) + '">' +
+          previewHtml +
+          '<div class="sr-tile-scrim" aria-hidden="true"></div>' +
+          '<span class="sr-tile-selected-badge">Viewing</span>' +
+          '<a href="project.html?id=' + encodeURIComponent(project.id) + '" class="sr-tile-open-link" aria-label="Open full page for ' + escapeHtml(project.title) + '">Full Page ↗</a>' +
+          '<div class="sr-tile-overlay">' +
+            '<div>' +
+              '<h3 class="sr-tile-title">' + escapeHtml(project.title) + '</h3>' +
+              '<div class="sr-tile-cat">' + escapeHtml(project.categoryLabel) + (project.year ? ' · ' + escapeHtml(project.year) : '') + '</div>' +
+            '</div>' +
+            (hasVideo ? '<span class="sr-tile-play" aria-hidden="true">▶</span>' : '') +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function renderListRow(project) {
+      var isSel = project.id === selectedId;
+      var hasVideo = !!(project.video && project.video.src);
+      return (
+        '<button type="button" class="sr-list-row' + (isSel ? ' is-selected' : '') + '"' +
+          ' data-project-id="' + escapeHtml(project.id) + '"' +
+          ' aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+          '<div class="sr-list-thumb">' +
+            '<img src="' + escapeHtml(project.cover.src) + '"' +
+              (project.cover.scopeCrop ? ' class="sr-scope-crop"' : '') +
+              ' loading="lazy" alt="' + escapeHtml(project.cover.alt || project.title) + '">' +
+          '</div>' +
+          '<span class="sr-list-title">' + escapeHtml(project.title) + '</span>' +
+          '<span class="sr-list-cat">' + escapeHtml(project.categoryLabel) + (hasVideo ? ' · Film' : ' · Stills') + '</span>' +
+          '<span class="sr-list-action">' + (isSel ? 'Viewing ●' : 'Select →') + '</span>' +
+        '</button>'
+      );
+    }
+
+    function bindItemEvents() {
+      grid.querySelectorAll('[data-project-id]').forEach(function (el) {
+        var id = el.getAttribute('data-project-id');
+
+        var selectItem = function () {
+          var project = data.getProjectById(id);
+          if (!project) return;
+          renderSpotlight(project, true);
+          if (activeView === 'list') {
+            grid.querySelectorAll('.sr-list-action').forEach(function (a) {
+              var parent = a.closest('[data-project-id]');
+              a.textContent = parent && parent.getAttribute('data-project-id') === selectedId ? 'Viewing ●' : 'Select →';
+            });
+          }
+        };
+
+        el.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('.sr-tile-open-link')) return;
+          selectItem();
+        });
+
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target && e.target.closest && e.target.closest('.sr-tile-open-link')) return;
+            e.preventDefault();
+            selectItem();
+          }
+        });
+
+        var pv = el.querySelector('.sr-tile-preview');
+        if (pv && !prefersReducedMotion) {
+          el.addEventListener('mouseenter', function () {
+            if (!pv.getAttribute('src')) pv.setAttribute('src', pv.getAttribute('data-src'));
+            var p = pv.play();
+            if (p && typeof p.then === 'function') {
+              p.then(function () { el.classList.add('is-previewing'); }).catch(function () {});
+            } else {
+              el.classList.add('is-previewing');
+            }
+          });
+          el.addEventListener('mouseleave', function () {
+            el.classList.remove('is-previewing');
+            try { pv.pause(); } catch (_) {}
+          });
+        }
+      });
+    }
+
+    function renderCollection() {
+      var list = data.filterProjects(activeFilter);
+      var isFiltered = activeFilter !== 'all';
+
+      grid.classList.toggle('is-filtered', isFiltered && activeView === 'grid');
+      grid.classList.toggle('is-list', activeView === 'list');
+
+      if (countEl) {
+        countEl.textContent = isFiltered
+          ? list.length + ' of ' + data.PROJECTS.length
+          : data.PROJECTS.length + ' entries';
+      }
+
+      if (!list.length) {
+        grid.innerHTML = (
+          '<div class="sr-state-panel" role="status">' +
+            '<h3>No entries in this filter</h3>' +
+            '<p>Reset to browse the full Screening Room catalog.</p>' +
+            '<button type="button" class="sr-btn sr-btn-primary" id="sr-reset-filter">View All</button>' +
+          '</div>'
+        );
+        var rb = document.getElementById('sr-reset-filter');
+        if (rb) {
+          rb.addEventListener('click', function () {
+            activeFilter = 'all';
+            renderFilters();
+            renderCollection();
+          });
+        }
+        return;
+      }
+
+      grid.innerHTML = activeView === 'list'
+        ? list.map(renderListRow).join('')
+        : list.map(function (p, i) { return renderGridTile(p, i, isFiltered); }).join('');
+
+      bindItemEvents();
+    }
+
+    renderFilters();
+    renderCollection();
+    renderSpotlight(data.getProjectById(selectedId) || data.PROJECTS[0], false);
   }
 
   if (document.readyState === 'loading') {

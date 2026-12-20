@@ -1,10 +1,12 @@
 /* =========================================================
    RED SWITCH — INDIVIDUAL PROJECT PRESENTATION CONTROLLER
-   Powers project.html?id=<slug>.
-   Supports video-only, photography-only, and mixed-media
-   projects with responsive video player, editorial still
-   gallery, fullscreen keyboard/touch lightbox, sticky jump
-   navigation, related projects, and prev/next navigation.
+   Matched to Bottom-Left & Bottom-Right panels of the mockup:
+     · Split dark hero (write-up left, hero image fading right)
+     · 2-column #FFFFFF editorial body:
+         Left:  / THE FILM, / THE STILLS, / BEHIND THE SCENES
+         Right: italic pull-quote, red /, PROJECT DETAILS, SHARE
+     · Fullscreen #000000 keyboard/touch-swipe lightbox
+     · Related strip + Prev/Next project navigation
    ========================================================= */
 
 (function () {
@@ -32,14 +34,24 @@
     var params = new URLSearchParams(window.location.search);
     var requestedId = params.get('id');
     var project = requestedId ? data.getProjectById(requestedId) : data.PROJECTS[0];
-    var isNotFound = !project;
 
-    if (isNotFound) {
-      renderNotFound(root, requestedId);
+    if (!project) {
+      document.title = 'Project Not Found | RED SWITCH';
+      root.innerHTML = (
+        '<section class="sr-archive" style="padding-top:160px;">' +
+          '<div class="sr-container">' +
+            '<div class="sr-state-panel" role="alert">' +
+              '<span class="sr-eyebrow" style="margin-bottom:14px;">Screening Room</span>' +
+              '<h1>Project Not Found</h1>' +
+              '<p>No entry matched <code>' + escapeHtml(requestedId) + '</code>. Return to the Screening Room to browse all curated work.</p>' +
+              '<a href="work.html" class="sr-btn sr-btn-primary">Back to Screening Room</a>' +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
       return;
     }
 
-    // Update page title dynamically
     document.title = project.title + ' | Screening Room — RED SWITCH';
 
     var adj = data.getAdjacentProjects(project.id);
@@ -47,76 +59,54 @@
     var hasVideo = !!(project.video && project.video.src);
     var lightboxItems = [];
 
-    // Jump links
-    var jumpLinks = [
-      { id: 'overview', label: 'Overview' }
-    ];
-    (project.sections || []).forEach(function (sec) {
-      jumpLinks.push({ id: sec.id, label: sec.label });
-    });
-    if (related.length) {
-      jumpLinks.push({ id: 'related', label: 'Related' });
-    }
+    var metaParts = [project.categoryLabel];
+    if (project.year) metaParts.push(String(project.year));
 
-    var jumpHtml = jumpLinks.map(function (l, i) {
-      return '<a href="#' + escapeHtml(l.id) + '" class="sr-jump-link' + (i === 0 ? ' active' : '') + '">' + escapeHtml(l.label) + '</a>';
-    }).join('');
+    var credits = (project.credits || []).concat(
+      (project.productionDetails || []).slice(0, 2).map(function (d) {
+        return { role: d.label, name: d.value };
+      })
+    ).slice(0, 4);
 
-    var heroActions = hasVideo
-      ? '<a href="#film" class="sr-btn sr-btn-primary"><span aria-hidden="true">▶</span> Watch Film</a>'
-      : '<a href="#stills" class="sr-btn sr-btn-primary">View Stills <span aria-hidden="true">↓</span></a>';
-
-    if (project.galleryLink) {
-      heroActions += '<a href="' + escapeHtml(project.galleryLink.href) + '" class="sr-btn sr-btn-ghost">' +
-        escapeHtml(project.galleryLink.label) + '</a>';
-    }
-
-    var detailsHtml = (project.year
-      ? '<div class="sr-detail-item"><span class="sr-detail-label">Year</span><span class="sr-detail-value">' + escapeHtml(project.year) + '</span></div>'
-      : '') +
-      (project.productionDetails || []).map(function (d) {
-        return (
-          '<div class="sr-detail-item">' +
-            '<span class="sr-detail-label">' + escapeHtml(d.label) + '</span>' +
-            '<span class="sr-detail-value">' + escapeHtml(d.value) + '</span>' +
-          '</div>'
-        );
-      }).join('');
-
-    var creditsHtml = (project.credits || []).map(function (c) {
+    var creditsHtml = credits.map(function (c) {
       return (
-        '<div>' +
-          '<span class="sr-detail-label">' + escapeHtml(c.role) + '</span>' +
-          '<span class="sr-detail-value">' + escapeHtml(c.name) + '</span>' +
+        '<div class="sr-credit-row">' +
+          '<span class="sr-credit-role">' + escapeHtml(c.role) + '</span>' +
+          '<span class="sr-credit-name">' + escapeHtml(c.name) + '</span>' +
         '</div>'
       );
     }).join('');
 
-    var noteHtml = project.assetNote
-      ? '<p class="sr-intro-note"><strong>Archive Note:</strong> ' + escapeHtml(project.assetNote) + '</p>'
-      : '';
+    var heroActions = hasVideo
+      ? '<a href="#film" class="sr-btn sr-btn-red" id="sr-watch-trigger"><span aria-hidden="true">▶</span> Watch Film</a>' +
+        (project.sections.some(function (s) { return s.type === 'gallery'; })
+          ? '<a href="#stills" class="sr-btn sr-btn-link-light">View Stills <span aria-hidden="true">↓</span></a>'
+          : '')
+      : '<a href="#stills" class="sr-btn sr-btn-red">View Stills <span aria-hidden="true">↓</span></a>';
+
+    if (project.galleryLink) {
+      heroActions += '<a href="' + escapeHtml(project.galleryLink.href) + '" class="sr-btn sr-btn-link-light">' +
+        escapeHtml(project.galleryLink.label) + '</a>';
+    }
+
+    var visualCls = project.heroImage.scopeCrop ? ' class="sr-scope-crop"' : '';
+    var visualPos = project.heroImage.position ? ' style="object-position:' + escapeHtml(project.heroImage.position) + '"' : '';
 
     var sectionsHtml = (project.sections || []).map(function (sec) {
       if (sec.type === 'video' && hasVideo) {
         var isVert = project.video.aspect === '9 / 16';
         return (
-          '<section class="sr-proj-section" id="' + escapeHtml(sec.id) + '">' +
-            '<div class="sr-container">' +
-              '<span class="sr-eyebrow">' + escapeHtml(sec.eyebrow || 'Screening') + '</span>' +
-              '<h2 style="margin-top:12px; font-size:clamp(26px,3vw,42px);">' + escapeHtml(sec.title) + '</h2>' +
-              '<p style="margin-top:10px; max-width:640px; color:var(--sr-muted); font-size:15px;">' + escapeHtml(sec.copy) + '</p>' +
-              '<div class="sr-video-stage">' +
-                '<div class="sr-video-frame' + (isVert ? ' is-vertical' : '') + '">' +
-                  '<video id="sr-project-video" controls playsinline preload="metadata"' +
-                    ' poster="' + escapeHtml(project.video.poster || project.heroImage.src) + '">' +
-                    '<source src="' + escapeHtml(project.video.src) + '" type="video/mp4">' +
-                    'Your browser does not support HTML5 video playback.' +
-                  '</video>' +
-                '</div>' +
-                '<div class="sr-video-caption">' +
-                  '<span>' + escapeHtml(project.video.label || project.title) + '</span>' +
-                  '<span>Aspect ' + escapeHtml(project.video.aspect || '16 / 9') + ' · User-Initiated Sound</span>' +
-                '</div>' +
+          '<section class="sr-case-section" id="' + escapeHtml(sec.id) + '">' +
+            '<div class="sr-case-label">The Film</div>' +
+            '<div class="sr-video-stage' + (isVert ? ' is-vertical' : '') + '">' +
+              '<video id="sr-project-video" controls playsinline preload="metadata"' +
+                ' poster="' + escapeHtml(project.video.poster || project.heroImage.src) + '">' +
+                '<source src="' + escapeHtml(project.video.src) + '" type="video/mp4">' +
+                'Your browser does not support HTML5 video playback.' +
+              '</video>' +
+              '<div class="sr-video-meta">' +
+                '<span>' + escapeHtml(project.video.label || project.title) + '</span>' +
+                '<span>Aspect ' + escapeHtml(project.video.aspect || '16 / 9') + ' · User-Initiated Sound</span>' +
               '</div>' +
             '</div>' +
           '</section>'
@@ -124,47 +114,33 @@
       }
 
       if (sec.type === 'gallery' && Array.isArray(sec.items) && sec.items.length) {
-        var itemsHtml = sec.items.map(function (item, idx) {
-          var globalIdx = lightboxItems.length;
+        var label = sec.id === 'bts' ? 'Behind the Scenes' : 'The Stills';
+        var isPortrait = project.aspect === '2 / 3' || project.aspect === '4 / 5';
+        var countCls = sec.items.length <= 3 ? ' count-' + sec.items.length : '';
+
+        var tiles = sec.items.map(function (item, idx) {
+          var gIdx = lightboxItems.length;
           lightboxItems.push({
             src: item.src,
             caption: item.caption || project.title,
             alt: item.alt || item.caption || project.title
           });
-          var isPortraitProject = project.aspect === '2 / 3' || project.aspect === '4 / 5';
-          var cls = 'sr-still-item';
-          if (sec.items.length === 1) {
-            cls += ' is-single' + (isPortraitProject ? ' is-portrait' : '');
-          } else if (idx === 0 && sec.items.length >= 3 && !isPortraitProject) {
-            cls += ' is-featured';
-          } else if (isPortraitProject) {
-            cls += ' is-portrait';
-          }
           return (
-            '<button type="button" class="' + cls + '" data-lightbox-index="' + globalIdx + '"' +
-              ' aria-label="View full-size image: ' + escapeHtml(item.caption || item.alt || project.title) + '">' +
-              '<div class="sr-still-media">' +
-                '<img src="' + escapeHtml(item.src) + '"' +
-                  (sec.scopeCrop ? ' class="sr-scope-crop"' : '') +
-                  ' loading="' + (idx < 2 ? 'eager' : 'lazy') + '"' +
-                  ' decoding="async" alt="' + escapeHtml(item.alt || item.caption || project.title) + '">' +
-              '</div>' +
-              '<div class="sr-still-caption">' +
-                '<span>' + escapeHtml(item.caption || project.title) + '</span>' +
-                '<span class="sr-still-num">' + String(idx + 1).padStart(2, '0') + ' / ' + String(sec.items.length).padStart(2, '0') + '</span>' +
-              '</div>' +
+            '<button type="button" class="sr-still-tile' + (isPortrait ? ' is-portrait' : '') + '"' +
+              ' data-lightbox-index="' + gIdx + '"' +
+              ' aria-label="View full-size image ' + (idx + 1) + ': ' + escapeHtml(item.caption || project.title) + '">' +
+              '<img src="' + escapeHtml(item.src) + '"' +
+                (sec.scopeCrop ? ' class="sr-scope-crop"' : '') +
+                ' loading="' + (idx < 4 ? 'eager' : 'lazy') + '" decoding="async"' +
+                ' alt="' + escapeHtml(item.alt || item.caption || project.title) + '">' +
             '</button>'
           );
         }).join('');
 
         return (
-          '<section class="sr-proj-section" id="' + escapeHtml(sec.id) + '">' +
-            '<div class="sr-container">' +
-              '<span class="sr-eyebrow">' + escapeHtml(sec.eyebrow || 'Stills') + '</span>' +
-              '<h2 style="margin-top:12px; font-size:clamp(26px,3vw,42px);">' + escapeHtml(sec.title) + '</h2>' +
-              '<p style="margin-top:10px; max-width:640px; color:var(--sr-muted); font-size:15px;">' + escapeHtml(sec.copy) + '</p>' +
-              '<div class="sr-stills-grid">' + itemsHtml + '</div>' +
-            '</div>' +
+          '<section class="sr-case-section" id="' + escapeHtml(sec.id) + '">' +
+            '<div class="sr-case-label">' + escapeHtml(label) + '</div>' +
+            '<div class="sr-stills-strip' + countCls + '">' + tiles + '</div>' +
           '</section>'
         );
       }
@@ -172,18 +148,39 @@
       return '';
     }).join('');
 
+    var detailRows = [];
+    if (project.year) detailRows.push({ label: 'Year', value: String(project.year) });
+    if (project.location) detailRows.push({ label: 'Location', value: project.location });
+    (project.productionDetails || []).forEach(function (d) {
+      detailRows.push(d);
+    });
+
+    var detailsHtml = detailRows.map(function (d) {
+      return (
+        '<div class="sr-detail-row">' +
+          '<span class="sr-detail-k">' + escapeHtml(d.label) + '</span>' +
+          '<span class="sr-detail-v">' + escapeHtml(d.value) + '</span>' +
+        '</div>'
+      );
+    }).join('');
+
+    var noteHtml = project.assetNote
+      ? '<p class="sr-archive-note"><strong>Archive Note:</strong> ' + escapeHtml(project.assetNote) + '</p>'
+      : '';
+
     var relatedHtml = related.length
       ? (
-        '<section class="sr-proj-section" id="related">' +
+        '<section class="sr-related-band" id="related">' +
           '<div class="sr-container">' +
-            '<span class="sr-eyebrow">Continue Watching</span>' +
-            '<h2 style="margin-top:12px; font-size:clamp(24px,2.8vw,38px);">Related Entries</h2>' +
+            '<div class="sr-case-label">More in Screening Room</div>' +
             '<div class="sr-related-grid">' +
               related.map(function (r) {
                 return (
-                  '<a href="project.html?id=' + encodeURIComponent(r.id) + '" class="sr-related-card">' +
-                    '<img src="' + escapeHtml(r.cover.src) + '" loading="lazy" alt="' + escapeHtml(r.cover.alt || r.title) + '">' +
-                    '<div class="sr-related-card-body">' +
+                  '<a href="project.html?id=' + encodeURIComponent(r.id) + '" class="sr-related-tile">' +
+                    '<img src="' + escapeHtml(r.cover.src) + '"' +
+                      (r.cover.scopeCrop ? ' class="sr-scope-crop"' : '') +
+                      ' loading="lazy" alt="' + escapeHtml(r.cover.alt || r.title) + '">' +
+                    '<div class="sr-related-overlay">' +
                       '<span>' + escapeHtml(r.categoryLabel) + '</span>' +
                       '<h3>' + escapeHtml(r.title) + '</h3>' +
                     '</div>' +
@@ -197,44 +194,55 @@
       : '';
 
     root.innerHTML = (
-      '<section class="sr-proj-hero">' +
-        '<div class="sr-proj-hero-media">' +
-          '<img src="' + escapeHtml(project.heroImage.src) + '"' +
-            (project.heroImage.scopeCrop ? ' class="sr-scope-crop"' : '') +
-            (project.heroImage.position ? ' style="object-position:' + escapeHtml(project.heroImage.position) + '"' : '') +
-            ' alt="' + escapeHtml(project.heroImage.alt || project.title) + '">' +
-        '</div>' +
-        '<div class="sr-proj-hero-scrim" aria-hidden="true"></div>' +
-        '<div class="sr-proj-hero-content">' +
-          '<a href="work.html" class="sr-back-pill"><span aria-hidden="true">←</span> Back to Screening Room</a>' +
-          '<div><span class="sr-eyebrow">' + escapeHtml(project.indexLabel) + ' · ' + escapeHtml(project.categoryLabel) + '</span></div>' +
-          '<h1 class="sr-proj-title">' + escapeHtml(project.title) + '</h1>' +
-          '<p class="sr-proj-lead">' + escapeHtml(project.shortDescription) + '</p>' +
-          '<div class="sr-proj-hero-actions">' + heroActions + '</div>' +
-        '</div>' +
-      '</section>' +
-
-      '<nav class="sr-section-nav" aria-label="Project sections">' +
-        '<div class="sr-container sr-section-nav-inner">' +
-          '<div class="sr-jump-links">' + jumpHtml + '</div>' +
-          '<span class="sr-results-meta">' + escapeHtml(project.classification) + '</span>' +
-        '</div>' +
-      '</nav>' +
-
-      '<section class="sr-proj-overview" id="overview">' +
-        '<div class="sr-container sr-overview-grid">' +
-          '<div>' +
-            '<span class="sr-eyebrow">About the Work</span>' +
-            '<h2>Production Overview</h2>' +
-            '<p class="sr-overview-copy">' + escapeHtml(project.description) + '</p>' +
-            noteHtml +
-            '<div class="sr-credits-grid" aria-label="Verified credits">' + creditsHtml + '</div>' +
+      /* Bottom-Left Mockup Split Hero */
+      '<section class="sr-spotlight" aria-label="Project introduction">' +
+        '<div class="sr-spotlight-inner">' +
+          '<div class="sr-spotlight-copy">' +
+            '<a href="work.html#' + encodeURIComponent(project.id) + '" class="sr-back-link"><span aria-hidden="true">←</span> Back to Screening Room</a>' +
+            '<div class="sr-spotlight-meta">' +
+              '<span>' + escapeHtml(project.indexLabel) + '</span>' +
+              '<span class="sr-slash-accent" aria-hidden="true">/</span>' +
+              '<span>' + escapeHtml(metaParts.join(' · ')) + '</span>' +
+            '</div>' +
+            '<h1 class="sr-spotlight-title">' + escapeHtml(project.title) + '</h1>' +
+            '<p class="sr-spotlight-desc">' + escapeHtml(project.description) + '</p>' +
+            '<div class="sr-spotlight-credits" aria-label="Verified credits">' + creditsHtml + '</div>' +
+            '<div class="sr-spotlight-actions">' + heroActions + '</div>' +
           '</div>' +
-          '<aside class="sr-detail-list" aria-label="Production metadata">' + detailsHtml + '</aside>' +
+          '<div class="sr-spotlight-visual">' +
+            '<img src="' + escapeHtml(project.heroImage.src) + '"' + visualCls + visualPos +
+              ' alt="' + escapeHtml(project.heroImage.alt || project.title) + '">' +
+            '<span class="sr-spotlight-tag">' + escapeHtml(project.classification) + '</span>' +
+          '</div>' +
         '</div>' +
       '</section>' +
 
-      sectionsHtml +
+      /* Bottom-Right Mockup 2-Column Editorial Presentation on #FFFFFF */
+      '<section class="sr-case-body">' +
+        '<div class="sr-container sr-case-grid">' +
+          '<div class="sr-case-main">' + sectionsHtml + '</div>' +
+          '<aside class="sr-case-rail" aria-label="Project details and sharing">' +
+            '<div>' +
+              '<blockquote class="sr-pull-quote">“' + escapeHtml(project.pullQuote || project.shortDescription) + '”</blockquote>' +
+              '<span class="sr-quote-slash" aria-hidden="true">/</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="sr-rail-heading">Project Details</div>' +
+              '<div class="sr-detail-table">' + detailsHtml + '</div>' +
+            '</div>' +
+            noteHtml +
+            '<div>' +
+              '<div class="sr-rail-heading">Share</div>' +
+              '<div class="sr-share-row">' +
+                '<button type="button" class="sr-share-btn" id="sr-copy-link">Copy Link</button>' +
+                '<a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener noreferrer" class="sr-share-btn">IG</a>' +
+                '<a href="mailto:?subject=' + encodeURIComponent(project.title + ' — RED SWITCH') + '&body=' + encodeURIComponent(window.location.href) + '" class="sr-share-btn">Email</a>' +
+              '</div>' +
+            '</div>' +
+          '</aside>' +
+        '</div>' +
+      '</section>' +
+
       relatedHtml +
 
       '<div class="sr-prev-next-bar">' +
@@ -251,58 +259,42 @@
       '</div>'
     );
 
-    setupJumpNavigation();
-    setupLightbox(lightboxItems);
-  }
-
-  function renderNotFound(root, badId) {
-    document.title = 'Project Not Found | RED SWITCH';
-    root.innerHTML = (
-      '<section class="sr-collection" style="padding-top:160px;">' +
-        '<div class="sr-container">' +
-          '<div class="sr-state-panel" role="alert">' +
-            '<span class="sr-eyebrow" style="margin-bottom:16px;">Screening Room</span>' +
-            '<h1>Project Not Found</h1>' +
-            '<p>No entry matched <code>' + escapeHtml(badId) + '</code>. Return to the Screening Room to browse all curated work.</p>' +
-            '<a href="work.html" class="sr-btn sr-btn-primary">Back to Screening Room</a>' +
-          '</div>' +
-        '</div>' +
-      '</section>'
-    );
-  }
-
-  function setupJumpNavigation() {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.sr-jump-link'));
-    links.forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        var targetId = (link.getAttribute('href') || '').replace(/^#/, '');
-        var el = document.getElementById(targetId);
-        if (el) {
-          e.preventDefault();
-          links.forEach(function (l) { l.classList.remove('active'); });
-          link.classList.add('active');
-          el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-        }
-      });
-    });
-
-    // Scroll-position tracking for sticky section nav (avoids IntersectionObserver mis-firing at scrollY=0)
-    var sections = links
-      .map(function (l) { return { link: l, el: document.getElementById((l.getAttribute('href') || '').replace(/^#/, '')) }; })
-      .filter(function (item) { return !!item.el; });
-
-    function syncActive() {
-      var y = window.scrollY + 180;
-      var activeItem = sections[0];
-      for (var i = 0; i < sections.length; i++) {
-        if (sections[i].el.offsetTop <= y) activeItem = sections[i];
-      }
-      links.forEach(function (l) {
-        l.classList.toggle('active', activeItem && l === activeItem.link);
+    // Watch Film button smoothly scrolls to video and starts user-initiated playback
+    var watchTrigger = document.getElementById('sr-watch-trigger');
+    var videoEl = document.getElementById('sr-project-video');
+    if (watchTrigger && videoEl) {
+      watchTrigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        var sec = document.getElementById('film');
+        if (sec) sec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        try {
+          var p = videoEl.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } catch (_) {}
       });
     }
-    window.addEventListener('scroll', syncActive, { passive: true });
-    syncActive();
+
+    // Copy link share button with highlight feedback
+    var copyBtn = document.getElementById('sr-copy-link');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var finish = function () {
+          copyBtn.classList.add('is-copied');
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.textContent = 'Copy Link';
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).then(finish).catch(finish);
+        } else {
+          finish();
+        }
+      });
+    }
+
+    setupLightbox(lightboxItems);
   }
 
   function setupLightbox(items) {
@@ -364,7 +356,6 @@
       if (e.target === lb) close();
     });
 
-    // Touch swipe support on mobile
     var touchStartX = null;
     lb.addEventListener('touchstart', function (e) {
       if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX;

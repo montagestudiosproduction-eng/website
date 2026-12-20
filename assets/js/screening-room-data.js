@@ -12,10 +12,10 @@
 
   var CATEGORIES = [
     { id: 'all', label: 'All' },
-    { id: 'films-motion', label: 'Films & Motion' },
-    { id: 'photography', label: 'Photography' },
+    { id: 'films-motion', label: 'Motion' },
+    { id: 'photography', label: 'Stills' },
     { id: 'campaigns', label: 'Campaigns' },
-    { id: 'bts', label: 'Behind the Scenes' },
+    { id: 'bts', label: 'BTS' },
     { id: 'experiments', label: 'Experiments' }
   ];
 
@@ -32,6 +32,7 @@
       aspect: '16 / 10',
       year: null,
       location: 'On Location',
+      pullQuote: 'Candlelight, woodland shadow, and coastal twilight held in quiet widescreen balance.',
       shortDescription:
         'A curated sequence of widescreen narrative stills from the Yash production archive — low-key candlelight, woodland silhouettes, and coastal twilight frames.',
       description:
@@ -106,6 +107,7 @@
       aspect: '2 / 3',
       year: null,
       location: 'Studio',
+      pullQuote: 'Metallic drapery, emerald stone, and crimson roses isolated in pure stillness.',
       shortDescription:
         'Controlled dark-backdrop portrait photography centering metallic silk drapery, fine jewelry detail, and a single cluster of deep crimson roses.',
       description:
@@ -161,6 +163,7 @@
       aspect: '4 / 5',
       year: null,
       location: 'Kolkata',
+      pullQuote: 'Woven color framed against lime-washed doorways and late afternoon brick.',
       shortDescription:
         'Heritage Indian textile portraiture and short-form motion set against weathered pastel doorways, terracotta plaster, and sunlit alleys.',
       description:
@@ -232,6 +235,7 @@
       aspect: '16 / 10',
       year: null,
       location: 'Studio Floor',
+      pullQuote: 'The quiet choreography of light, lens, and crew before the slate drops.',
       shortDescription:
         'Unfiltered studio floor documentation — lighting tests, styling adjustments, wireless follow-focus checks, and crew choreography bathed in crimson gel.',
       description:
@@ -301,6 +305,7 @@
       aspect: '4 / 5',
       year: null,
       location: 'Studio',
+      pullQuote: 'Hard crimson light, refracted glass, and slow-burn nocturnal pacing.',
       shortDescription:
         'High-saturation crimson glassware and slow-burn silhouette pacing crafted as a hospitality and beverage motion study.',
       description:
@@ -358,6 +363,7 @@
       aspect: '4 / 5',
       year: null,
       location: 'Studio',
+      pullQuote: 'Charred grain, deep pigment, and sculpted reflections studied in macro.',
       shortDescription:
         'Tactile fragrance tabletop direction balancing charred bark texture, crimson pigment dust, and sculpted glass reflections.',
       description:
@@ -425,6 +431,7 @@
       aspect: '4 / 5',
       year: null,
       location: 'Outdoor Location',
+      pullQuote: 'Filtered daylight falling cleanly through palms onto translucent glass.',
       shortDescription:
         'Crisp natural-sunlight portraiture framed through dappled palm shadows, botanical greens, and translucent eyewear reflections.',
       description:
@@ -480,6 +487,7 @@
       aspect: '21 / 9',
       year: null,
       location: 'Studio Post',
+      pullQuote: 'Fluid grain and tonal motion engineered for the studio’s opening moments.',
       shortDescription:
         'An atmospheric brand-surface experiment blending grain, crimson-to-cream fluid folds, and ambient looping motion from the studio hero reel.',
       description:
