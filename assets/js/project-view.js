@@ -122,7 +122,7 @@
       if (sec.type === 'gallery' && Array.isArray(sec.items) && sec.items.length) {
         var label = sec.id === 'bts' ? 'Behind the Scenes' : 'The Stills';
         var isPortrait = project.aspect === '2 / 3' || project.aspect === '4 / 5';
-        var countCls = (sec.items.length <= 3 || sec.items.length === 9) ? ' count-' + sec.items.length : '';
+        var countCls = (sec.items.length <= 3 || sec.items.length === 7 || sec.items.length === 9) ? ' count-' + sec.items.length : '';
 
         var tiles = sec.items.map(function (item, idx) {
           var gIdx = lightboxItems.length;
@@ -179,12 +179,12 @@
         '<section class="sr-related-band" id="related">' +
           '<div class="sr-container">' +
             '<div class="sr-case-label">More in Screening Room</div>' +
-            '<div class="sr-related-grid">' +
+            '<div class="sr-related-grid count-' + related.length + '">' +
               related.map(function (r) {
                 return (
                   '<a href="project.html?id=' + encodeURIComponent(r.id) + '" class="sr-related-tile">' +
                     '<img src="' + escapeHtml(r.cover.src) + '"' +
-                      (r.cover.scopeCrop ? ' class="sr-scope-crop"' : '') +
+                      (r.cover.contain ? ' class="is-contain"' : (r.cover.scopeCrop ? ' class="sr-scope-crop"' : '')) +
                       ' loading="lazy" alt="' + escapeHtml(r.cover.alt || r.title) + '">' +
                     '<div class="sr-related-overlay">' +
                       '<span>' + escapeHtml(r.categoryLabel) + '</span>' +

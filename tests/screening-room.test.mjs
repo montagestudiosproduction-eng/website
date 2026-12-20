@@ -24,27 +24,52 @@ function assertLocalFile(relPath, label) {
   assert.ok(fs.existsSync(abs), `Missing local asset for ${label}: ${relPath} (${abs})`);
 }
 
-test('screening-room-data: reset to real master project Duet Saree only (no demo/placeholder entries)', () => {
+test('screening-room-data: contains only verified real projects (Duet Saree, MoYna, Sonar Bangla)', () => {
   const catalog = loadCatalog();
-  assert.equal(catalog.PROJECTS.length, 1, 'Screening Room should contain only real project Duet Saree after reset');
-  const duet = catalog.PROJECTS[0];
-  assert.equal(duet.id, 'duet-saree');
+  assert.equal(catalog.PROJECTS.length, 3, 'Expected 3 real projects: duet-saree, moyna, sonar-bangla');
+  assert.equal(
+    catalog.PROJECTS.map((p) => p.id).join(','),
+    'duet-saree,moyna,sonar-bangla'
+  );
+
+  const duet = catalog.getProjectById('duet-saree');
   assert.equal(duet.title, 'Duet Saree');
   assert.equal(duet.year, null, 'Do not fabricate unverified year');
   assert.equal(duet.location, null, 'Do not fabricate unverified location');
   assert.equal(duet.video.duration, '0:22');
   assert.equal(duet.video.localOnly, true);
-
-  // Single-project graceful empty-state helpers
-  const adj = catalog.getAdjacentProjects('duet-saree');
-  assert.equal(adj.prev, null);
-  assert.equal(adj.next, null);
-  assert.equal(catalog.getRelatedProjects(duet).length, 0);
-
-  // No BTS section when media is absent
   assert.ok(!duet.sections.some((s) => s.id === 'bts'), 'Missing BTS material must stay hidden');
-  const stillsSec = duet.sections.find((s) => s.type === 'gallery');
-  assert.ok(stillsSec && stillsSec.items.length === 9, 'Expected all 9 Duet Saree portraits');
+  assert.equal(duet.sections.find((s) => s.type === 'gallery').items.length, 9);
+
+  const moyna = catalog.getProjectById('moyna');
+  assert.equal(moyna.title, 'MoYna');
+  assert.equal(moyna.categoryLabel, 'Music Video');
+  assert.equal(moyna.year, 2026, 'Verified from burned-in title card');
+  assert.equal(moyna.video.duration, '1:27');
+  assert.equal(moyna.sections.find((s) => s.type === 'gallery').items.length, 8);
+  assert.ok(!moyna.sections.some((s) => s.id === 'bts'));
+
+  const sonar = catalog.getProjectById('sonar-bangla');
+  assert.equal(sonar.title, 'Sonar Bangla');
+  assert.equal(sonar.categoryLabel, 'Hotel Commercial / Hospitality Film');
+  assert.equal(sonar.year, null, 'Do not fabricate unverified year');
+  assert.equal(sonar.video.duration, '2:20');
+  assert.equal(sonar.sections.find((s) => s.type === 'gallery').items.length, 7);
+  assert.ok(!sonar.sections.some((s) => s.id === 'bts'));
+
+  // Each project links to the other 2 (no self-links)
+  for (const p of catalog.PROJECTS) {
+    const adj = catalog.getAdjacentProjects(p.id);
+    assert.ok(adj.prev && adj.prev.id !== p.id);
+    assert.ok(adj.next && adj.next.id !== p.id);
+    const rel = catalog.getRelatedProjects(p);
+    assert.equal(rel.length, 2);
+    assert.ok(!rel.some((r) => r.id === p.id));
+  }
+
+  // Distinct descriptions & quotes per project
+  assert.equal(new Set(catalog.PROJECTS.map((p) => p.shortDescription)).size, 3);
+  assert.equal(new Set(catalog.PROJECTS.map((p) => p.pullQuote)).size, 3);
 });
 
 test('screening-room-data: every referenced image, srcset, thumb, and poster exists locally', () => {
