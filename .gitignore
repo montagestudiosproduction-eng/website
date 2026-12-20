@@ -11,3 +11,5 @@ tailwindcss.exe
 .env
 .env.*
 supabase/.temp/
+# Keep raw .mov masters outside Git; compressed <45 MB web MP4s are deployed via GitHub Pages
+assets/portfolio/*/film/*.mov

@@ -6,24 +6,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Featured Project Overview | RED SWITCH</title>
+<title>Project Presentation | Screening Room — RED SWITCH</title>
 
-<meta name="description" content="Inside RED SWITCH's visual storytelling and production craft across fashion, commercial, and music film formats.">
+<meta name="description" content="Explore an individual RED SWITCH Screening Room project presentation — motion, photography stills, production notes, and verified details.">
 <link rel="canonical" href="https://redswitchstudios.com/project.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Featured Project Overview | RED SWITCH">
-<meta property="og:description" content="Inside RED SWITCH's visual storytelling and production craft across fashion, commercial, and music film formats.">
+<meta property="og:title" content="Project Presentation | Screening Room — RED SWITCH">
+<meta property="og:description" content="Explore an individual RED SWITCH Screening Room project presentation — motion, photography stills, and production details.">
 <meta property="og:url" content="https://redswitchstudios.com/project.html">
 <meta property="og:site_name" content="RED SWITCH">
-<meta property="og:image" content="https://redswitchstudios.com/Photo1.webp">
+<meta property="og:image" content="https://redswitchstudios.com/yash/yash_10.webp">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Featured Project Overview | RED SWITCH">
-<meta name="twitter:description" content="Inside RED SWITCH's visual storytelling and production craft across fashion, commercial, and music film formats.">
-<meta name="twitter:image" content="https://redswitchstudios.com/Photo1.webp">
+<meta name="twitter:title" content="Project Presentation | Screening Room — RED SWITCH">
+<meta name="twitter:description" content="Explore an individual RED SWITCH Screening Room project presentation — motion, photography stills, and production details.">
+<meta name="twitter:image" content="https://redswitchstudios.com/yash/yash_10.webp">
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
@@ -40,7 +40,13 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Project",
+      "name": "Screening Room",
+      "item": "https://redswitchstudios.com/work.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Project Presentation",
       "item": "https://redswitchstudios.com/project.html"
     }
   ]
@@ -50,610 +56,27 @@
 <link rel="icon" type="image/png" href="assets/images/redswitch-logo.png">
 <link rel="apple-touch-icon" href="assets/images/redswitch-logo.png">
 
-<link rel="stylesheet" href="tailwind-build.css">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="cursor.css">
-<script src="cursor.js" defer></script>
-
-<style>
-
-:root {
-    --bg-main: #FFFFFF;
-    --bg-surface: #FAF6F3;
-    --bg-cream: #E9C7AF;
-    --color-accent-red: #DC0915;
-    --color-accent-hover: #B00711;
-    --color-cream: #E9C7AF;
-    --color-cream-muted: rgba(0, 0, 0, 0.65);
-    --border-subtle: rgba(0, 0, 0, 0.1);
-    --border-red: rgba(220, 9, 21, 0.28);
-    --font-heading: 'Cinzel', serif;
-    --font-serif: 'Cinzel', serif;
-    --font-body: 'Inter', sans-serif;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background: #FFFFFF;
-    color: #000000;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-/* CRITICAL ASSET RULE: RAW, NATURAL, FULL-FIDELITY IMAGES & VIDEOS */
-img, video, iframe, .project-media img {
-    filter: none !important;
-    opacity: 1 !important;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-.container {
-    width: min(1240px, 92%);
-    margin: auto;
-}
-
-/* =========================================================
-   GLOBAL TYPOGRAPHY UNIFICATION
-========================================================= */
-
-h1, h2, h3, h4, 
-.hero-headline,
-.project-text h2 {
-    font-family: 'Cinzel', serif !important;
-    letter-spacing: -0.01em;
-}
-
-body, p, span, a, button, 
-.hero-label, 
-.meta-label, 
-.meta-value,
-.project-meta,
-.project-note {
-    font-family: 'Inter', sans-serif !important;
-}
-
-/* =========================================================
-   NAVBAR (UNIFIED FROSTED WHITE STYLE)
-========================================================= */
-
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 22px 0;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-    z-index: 999;
-}
-
-.nav-wrapper {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: min(1280px, 92%);
-    margin: auto;
-}
-
-.logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Cinzel', serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #000000;
-    text-decoration: none;
-    transition: opacity .3s ease;
-}
-
-.nav-logo-icon {
-    height: 30px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-}
-
-.logo:hover {
-    opacity: 0.8;
-}
-
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-
-.nav-links {
-    display: flex;
-    gap: 36px;
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    letter-spacing: .3em;
-    text-transform: uppercase;
-    color: #000000;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: inherit;
-    transition: color .3s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #DC0915;
-}
-
-.book-btn {
-    padding: 12px 26px;
-    border-radius: 999px;
-    border: 1px solid #DC0915;
-    background: #DC0915;
-    font-family: 'Inter', sans-serif;
-    font-size: 10px;
-    letter-spacing: .28em;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    text-decoration: none;
-    transition: all .35s ease;
-}
-
-.book-btn:hover {
-    background: #B00711;
-    border-color: #B00711;
-    color: #FFFFFF;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28);
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    position: relative;
-    height: 76vh;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    background: #000000;
-}
-
-.hero video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 1 !important;
-    filter: none !important;
-}
-
-.overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.1) 0%,
-        rgba(0, 0, 0, 0.42) 55%,
-        rgba(0, 0, 0, 0.78) 100%
-    );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    padding-bottom: 70px;
-}
-
-.hero-label {
-    font-family: 'Inter', sans-serif !important;
-    font-size: 11px;
-    letter-spacing: .45em;
-    text-transform: uppercase;
-    color: #E9C7AF;
-    opacity: 0.92;
-}
-
-.hero h1 {
-    margin-top: 18px;
-    font-family: 'Cinzel', serif !important;
-    font-size: clamp(54px, 8.5vw, 130px);
-    font-weight: 700;
-    line-height: .95;
-    letter-spacing: -0.02em;
-    color: #FFFFFF;
-}
-
-/* =========================================================
-   DELIVERABLE METADATA BLOCK
-========================================================= */
-
-.project-meta-section {
-    padding: 50px 0 20px;
-    background: #FFFFFF;
-}
-
-.meta-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 24px;
-    padding: 30px 36px;
-    background: rgba(233, 199, 175, 0.26);
-    border: 1px solid rgba(220, 9, 21, 0.18);
-    border-radius: 8px;
-}
-
-.meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.meta-label {
-    font-family: 'Inter', sans-serif !important;
-    font-size: 10px;
-    letter-spacing: .25em;
-    text-transform: uppercase;
-    color: #DC0915;
-    font-weight: 600;
-}
-
-.meta-value {
-    font-family: 'Inter', sans-serif !important;
-    font-size: 14px;
-    font-weight: 600;
-    color: #000000;
-    letter-spacing: 0.02em;
-}
-
-/* =========================================================
-   CASE STUDY SECTIONS / CARDS
-========================================================= */
-
-.body-section {
-    padding: 40px 0 80px;
-    background: #FFFFFF;
-}
-
-.project-row {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 48px;
-    align-items: center;
-    padding: 36px;
-    margin-bottom: 32px;
-    background: #FFFFFF;
-    border: 1px solid rgba(220, 9, 21, 0.18);
-    border-radius: 12px;
-    transition: all .35s ease;
-}
-
-.project-row:hover {
-    border-color: #DC0915;
-    box-shadow: 0 12px 30px rgba(220, 9, 21, 0.12);
-    transform: translateY(-3px);
-}
-
-.thumb {
-    width: 100%;
-    height: 220px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    background: transparent;
-}
-
-.thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s ease;
-    filter: none !important;
-    opacity: 1 !important;
-}
-
-.project-row:hover img {
-    transform: scale(1.04);
-}
-
-.project-text h2 {
-    font-family: 'Cinzel', serif !important;
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    color: #000000;
-}
-
-.project-note {
-    margin-top: 16px;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 15px;
-    line-height: 1.8;
-    color: rgba(0, 0, 0, 0.72);
-    max-width: 760px;
-}
-
-.project-meta {
-    margin-top: 22px;
-    font-family: 'Inter', sans-serif !important;
-    font-size: 11px;
-    letter-spacing: .25em;
-    text-transform: uppercase;
-    color: #DC0915;
-    font-weight: 600;
-}
-
-/* =========================================================
-   PROJECT NAVIGATION ("← Back to Work" / "Next Project →")
-========================================================= */
-
-.project-nav-bar {
-    padding: 40px 0 80px;
-    background: #FFFFFF;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.project-nav-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.nav-back-link,
-.nav-next-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .25em;
-    text-transform: uppercase;
-    color: #000000;
-    text-decoration: none;
-    padding: 14px 26px;
-    border: 1px solid rgba(220, 9, 21, 0.22);
-    background: rgba(233, 199, 175, 0.3);
-    border-radius: 9999px;
-    transition: all .35s ease;
-}
-
-.nav-back-link:hover,
-.nav-next-link:hover {
-    color: #FFFFFF;
-    background: #DC0915;
-    border-color: #DC0915;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(220, 9, 21, 0.28);
-}
-
-.nav-arrow {
-    font-size: 14px;
-    transition: transform .3s ease;
-}
-
-.nav-back-link:hover .nav-arrow {
-    transform: translateX(-4px);
-}
-
-.nav-next-link:hover .nav-arrow {
-    transform: translateX(4px);
-}
-
-/* =========================================================
-   FOOTER (SEAMLESS WHITE EDITORIAL STYLE)
-========================================================= */
-
-.footer {
-    padding: 100px 0 60px;
-    background: #FFFFFF;
-    color: #000000;
-    border-top: none;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 60px;
-    flex-wrap: wrap;
-}
-
-.footer-brand {
-    max-width: 320px;
-}
-
-.footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    font-family: 'Cinzel', serif;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #000000;
-}
-
-.footer-logo-icon {
-    height: 44px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    flex-shrink: 0;
-    filter: none;
-}
-
-.footer-statement {
-    margin-top: 16px;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-    color: rgba(0, 0, 0, 0.65);
-}
-
-.footer-nav,
-.footer-social {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.footer-nav a,
-.footer-social a {
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    letter-spacing: .25em;
-    text-transform: uppercase;
-    color: #000000;
-    text-decoration: none;
-    transition: color .3s ease;
-}
-
-.footer-nav a:hover,
-.footer-social a:hover {
-    color: #DC0915;
-}
-
-.footer-bottom {
-    margin-top: 60px;
-    padding-top: 30px;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.55);
-}
-
-.footer-bottom p {
-    color: rgba(0, 0, 0, 0.55);
-}
-
-/* =========================================================
-   MOBILE RESPONSIVENESS
-========================================================= */
-
-@media(max-width:768px){
-
-    .navbar { padding: 18px 0; }
-    .logo { font-size: 20px; }
-    .nav-links { gap: 14px; font-size: 8px; }
-    .book-btn { padding: 10px 14px; font-size: 8px; }
-
-    .hero {
-        height: 62vh;
-    }
-
-    .hero-content {
-        padding-bottom: 50px;
-    }
-
-    .hero h1 {
-        font-size: clamp(40px, 11vw, 68px);
-        letter-spacing: -0.02em;
-    }
-
-    .meta-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
-        padding: 22px;
-    }
-
-    .body-section {
-        padding: 24px 0 60px;
-    }
-
-    .project-row {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 24px;
-        margin-bottom: 24px;
-    }
-
-    .thumb {
-        height: 200px;
-    }
-
-    .project-text h2 {
-        font-size: 28px;
-    }
-
-    .project-note {
-        font-size: 14px;
-        line-height: 1.7;
-    }
-
-    .project-nav-bar {
-        padding: 30px 0 60px;
-    }
-
-    .project-nav-content {
-        flex-direction: column;
-        gap: 16px;
-        align-items: stretch;
-    }
-
-    .nav-back-link,
-    .nav-next-link {
-        justify-content: center;
-        font-size: 10px;
-        padding: 12px 20px;
-    }
-
-    .footer {
-        padding: 70px 0 40px;
-    }
-    .footer-content {
-        flex-direction: column;
-        gap: 36px;
-    }
-    .footer-logo {
-        font-size: 28px;
-    }
-    .footer-bottom {
-        margin-top: 40px;
-        padding-top: 20px;
-    }
-
-}
-
-</style>
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="assets/css/screening-room.css">
+
+<script src="cursor.js" defer></script>
 <script src="nav.js" defer></script>
+<script src="assets/js/screening-room-data.js" defer></script>
+<script src="assets/js/project-view.js" defer></script>
 
 </head>
 
-<body>
+<body class="sr-page">
 
+<a href="#sr-project-root" class="sr-skip-link">Skip to project presentation</a>
 <div class="custom-cursor"></div>
 
-<!-- UNIFIED LUXURY GLASS NAVBAR -->
+<!-- SHARED FROSTED WHITE NAVBAR -->
 <header class="navbar">
     <div class="nav-wrapper">
         <a href="index.html" class="logo">
@@ -661,15 +84,13 @@ body, p, span, a, button,
             <span class="brand-wordmark"><span class="brand-red">RED</span> SWITCH</span>
         </a>
         <div class="nav-right">
-            <nav class="nav-links">
+            <nav class="nav-links" aria-label="Primary navigation">
                 <a href="work.html" class="active">Work</a>
                 <a href="services.html">Services</a>
                 <a href="about.html">About</a>
                 <a href="contact.html">Contact</a>
             </nav>
-            <a href="contact.html" class="book-btn">
-                Book Now
-            </a>
+            <a href="contact.html" class="book-btn">Book Now</a>
             <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
                 <span class="nav-toggle-bar"></span>
                 <span class="nav-toggle-bar"></span>
@@ -679,159 +100,48 @@ body, p, span, a, button,
     </div>
 </header>
 
-<section class="hero">
-
-<video autoplay muted loop playsinline webkit-playsinline preload="auto">
-
-<source src="bg.mp4" type="video/mp4">
-
-</video>
-
-<div class="overlay"></div>
-
-<div class="container hero-content">
-
-<div class="hero-label">
-Case Study
-</div>
-
-<h1>
-Veloura Fabrics.
-</h1>
-
-</div>
-
-</section>
-
-<!-- DELIVERABLE METADATA BLOCK -->
-<section class="project-meta-section">
-    <div class="container">
-        <div class="meta-grid">
-            <div class="meta-item">
-                <span class="meta-label">Client</span>
-                <span class="meta-value">Veloura Fabrics</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Director</span>
-                <span class="meta-value">Rishi</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Deliverables</span>
-                <span class="meta-value">Brand Film &amp; Stills</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Timeline</span>
-                <span class="meta-value">4 Weeks</span>
-            </div>
-            <div class="meta-item">
-                <span class="meta-label">Role</span>
-                <span class="meta-value">Creative Direction &amp; Film</span>
+<main id="sr-project-root">
+    <section class="sr-archive" style="padding-top:160px;">
+        <div class="sr-container">
+            <div class="sr-state-panel" role="status">
+                <h3>Loading Project…</h3>
+                <p>Preparing the full Screening Room presentation.</p>
             </div>
         </div>
+    </section>
+
+    <noscript>
+        <section class="sr-archive">
+            <div class="sr-container">
+                <div class="sr-state-panel">
+                    <h3>JavaScript Required</h3>
+                    <p>Enable JavaScript to view interactive Screening Room presentations, or return to the catalog.</p>
+                    <a href="work.html" class="sr-btn sr-btn-primary">Back to Screening Room</a>
+                </div>
+            </div>
+        </section>
+    </noscript>
+</main>
+
+<!-- FULLSCREEN IMAGE LIGHTBOX -->
+<div class="sr-lightbox" id="sr-lightbox" role="dialog" aria-modal="true" aria-label="Full-size image viewer" aria-hidden="true">
+    <div class="sr-lightbox-top">
+        <span class="sr-lightbox-counter" id="sr-lightbox-counter">01 / 01</span>
+        <button type="button" class="sr-icon-btn" id="sr-lightbox-close" aria-label="Close image viewer">
+            Close <span aria-hidden="true">✕</span>
+        </button>
     </div>
-</section>
-
-<section class="body-section">
-
-<div class="container">
-
-<div class="project-row">
-
-<div class="thumb">
-
-<img loading="lazy" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop" alt="Veloura Fabrics Campaign Frame">
-
-</div>
-
-<div class="project-text">
-
-<h2>
-Project Overview
-</h2>
-
-<p class="project-note">
-Luxury cinematic storytelling crafted to modernize traditional saree branding for digital-first audiences while maintaining emotional heritage and timeless visual elegance.
-</p>
-
-<div class="project-meta">
-Campaign / Fashion / Luxury
-</div>
-
-</div>
-
-</div>
-
-<div class="project-row">
-
-<div class="thumb">
-
-<img loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="Midnight Echo Production Frame">
-
-</div>
-
-<div class="project-text">
-
-<h2>
-Production Challenges
-</h2>
-
-<p class="project-note">
-The entire production had to be executed within a single daylight window while preserving cinematic continuity across multiple locations and styling transitions.
-</p>
-
-<div class="project-meta">
-Lighting / Scheduling / Direction
-</div>
-
-</div>
-
-</div>
-
-<div class="project-row">
-
-<div class="thumb">
-
-<img loading="lazy" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" alt="Behind The Scenes Agile Production Setup">
-
-</div>
-
-<div class="project-text">
-
-<h2>
-Behind The Scenes
-</h2>
-
-<p class="project-note">
-A stripped-down agile production setup allowed the team to move rapidly while maintaining a premium visual language optimized for reels and campaign edits.
-</p>
-
-<div class="project-meta">
-BTS / Workflow / Pipeline
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PROJECT NAVIGATION ("← Back to Work" / "Next Project →") -->
-<div class="project-nav-bar">
-    <div class="container project-nav-content">
-        <a href="work.html" class="nav-back-link">
-            <span class="nav-arrow">←</span> Back to Work
-        </a>
-        <a href="work.html" class="nav-next-link">
-            Next Project <span class="nav-arrow">→</span>
-        </a>
+    <div class="sr-lightbox-stage">
+        <button type="button" class="sr-lightbox-nav sr-lightbox-prev" id="sr-lightbox-prev" aria-label="Previous image">‹</button>
+        <img id="sr-lightbox-img" src="" alt="">
+        <button type="button" class="sr-lightbox-nav sr-lightbox-next" id="sr-lightbox-next" aria-label="Next image">›</button>
     </div>
+    <p class="sr-lightbox-caption" id="sr-lightbox-caption"></p>
 </div>
 
-<!-- UNIFIED LUXURY FOOTER -->
+<!-- SEAMLESS WHITE FOOTER -->
 <footer class="footer">
-    <div class="container footer-content">
+    <div class="sr-container footer-content">
         <div class="footer-brand">
             <div class="footer-logo">
                 <img src="assets/images/redswitch-logo.png" alt="" class="footer-logo-icon">
@@ -845,23 +155,21 @@ BTS / Workflow / Pipeline
             <a href="index.html">Home</a>
             <a href="work.html">Work</a>
             <a href="services.html">Services</a>
+            <a href="about.html">About</a>
             <a href="contact.html">Contact</a>
         </div>
         <div class="footer-social">
-            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.instagram.com/redswitch.studios/" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="mailto:create@redswitchstudios.com">Email</a>
-            <a href="https://wa.me/916290094957" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://wa.me/916290094957" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
     </div>
-    <div class="container footer-bottom">
+    <div class="sr-container footer-bottom">
         <p>© 2026 <span class="brand-red">RED</span> SWITCH</p>
+        <p>Screening Room · Kolkata</p>
     </div>
 </footer>
-
-
 
 </body>
 
 </html>
-
-
