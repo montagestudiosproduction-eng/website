@@ -42,8 +42,8 @@
     if (desiredSrc && sourceEl && sourceEl.getAttribute('src') !== desiredSrc) {
       sourceEl.setAttribute('src', desiredSrc);
       video.poster = isMobile
-        ? 'assets/portfolio/showreel/cover/poster-mobile.webp'
-        : 'assets/portfolio/showreel/cover/poster.webp';
+        ? 'assets/portfolio/showreel/cover/poster-web-bg-sr-mobile.webp'
+        : 'assets/portfolio/showreel/cover/poster-web-bg-sr.webp';
       video.load();
     }
 

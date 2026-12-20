@@ -24,12 +24,12 @@ function assertLocalFile(relPath, label) {
   assert.ok(fs.existsSync(abs), `Missing local asset for ${label}: ${relPath} (${abs})`);
 }
 
-test('screening-room-data: contains only verified real projects (Duet Saree, MoYna, Sonar Bangla)', () => {
+test('screening-room-data: contains only verified real projects (Duet Saree, MoYna, Sonar Bangla, O Sajan)', () => {
   const catalog = loadCatalog();
-  assert.equal(catalog.PROJECTS.length, 3, 'Expected 3 real projects: duet-saree, moyna, sonar-bangla');
+  assert.equal(catalog.PROJECTS.length, 4, 'Expected 4 real projects: duet-saree, moyna, sonar-bangla, o-sajan');
   assert.equal(
     catalog.PROJECTS.map((p) => p.id).join(','),
-    'duet-saree,moyna,sonar-bangla'
+    'duet-saree,moyna,sonar-bangla,o-sajan'
   );
 
   const duet = catalog.getProjectById('duet-saree');
@@ -57,19 +57,27 @@ test('screening-room-data: contains only verified real projects (Duet Saree, MoY
   assert.equal(sonar.sections.find((s) => s.type === 'gallery').items.length, 7);
   assert.ok(!sonar.sections.some((s) => s.id === 'bts'));
 
-  // Each project links to the other 2 (no self-links)
+  const osajan = catalog.getProjectById('o-sajan');
+  assert.equal(osajan.title, 'O Sajan');
+  assert.equal(osajan.categoryLabel, 'Music Video');
+  assert.equal(osajan.year, null, 'Do not fabricate unverified year');
+  assert.equal(osajan.video.duration, '3:15');
+  assert.equal(osajan.sections.find((s) => s.type === 'gallery').items.length, 3);
+  assert.ok(!osajan.sections.some((s) => s.id === 'bts'));
+
+  // Each project links to the other 3 (no self-links)
   for (const p of catalog.PROJECTS) {
     const adj = catalog.getAdjacentProjects(p.id);
     assert.ok(adj.prev && adj.prev.id !== p.id);
     assert.ok(adj.next && adj.next.id !== p.id);
     const rel = catalog.getRelatedProjects(p);
-    assert.equal(rel.length, 2);
+    assert.equal(rel.length, 3);
     assert.ok(!rel.some((r) => r.id === p.id));
   }
 
   // Distinct descriptions & quotes per project
-  assert.equal(new Set(catalog.PROJECTS.map((p) => p.shortDescription)).size, 3);
-  assert.equal(new Set(catalog.PROJECTS.map((p) => p.pullQuote)).size, 3);
+  assert.equal(new Set(catalog.PROJECTS.map((p) => p.shortDescription)).size, 4);
+  assert.equal(new Set(catalog.PROJECTS.map((p) => p.pullQuote)).size, 4);
 });
 
 test('screening-room-data: every referenced image, srcset, thumb, and poster exists locally', () => {
@@ -124,7 +132,9 @@ test('work.html and project.html preserve shared navigation, SEO, white site can
   assert.ok(workHtml.includes('sr-landing-hero'), 'work.html missing fresh cinematic intro');
   assert.ok(workHtml.includes('id="sr-hero-video"'), 'work.html missing showreel hero video');
   assert.ok(workHtml.includes('muted') && workHtml.includes('loop') && workHtml.includes('playsinline'), 'hero video must be muted, loop, playsinline');
-  assert.ok(workHtml.includes('assets/portfolio/showreel/cover/poster.webp'), 'work.html missing showreel poster image');
+  assert.ok(workHtml.includes('assets/portfolio/showreel/cover/poster-web-bg-sr.webp'), 'work.html missing web bg SR poster image');
+  assert.ok(workHtml.includes('web-bg-sr-1080p.mp4'), 'work.html missing web bg SR desktop video');
+  assert.ok(workHtml.includes('web-bg-sr-720p.mp4'), 'work.html missing web bg SR mobile video');
   assert.ok(workHtml.includes('sr-hero-title">Screening Room</h1>'), 'work.html missing minimal Screening Room hero heading');
   assert.ok(workHtml.includes('Films, photographs &amp; visual stories by RED SWITCH Studios.'), 'work.html missing hero description');
   assert.ok(workHtml.includes('sr-hero-categories'), 'work.html missing hero supporting category line');
@@ -133,8 +143,8 @@ test('work.html and project.html preserve shared navigation, SEO, white site can
   assert.ok(!workHtml.includes('Pause Reel') && !workHtml.includes('sr-hero-toggle'), 'work.html hero must not contain floating playback controls');
   assert.ok(!workHtml.includes('Screening Room · No. 001'), 'work.html hero must not contain removed kicker label');
   assert.ok(!workHtml.includes('sr-landing-disciplines'), 'work.html hero must not contain removed disciplines row');
-  assertLocalFile('assets/portfolio/showreel/cover/poster.webp', 'showreel.poster');
-  assertLocalFile('assets/portfolio/showreel/cover/poster-mobile.webp', 'showreel.posterMobile');
+  assertLocalFile('assets/portfolio/showreel/cover/poster-web-bg-sr.webp', 'showreel.poster');
+  assertLocalFile('assets/portfolio/showreel/cover/poster-web-bg-sr-mobile.webp', 'showreel.posterMobile');
   assert.ok(workHtml.includes('id="sr-featured-list"'), 'work.html missing data-driven featured list');
   assert.ok(workHtml.includes('id="sr-landing-player"'), 'work.html missing inline film player');
   assert.ok(!workHtml.includes('sr-slash-filters'), 'work.html should not show obsolete category filters/counts yet');
