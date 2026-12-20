@@ -100,29 +100,37 @@
 
     var sectionsHtml = (project.sections || []).map(function (sec) {
       if (sec.type === 'video' && hasVideo) {
-        var declaredAspect = project.video.aspect || '16 / 9';
-        var aspectParts = declaredAspect.split('/').map(function (n) { return parseFloat(n.trim()); });
-        var isVert = aspectParts.length === 2 && aspectParts[0] > 0 && aspectParts[1] > 0
-          ? aspectParts[1] > aspectParts[0]
-          : false;
-        var stageCls = isVert ? ' is-vertical' : ' is-landscape';
-        return (
-          '<section class="sr-case-section" id="' + escapeHtml(sec.id) + '">' +
-            '<div class="sr-case-label">The Film</div>' +
-            '<div class="sr-video-stage' + stageCls + '" id="sr-video-stage">' +
-              '<video id="sr-project-video" controls playsinline preload="metadata"' +
-                ' style="aspect-ratio:' + escapeHtml(declaredAspect) + ';"' +
-                ' poster="' + escapeHtml(project.video.poster || project.heroImage.src) + '">' +
-                '<source src="' + escapeHtml(project.video.src) + '" type="video/mp4">' +
-                'Your browser does not support HTML5 video playback.' +
-              '</video>' +
-              '<div class="sr-video-meta">' +
-                '<span>' + escapeHtml(project.video.label || project.title) + '</span>' +
-                '<span id="sr-video-aspect-label">Aspect ' + escapeHtml(declaredAspect) + ' · User-Initiated Sound</span>' +
+        var extraVids = Array.isArray(project.extraVideos) ? project.extraVideos : [];
+        var allVids = [project.video].concat(extraVids);
+        return allVids.map(function (vid, vIdx) {
+          var declaredAspect = vid.aspect || '16 / 9';
+          var aspectParts = declaredAspect.split('/').map(function (n) { return parseFloat(n.trim()); });
+          var isVert = aspectParts.length === 2 && aspectParts[0] > 0 && aspectParts[1] > 0
+            ? aspectParts[1] > aspectParts[0]
+            : false;
+          var stageCls = isVert ? ' is-vertical' : ' is-landscape';
+          var vidId = vIdx === 0 ? 'sr-project-video' : 'sr-project-video-' + vIdx;
+          var heading = vIdx === 0
+            ? (allVids.length > 1 ? 'The Film · Reel 01' : 'The Film')
+            : (vid.heading || ('Additional Film · Reel 0' + (vIdx + 1)));
+          return (
+            '<section class="sr-case-section" id="' + escapeHtml(vIdx === 0 ? sec.id : (sec.id + '-' + (vIdx + 1))) + '">' +
+              '<div class="sr-case-label">' + escapeHtml(heading) + '</div>' +
+              '<div class="sr-video-stage' + stageCls + '" data-video-stage="' + vidId + '">' +
+                '<video id="' + vidId + '" class="sr-aspect-video" controls playsinline preload="metadata"' +
+                  ' style="aspect-ratio:' + escapeHtml(declaredAspect) + ';"' +
+                  ' poster="' + escapeHtml(vid.poster || project.heroImage.src) + '">' +
+                  '<source src="' + escapeHtml(vid.src) + '" type="video/mp4">' +
+                  'Your browser does not support HTML5 video playback.' +
+                '</video>' +
+                '<div class="sr-video-meta">' +
+                  '<span>' + escapeHtml(vid.label || project.title) + '</span>' +
+                  '<span>Aspect ' + escapeHtml(declaredAspect) + ' · User-Initiated Sound</span>' +
+                '</div>' +
               '</div>' +
-            '</div>' +
-          '</section>'
-        );
+            '</section>'
+          );
+        }).join('');
       }
 
       // BTS sections globally removed from Screening Room presentation
@@ -133,7 +141,7 @@
       if (sec.type === 'gallery' && Array.isArray(sec.items) && sec.items.length) {
         var label = 'The Stills';
         var isPortrait = project.aspect === '2 / 3' || project.aspect === '4 / 5';
-        var countCls = (sec.items.length <= 3 || sec.items.length === 7 || sec.items.length === 9) ? ' count-' + sec.items.length : '';
+        var countCls = (sec.items.length <= 3 || sec.items.length === 5 || sec.items.length === 7 || sec.items.length === 9) ? ' count-' + sec.items.length : '';
 
         var tiles = sec.items.map(function (item, idx) {
           var gIdx = lightboxItems.length;
@@ -305,22 +313,22 @@
     );
 
     // Watch Film button smoothly scrolls to video and starts user-initiated playback
-    // Adapt video stage dynamically to the source video's real intrinsic aspect ratio
-    var projectVideo = document.getElementById('sr-project-video');
-    var videoStage = document.getElementById('sr-video-stage');
-    if (projectVideo && videoStage) {
-      function syncVideoAspect() {
-        var vw = projectVideo.videoWidth;
-        var vh = projectVideo.videoHeight;
-        if (!vw || !vh) return;
-        projectVideo.style.aspectRatio = vw + ' / ' + vh;
-        var portrait = vh > vw;
-        videoStage.classList.toggle('is-vertical', portrait);
-        videoStage.classList.toggle('is-landscape', !portrait);
-      }
-      if (projectVideo.readyState >= 1) syncVideoAspect();
-      else projectVideo.addEventListener('loadedmetadata', syncVideoAspect, { once: true });
+    // Adapt every video stage dynamically to its source video's real intrinsic aspect ratio
+    function syncVideoAspect(videoEl) {
+      var stageEl = videoEl.closest('.sr-video-stage');
+      if (!stageEl) return;
+      var vw = videoEl.videoWidth;
+      var vh = videoEl.videoHeight;
+      if (!vw || !vh) return;
+      videoEl.style.aspectRatio = vw + ' / ' + vh;
+      var portrait = vh > vw;
+      stageEl.classList.toggle('is-vertical', portrait);
+      stageEl.classList.toggle('is-landscape', !portrait);
     }
+    root.querySelectorAll('.sr-aspect-video').forEach(function (vEl) {
+      if (vEl.readyState >= 1) syncVideoAspect(vEl);
+      else vEl.addEventListener('loadedmetadata', function () { syncVideoAspect(vEl); }, { once: true });
+    });
 
     var watchTrigger = document.getElementById('sr-watch-trigger');
     var videoEl = document.getElementById('sr-project-video');

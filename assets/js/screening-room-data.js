@@ -455,6 +455,314 @@
       ],
       assetNote: 'Credits verified directly from the end-credit cards in O Sajan Final.mp4 (originally released under our legacy banner, Montage Studios Production). Local web film is kept outside Git — host externally before production deploy. Confirm release year and shoot location before publishing.',
       relatedIds: ['duet-saree', 'moyna', 'bawali-farm-house']
+    },
+    {
+      id: 'tenxu',
+      indexLabel: '05',
+      title: 'TENxU',
+      categoryLabel: 'Footwear / Shoe Brand',
+      classification: '2 Vertical Brand Films (Video Only)',
+      contentMode: 'video-only',
+      categories: ['films-motion', 'campaigns'],
+      year: null,
+      location: 'Kolkata',
+      notes: null,
+      pullQuote: 'Street asphalt, yellow-and-blue city buses, metro stairs, and everyday motion built around the stride.',
+      shortDescription:
+        'A two-part vertical brand campaign following TENxU footwear through Kolkata streets, metro gates, local markets, and park landmarks.',
+      description:
+        'Shot on location across Kolkata, TENxU pairs a 64-second main film with a punchy 30-second teaser anchored on street movement and everyday wearability. Quick low-angle stride cuts move past city buses, elevated metro lines, bustling market lanes, and Victoria Memorial gates — closing on the jersey slogan visible in frame: “Never stop playing.”',
+      cover: {
+        src: 'assets/portfolio/tenxu/cover/cover-card.webp',
+        srcset: 'assets/portfolio/tenxu/thumbnails/cover-sm.webp 540w, assets/portfolio/tenxu/cover/cover-card.webp 800w',
+        sizes: '(max-width: 768px) 100vw, 46vw',
+        width: 800,
+        height: 1422,
+        contain: true,
+        alt: 'Low-angle stride frame wearing TENxU sneakers crossing a Kolkata street beside a classic blue-and-yellow bus'
+      },
+      heroImage: {
+        src: 'assets/portfolio/tenxu/cover/cover-hero.webp',
+        position: 'center center',
+        contain: true,
+        alt: 'TENxU footwear walking across city asphalt beside a Kolkata bus'
+      },
+      video: {
+        src: 'assets/portfolio/tenxu/film/tenxu-final.mp4',
+        poster: 'assets/portfolio/tenxu/film/poster.webp',
+        duration: '1:04',
+        preview: false,
+        localOnly: true,
+        label: 'TENxU — Main Campaign Film (1080×1920)',
+        aspect: '9 / 16'
+      },
+      extraVideos: [
+        {
+          heading: 'Teaser Cut',
+          src: 'assets/portfolio/tenxu/film/tenxu-teaser.mp4',
+          poster: 'assets/portfolio/tenxu/film/poster-teaser.webp',
+          duration: '0:30',
+          localOnly: true,
+          label: 'TENxU — Street Teaser (1080×1920)',
+          aspect: '9 / 16'
+        }
+      ],
+      productionDetails: [
+        { label: 'Format', value: '2 Vertical Brand Films (Video Only)' },
+        { label: 'Main Film', value: '1080×1920 · 64.4s MP4 (9:16)' },
+        { label: 'Teaser Cut', value: '1080×1920 · 29.8s MP4 (9:16)' },
+        { label: 'Stills Supplied', value: 'None (Video-Only Entry)' }
+      ],
+      credits: [
+        { role: 'Production', name: 'RED SWITCH' }
+      ],
+      sections: [
+        {
+          id: 'film',
+          label: 'The Film',
+          type: 'video'
+        }
+      ],
+      assetNote: 'Video-only campaign entry (TenXu Final.mp4 503.68 MB + TenXu Teaser.mp4 235 MB masters transcoded to gitignored local previews). Confirm release year, featured talent, and client/crew credits before publishing.',
+      relatedIds: ['alcrest-metals', 'nocture-in-midnight', 'duet-saree']
+    },
+    {
+      id: 'nocture-in-midnight',
+      indexLabel: '06',
+      title: 'Nocture In Midnight',
+      categoryLabel: 'Jewellery / Brand Campaign',
+      classification: '2 Vertical Films + 12 Studio Portraits',
+      contentMode: 'mixed-media',
+      categories: ['films-motion', 'photography', 'campaigns'],
+      year: null,
+      location: null,
+      notes: null,
+      pullQuote: 'Champagne silk, crimson roses, ivory tailoring, and emerald stone set strictly against deep midnight.',
+      shortDescription:
+        'A dark-ground luxury jewellery campaign combining two vertical motion reels with twelve medium-format studio portraits across two styling chapters.',
+      description:
+        'Nocture In Midnight frames emerald-and-diamond statement chokers, drop earrings, cuffs, and rings against deep black studio backdrops. Two distinct chapters — a shimmering champagne drape paired with crimson roses and a sculptural ivory blazer under directional key light — are supported by two vertical campaign reels highlighting close-up sparkle, hand gestures, and prism light shifts.',
+      cover: {
+        src: 'assets/portfolio/nocture-in-midnight/cover/cover-card.webp',
+        srcset: 'assets/portfolio/nocture-in-midnight/thumbnails/cover-sm.webp 540w, assets/portfolio/nocture-in-midnight/cover/cover-card.webp 900w',
+        sizes: '(max-width: 768px) 100vw, 46vw',
+        width: 900,
+        height: 1125,
+        contain: true,
+        alt: 'Studio jewellery portrait holding crimson roses in champagne woven drape wearing emerald-and-diamond choker against deep black'
+      },
+      heroImage: {
+        src: 'assets/portfolio/nocture-in-midnight/cover/cover-hero.webp',
+        position: 'center center',
+        contain: true,
+        alt: 'Nocture In Midnight lead jewellery campaign portrait against black backdrop'
+      },
+      video: {
+        src: 'assets/portfolio/nocture-in-midnight/film/nocture-j2.mp4',
+        poster: 'assets/portfolio/nocture-in-midnight/film/poster-j2.webp',
+        duration: '0:24',
+        preview: false,
+        localOnly: true,
+        label: 'Nocture In Midnight — Reel 01 (J2, 1080×1920)',
+        aspect: '9 / 16'
+      },
+      extraVideos: [
+        {
+          heading: 'Campaign Reel 02',
+          src: 'assets/portfolio/nocture-in-midnight/film/nocture-j1.mp4',
+          poster: 'assets/portfolio/nocture-in-midnight/film/poster-j1.webp',
+          duration: '0:11',
+          localOnly: true,
+          label: 'Nocture In Midnight — Reel 02 (J1, 1080×1920)',
+          aspect: '9 / 16'
+        }
+      ],
+      productionDetails: [
+        { label: 'Format', value: '2 Vertical Reels + 12 Studio Stills' },
+        { label: 'Film Spec', value: '1080×1920 · 23.6s & 11.0s (9:16)' },
+        { label: 'Photography', value: '12 Unique Medium-Format WebP Stills' },
+        { label: 'Duplicates Skipped', value: 'MID_0708-2.jpg & MID_0860-2.jpg' }
+      ],
+      credits: [
+        { role: 'Production', name: 'RED SWITCH' }
+      ],
+      sections: [
+        {
+          id: 'film',
+          label: 'The Film',
+          type: 'video'
+        },
+        {
+          id: 'stills',
+          label: 'Photography',
+          type: 'gallery',
+          items: [
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-01.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-01-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 01 — Champagne drape, crimson roses & emerald choker', alt: 'Dark-ground portrait in champagne drape holding red roses with emerald statement necklace' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-02.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-02-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 01 — Eyes closed studio poise', alt: 'Close dark-studio portrait showcasing emerald necklace and chandelier earrings' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-03.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-03-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 01 — Hand-to-chin ring & bangle study', alt: 'Portrait highlighting diamond bangles and emerald rings against black' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-04.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-04-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 01 — Gesture study under sculpted rim light', alt: 'Sculpted-light jewellery portrait with raised hand' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-05.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-05-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 01 — Over-shoulder gaze with rose bouquet', alt: 'Three-quarter jewellery editorial portrait with sculpted belt' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-06.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-06-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 01 — Soft halo spotlight close framing', alt: 'Close smiling jewellery portrait against subtle circular halo background' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-07.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-07-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 01 — Adjusting the statement necklace', alt: 'Portrait focusing on emerald collar necklace and rings' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-08.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-08-sm.webp', portrait: true, position: 'center 18%', caption: 'Chapter 02 — Ivory tailored blazer with chunky cuffs', alt: 'High-contrast studio portrait in crisp white blazer and statement bangles' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-09.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-09-sm.webp', portrait: true, position: 'center 20%', caption: 'Chapter 02 — Layered pendant & blazer silhouette', alt: 'Tailored white suit portrait highlighting layered necklace' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-10.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-10-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 02 — Profile framing highlighting bracelets & rings', alt: 'Profile studio portrait showing stacked bracelets against black' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-11.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-11-sm.webp', portrait: true, position: 'center 22%', caption: 'Chapter 02 — Alternate high-contrast ivory blazer frame', alt: 'Dramatic studio jewellery frame with tilted chin and cuff details' },
+            { src: 'assets/portfolio/nocture-in-midnight/photography/nocture-12.webp', thumb: 'assets/portfolio/nocture-in-midnight/thumbnails/nocture-12-sm.webp', portrait: true, position: 'center 20%', caption: 'Chapter 02 — Intimate resting-hand close-up', alt: 'Close dark portrait featuring statement gemstone ring and bracelet' }
+          ]
+        }
+      ],
+      assetNote: 'Two duplicate source files (MID_0708-2.jpg & MID_0860-2.jpg) were skipped cleanly. Local web videos are gitignored — host externally before production deploy. Confirm jewellery brand/client name, talent credits, and shoot year before publishing.',
+      relatedIds: ['duet-saree', 'tenxu', 'alcrest-metals']
+    },
+    {
+      id: 'na-kache-eso-na',
+      indexLabel: '07',
+      title: 'Na Kache Eso NA',
+      categoryLabel: 'Music Video',
+      classification: 'Music Video (4K) + 5 Garden Portraits',
+      contentMode: 'mixed-media',
+      categories: ['films-motion', 'photography'],
+      year: null,
+      location: null,
+      notes: null,
+      pullQuote: 'Green courtyards, sudden rain, shell earrings catching daylight, and quiet night lights.',
+      shortDescription:
+        'A 4-minute romantic music video drifting through tropical greenery, monsoon showers, and lantern-lit night frames, accompanied by five garden portraits.',
+      description:
+        'Set across rain-softened courtyards and lush tropical gardens, Na Kache Eso NA follows a tender romantic story from quiet daylight arrivals and shell-earring macro details through hesitant glances beside doorways into glowing night embraces beneath string lights. Five companion portraits capture the same garden atmosphere and effortless chemistry in both daylight and falling rain.',
+      cover: {
+        src: 'assets/portfolio/na-kache-eso-na/cover/cover-card.webp',
+        srcset: 'assets/portfolio/na-kache-eso-na/thumbnails/cover-sm.webp 640w, assets/portfolio/na-kache-eso-na/cover/cover-card.webp 1200w',
+        sizes: '(max-width: 768px) 100vw, 46vw',
+        width: 1200,
+        height: 800,
+        contain: true,
+        alt: 'Two leads holding hands amidst dense tropical green garden foliage in Na Kache Eso NA'
+      },
+      heroImage: {
+        src: 'assets/portfolio/na-kache-eso-na/cover/cover-hero.webp',
+        position: 'center center',
+        contain: true,
+        alt: 'Na Kache Eso NA lush green garden duo holding hands'
+      },
+      video: {
+        src: 'assets/portfolio/na-kache-eso-na/film/na-kache-eso-na.mp4',
+        poster: 'assets/portfolio/na-kache-eso-na/film/poster.webp',
+        duration: '4:14',
+        preview: false,
+        localOnly: true,
+        label: 'Na Kache Eso NA — Music Video (1080p web master from 4K)',
+        aspect: '16 / 9'
+      },
+      productionDetails: [
+        { label: 'Format', value: 'Music Video (4:14) + 5 Stills' },
+        { label: 'Source Master', value: '3840×2160 (4K) · 253.9s (24 fps)' },
+        { label: 'Photography', value: '5 Garden & Rain Portraits (WebP)' }
+      ],
+      credits: [
+        { role: 'Production', name: 'RED SWITCH' }
+      ],
+      sections: [
+        {
+          id: 'film',
+          label: 'The Film',
+          type: 'video'
+        },
+        {
+          id: 'stills',
+          label: 'Photography',
+          type: 'gallery',
+          items: [
+            { src: 'assets/portfolio/na-kache-eso-na/photography/na-kache-01.webp', thumb: 'assets/portfolio/na-kache-eso-na/thumbnails/na-kache-01-sm.webp', position: 'center 25%', caption: 'Hand-in-hand pause amid dense green foliage', alt: 'Couple holding hands in lush green garden' },
+            { src: 'assets/portfolio/na-kache-eso-na/photography/na-kache-02.webp', thumb: 'assets/portfolio/na-kache-eso-na/thumbnails/na-kache-02-sm.webp', position: 'center 22%', caption: 'Playful side-by-side daylight garden frame', alt: 'Playful outdoor portrait of both leads surrounded by greenery' },
+            { src: 'assets/portfolio/na-kache-eso-na/photography/na-kache-03.webp', thumb: 'assets/portfolio/na-kache-eso-na/thumbnails/na-kache-03-sm.webp', portrait: true, position: 'center 25%', caption: 'Solo portrait framed beneath arched palm leaves', alt: 'Vertical portrait under tropical palms' },
+            { src: 'assets/portfolio/na-kache-eso-na/photography/na-kache-04.webp', thumb: 'assets/portfolio/na-kache-eso-na/thumbnails/na-kache-04-sm.webp', portrait: true, position: 'center 28%', caption: 'Quiet smile in falling monsoon rain', alt: 'Vertical portrait standing in tropical rain' },
+            { src: 'assets/portfolio/na-kache-eso-na/photography/na-kache-05.webp', thumb: 'assets/portfolio/na-kache-eso-na/thumbnails/na-kache-05-sm.webp', portrait: true, position: 'center 22%', caption: 'Close face-to-face garden portrait', alt: 'Tender vertical couple portrait against green backdrop' }
+          ]
+        }
+      ],
+      assetNote: 'Transcoded from 630.45 MB 4K master (Arit NA Kache Eso Na.mp4) to gitignored 1080p local preview — host externally before production deploy. Confirm singer, lyrics/composer, director, cast/crew credits, year, and shoot location before publishing.',
+      relatedIds: ['moyna', 'o-sajan', 'duet-saree']
+    },
+    {
+      id: 'alcrest-metals',
+      indexLabel: '08',
+      title: 'Alcrest Metals',
+      categoryLabel: 'Brand / Commercial Campaign',
+      classification: '3 Vertical Commercial Films (Video Only)',
+      contentMode: 'video-only',
+      categories: ['films-motion', 'campaigns'],
+      year: null,
+      location: 'Kolkata',
+      notes: null,
+      pullQuote: 'Steel-framed arches, fluted glass sliders, and architectural lines shaped for modern interiors.',
+      shortDescription:
+        'A three-film vertical commercial campaign showcasing Alcrest Metals’ steel-framed glass doors, arched partitions, sliding wardrobes, and kitchen cabinetry.',
+      description:
+        'Built around architectural craftsmanship and everyday spatial flow, the Alcrest Metals campaign spans three vertical films: a hospitality commercial following a guest in crimson through tall arched steel-grid doors, a concise architectural teaser highlighting grid partitions and warm pendant light, and a daylight residential walkthrough showcasing sliding fluted-glass doors and aluminum-framed kitchen cabinetry.',
+      cover: {
+        src: 'assets/portfolio/alcrest-metals/cover/cover-card.webp',
+        srcset: 'assets/portfolio/alcrest-metals/thumbnails/cover-sm.webp 540w, assets/portfolio/alcrest-metals/cover/cover-card.webp 800w',
+        sizes: '(max-width: 768px) 100vw, 46vw',
+        width: 800,
+        height: 1067,
+        contain: true,
+        alt: 'Official Alcrest Metals campaign cover featuring a matte charcoal sliding aluminium window frame and tagline Upgrade Once, Enjoy For Years'
+      },
+      heroImage: {
+        src: 'assets/portfolio/alcrest-metals/cover/cover-hero.webp',
+        position: 'center center',
+        contain: true,
+        alt: 'Alcrest Metals campaign key visual showcasing premium aluminium doors and windows'
+      },
+      video: {
+        src: 'assets/portfolio/alcrest-metals/film/alcrest-1.mp4',
+        poster: 'assets/portfolio/alcrest-metals/film/poster-1.webp',
+        duration: '0:53',
+        preview: false,
+        localOnly: true,
+        label: 'Alcrest Metals — Hospitality Film (Al @ 1, 1080×1920)',
+        aspect: '9 / 16'
+      },
+      extraVideos: [
+        {
+          heading: 'Commercial Film 02',
+          src: 'assets/portfolio/alcrest-metals/film/alcrest-3.mp4',
+          poster: 'assets/portfolio/alcrest-metals/film/poster-3.webp',
+          duration: '0:51',
+          localOnly: true,
+          label: 'Alcrest Metals — Interior Film (Alcrest Ad 2, 1080×1920)',
+          aspect: '9 / 16'
+        },
+        {
+          heading: 'Brand Teaser',
+          src: 'assets/portfolio/alcrest-metals/film/alcrest-2.mp4',
+          poster: 'assets/portfolio/alcrest-metals/film/poster-2.webp',
+          duration: '0:24',
+          localOnly: true,
+          label: 'Alcrest Metals — Teaser (AL @ 2, 1080×1920)',
+          aspect: '9 / 16'
+        }
+      ],
+      productionDetails: [
+        { label: 'Format', value: '3 Vertical Commercials (Video Only)' },
+        { label: 'Film Specs', value: '1080×1920 · 52.9s, 50.9s & 24.4s (9:16)' },
+        { label: 'Brand Website', value: 'alcrestmetals.com (from end card)' },
+        { label: 'Stills Supplied', value: 'None (Video-Only Entry)' }
+      ],
+      credits: [
+        { role: 'Production', name: 'RED SWITCH' }
+      ],
+      sections: [
+        {
+          id: 'film',
+          label: 'The Film',
+          type: 'video'
+        }
+      ],
+      assetNote: 'Video-only entry (3 vertical films transcoded from 237 MB total masters to gitignored local previews). End card confirms Kolkata (West Bengal 700100) and www.Alcrestmetals.com. Confirm release year and crew/talent credits before publishing.',
+      relatedIds: ['tenxu', 'bawali-farm-house', 'nocture-in-midnight']
     }
   ];
 

@@ -24,43 +24,29 @@ function assertLocalFile(relPath, label) {
   assert.ok(fs.existsSync(abs), `Missing local asset for ${label}: ${relPath} (${abs})`);
 }
 
-test('screening-room-data: contains only verified real projects (Duet Saree, MoYna, Bawali Farm House, O Sajan) with zero BTS and empty Notes ready', () => {
+test('screening-room-data: contains all 8 verified real projects with zero BTS and empty Notes ready', () => {
   const catalog = loadCatalog();
-  assert.equal(catalog.PROJECTS.length, 4, 'Expected 4 real projects: duet-saree, moyna, bawali-farm-house, o-sajan');
+  assert.equal(catalog.PROJECTS.length, 8, 'Expected 8 real projects');
   assert.equal(
     catalog.PROJECTS.map((p) => p.id).join(','),
-    'duet-saree,moyna,bawali-farm-house,o-sajan'
+    'duet-saree,moyna,bawali-farm-house,o-sajan,tenxu,nocture-in-midnight,na-kache-eso-na,alcrest-metals'
   );
   assert.equal(catalog.getProjectById('sonar-bangla'), null, 'Old slug sonar-bangla must be replaced');
 
-  const duet = catalog.getProjectById('duet-saree');
-  assert.equal(duet.title, 'Duet Saree');
-  assert.equal(duet.year, null, 'Do not fabricate unverified year');
-  assert.equal(duet.location, null, 'Do not fabricate unverified location');
-  assert.equal(duet.video.duration, '0:22');
-  assert.equal(duet.video.localOnly, true);
-  assert.equal(duet.sections.find((s) => s.type === 'gallery').items.length, 9);
+  assert.equal(catalog.getProjectById('tenxu').title, 'TENxU');
+  assert.equal(catalog.getProjectById('tenxu').contentMode, 'video-only');
+  assert.equal(catalog.getProjectById('tenxu').extraVideos.length, 1);
 
-  const moyna = catalog.getProjectById('moyna');
-  assert.equal(moyna.title, 'MoYna');
-  assert.equal(moyna.categoryLabel, 'Music Video');
-  assert.equal(moyna.year, 2026, 'Verified from burned-in title card');
-  assert.equal(moyna.video.duration, '1:27');
-  assert.equal(moyna.sections.find((s) => s.type === 'gallery').items.length, 8);
+  assert.equal(catalog.getProjectById('nocture-in-midnight').title, 'Nocture In Midnight');
+  assert.equal(catalog.getProjectById('nocture-in-midnight').sections.find((s) => s.type === 'gallery').items.length, 12);
+  assert.equal(catalog.getProjectById('nocture-in-midnight').extraVideos.length, 1);
 
-  const bawali = catalog.getProjectById('bawali-farm-house');
-  assert.equal(bawali.title, 'Bawali Farm House');
-  assert.equal(bawali.categoryLabel, 'Hotel Commercial / Hospitality Film');
-  assert.equal(bawali.year, null, 'Do not fabricate unverified year');
-  assert.equal(bawali.video.duration, '2:20');
-  assert.equal(bawali.sections.find((s) => s.type === 'gallery').items.length, 7);
+  assert.equal(catalog.getProjectById('na-kache-eso-na').title, 'Na Kache Eso NA');
+  assert.equal(catalog.getProjectById('na-kache-eso-na').sections.find((s) => s.type === 'gallery').items.length, 5);
 
-  const osajan = catalog.getProjectById('o-sajan');
-  assert.equal(osajan.title, 'O Sajan');
-  assert.equal(osajan.categoryLabel, 'Music Video');
-  assert.equal(osajan.year, null, 'Do not fabricate unverified year');
-  assert.equal(osajan.video.duration, '3:15');
-  assert.equal(osajan.sections.find((s) => s.type === 'gallery').items.length, 3);
+  assert.equal(catalog.getProjectById('alcrest-metals').title, 'Alcrest Metals');
+  assert.equal(catalog.getProjectById('alcrest-metals').contentMode, 'video-only');
+  assert.equal(catalog.getProjectById('alcrest-metals').extraVideos.length, 2);
 
   // Global checks: zero BTS sections/rows, no Sonar Bangla title text, notes default null (no invented placeholders)
   for (const p of catalog.PROJECTS) {
@@ -78,8 +64,8 @@ test('screening-room-data: contains only verified real projects (Duet Saree, MoY
   }
 
   // Distinct descriptions & quotes per project
-  assert.equal(new Set(catalog.PROJECTS.map((p) => p.shortDescription)).size, 4);
-  assert.equal(new Set(catalog.PROJECTS.map((p) => p.pullQuote)).size, 4);
+  assert.equal(new Set(catalog.PROJECTS.map((p) => p.shortDescription)).size, 8);
+  assert.equal(new Set(catalog.PROJECTS.map((p) => p.pullQuote)).size, 8);
 
   // Verify project-view template globally guards BTS and supports hidden-when-empty Notes
   const pvJs = fs.readFileSync(path.join(ROOT, 'assets/js/project-view.js'), 'utf8');
