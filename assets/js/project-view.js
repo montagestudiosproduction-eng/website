@@ -199,6 +199,27 @@
       )
       : '';
 
+    var prevNextHtml = (adj.prev || adj.next)
+      ? (
+        '<div class="sr-prev-next-bar">' +
+          '<div class="sr-container sr-prev-next-inner">' +
+            (adj.prev
+              ? '<a href="project.html?id=' + encodeURIComponent(adj.prev.id) + '" class="sr-pn-link">' +
+                  '<span class="sr-pn-label">← Previous Project</span>' +
+                  '<span class="sr-pn-title">' + escapeHtml(adj.prev.title) + '</span>' +
+                '</a>'
+              : '') +
+            (adj.next
+              ? '<a href="project.html?id=' + encodeURIComponent(adj.next.id) + '" class="sr-pn-link is-next">' +
+                  '<span class="sr-pn-label">Next Project →</span>' +
+                  '<span class="sr-pn-title">' + escapeHtml(adj.next.title) + '</span>' +
+                '</a>'
+              : '') +
+          '</div>' +
+        '</div>'
+      )
+      : '';
+
     root.innerHTML = (
       /* Bottom-Left Mockup Split Hero */
       '<section class="sr-spotlight" aria-label="Project introduction">' +
@@ -250,19 +271,7 @@
       '</section>' +
 
       relatedHtml +
-
-      '<div class="sr-prev-next-bar">' +
-        '<div class="sr-container sr-prev-next-inner">' +
-          '<a href="project.html?id=' + encodeURIComponent(adj.prev.id) + '" class="sr-pn-link">' +
-            '<span class="sr-pn-label">← Previous Project</span>' +
-            '<span class="sr-pn-title">' + escapeHtml(adj.prev.title) + '</span>' +
-          '</a>' +
-          '<a href="project.html?id=' + encodeURIComponent(adj.next.id) + '" class="sr-pn-link is-next">' +
-            '<span class="sr-pn-label">Next Project →</span>' +
-            '<span class="sr-pn-title">' + escapeHtml(adj.next.title) + '</span>' +
-          '</a>' +
-        '</div>' +
-      '</div>'
+      prevNextHtml
     );
 
     // Watch Film button smoothly scrolls to video and starts user-initiated playback

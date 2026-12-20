@@ -6,24 +6,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Screening Room &amp; Portfolio | RED SWITCH</title>
+<title>Screening Room | RED SWITCH</title>
 
-<meta name="description" content="RED SWITCH Screening Room — curated films, visual series, photography studies, and behind-the-scenes work from our creative production studio.">
+<meta name="description" content="RED SWITCH Screening Room — presenting selected film and photography productions from our studio.">
 <link rel="canonical" href="https://redswitchstudios.com/work.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Screening Room &amp; Portfolio | RED SWITCH">
-<meta property="og:description" content="Curated films, visual series, photography studies, and behind-the-scenes work from RED SWITCH.">
+<meta property="og:title" content="Screening Room | RED SWITCH">
+<meta property="og:description" content="Presenting selected film and photography productions from RED SWITCH.">
 <meta property="og:url" content="https://redswitchstudios.com/work.html">
 <meta property="og:site_name" content="RED SWITCH">
-<meta property="og:image" content="https://redswitchstudios.com/yash/yash_60.webp">
+<meta property="og:image" content="https://redswitchstudios.com/assets/portfolio/duet-saree/cover/cover-hero.webp">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Screening Room &amp; Portfolio | RED SWITCH">
-<meta name="twitter:description" content="Curated films, visual series, photography studies, and behind-the-scenes work from RED SWITCH.">
-<meta name="twitter:image" content="https://redswitchstudios.com/yash/yash_60.webp">
+<meta name="twitter:title" content="Screening Room | RED SWITCH">
+<meta name="twitter:description" content="Presenting selected film and photography productions from RED SWITCH.">
+<meta name="twitter:image" content="https://redswitchstudios.com/assets/portfolio/duet-saree/cover/cover-hero.webp">
 
 <!-- Structured Data (JSON-LD) -->
 <script type="application/ld+json">
@@ -67,7 +67,7 @@
 
 <body class="sr-page">
 
-<a href="#screening-catalog" class="sr-skip-link">Skip to Screening Room archive</a>
+<a href="#selected-work" class="sr-skip-link">Skip to selected work</a>
 <div class="custom-cursor"></div>
 
 <!-- SHARED FROSTED WHITE NAVBAR -->
@@ -96,111 +96,65 @@
 
 <main>
 
-    <!-- INTERACTIVE SPOTLIGHT HERO (Bottom-Left Mockup Layout)
-         Updates immediately & highlights the clicked item below -->
-    <section class="sr-spotlight" id="sr-spotlight" aria-label="Selected project spotlight">
-        <div class="sr-spotlight-inner">
-            <div class="sr-spotlight-copy" id="sr-spotlight-copy">
-                <!-- Populated dynamically by assets/js/screening-room.js -->
-            </div>
-            <div class="sr-spotlight-visual" id="sr-spotlight-visual">
-                <!-- Populated dynamically by assets/js/screening-room.js -->
-            </div>
-        </div>
-        <div class="sr-spotlight-player" id="sr-spotlight-player" hidden>
-            <div class="sr-container sr-spotlight-player-inner">
-                <div class="sr-spotlight-player-head">
-                    <span id="sr-spotlight-player-label">Now Playing</span>
-                    <button type="button" class="sr-player-close" id="sr-spotlight-player-close" aria-label="Close video player">Close ✕</button>
+    <!-- CINEMATIC SCREENING ROOM INTRODUCTION (Panel 1 — Top-Left Mockup) -->
+    <section class="sr-landing-hero" aria-label="Screening Room introduction">
+        <div class="sr-landing-inner">
+            <div class="sr-landing-copy">
+                <span class="sr-landing-kicker">Screening Room · No. 001</span>
+                <h1 class="sr-landing-headline">
+                    We Make
+                    <span>Things</span>
+                    <span class="sr-headline-accent">Move.</span>
+                </h1>
+                <p class="sr-landing-disciplines">
+                    Films <span class="sr-slash-accent" aria-hidden="true">/</span> Photography <span class="sr-slash-accent" aria-hidden="true">/</span> Campaigns
+                </p>
+                <div class="sr-landing-cta-row">
+                    <a href="#selected-work" class="sr-circle-play-cta">
+                        <span class="sr-circle-play-icon" aria-hidden="true">↓</span>
+                        <span>Enter Screening Room</span>
+                    </a>
                 </div>
-                <video id="sr-spotlight-video" controls playsinline preload="metadata"></video>
+            </div>
+            <div class="sr-landing-visual">
+                <img src="assets/portfolio/duet-saree/cover/cover-hero.webp" alt="Duet Saree editorial portrait — two models lit by window shadows against a deep teal studio wall">
             </div>
         </div>
     </section>
 
-    <!-- SCREENING ROOM ARCHIVE (Top-Right Mockup Layout on #FFFFFF) -->
-    <section class="sr-archive" id="screening-catalog" aria-labelledby="sr-archive-heading">
+    <!-- FRESH SELECTED WORK SECTION (Data-Driven — Real Productions Only) -->
+    <section class="sr-archive" id="selected-work" aria-labelledby="sr-selected-heading">
         <div class="sr-container">
-
-            <!-- Editorial Header: THE SCREENING ROOM / description -->
             <div class="sr-archive-head">
                 <div class="sr-archive-title-block">
                     <span class="sr-archive-kicker">The</span>
-                    <h1 id="sr-archive-heading" class="sr-archive-title">Screening Room</h1>
+                    <h2 id="sr-selected-heading" class="sr-archive-title">Screening Room</h2>
                 </div>
                 <span class="sr-slash-divider" aria-hidden="true">/</span>
                 <p class="sr-archive-desc">
-                    A curated collection of films, photographs and visual stories from our studio. Click any plate to highlight it and preview its story above.
+                    Selected films and photography productions from RED SWITCH. New entries are published here as masters are finalized.
                 </p>
             </div>
 
-            <!-- Minimal Slash-Separated Filter Bar + GRID / LIST Toggle -->
-            <div class="sr-toolbar" role="region" aria-label="Filter and view options">
-                <div class="sr-slash-filters" id="sr-filter-row" role="group" aria-label="Project categories">
-                    <!-- Populated by assets/js/screening-room.js -->
-                </div>
-                <div class="sr-toolbar-right">
-                    <span class="sr-results-meta" id="sr-results-meta" aria-live="polite">Loading…</span>
-                    <div class="sr-view-toggle" role="group" aria-label="Layout view">
-                        <button type="button" class="sr-view-btn active" data-view="grid" aria-pressed="true">
-                            <span>Grid</span>
-                            <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">
-                                <rect x="0" y="0" width="6" height="6"></rect>
-                                <rect x="8" y="0" width="6" height="6"></rect>
-                                <rect x="0" y="8" width="6" height="6"></rect>
-                                <rect x="8" y="8" width="6" height="6"></rect>
-                            </svg>
-                        </button>
-                        <button type="button" class="sr-view-btn" data-view="list" aria-pressed="false">
-                            <span>List</span>
-                            <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">
-                                <rect x="0" y="1" width="14" height="2"></rect>
-                                <rect x="0" y="6" width="14" height="2"></rect>
-                                <rect x="0" y="11" width="14" height="2"></rect>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+            <div class="sr-featured-list" id="sr-featured-list">
+                <!-- Populated dynamically from RS_SCREENING_ROOM.PROJECTS -->
             </div>
 
-            <!-- Asymmetrical Mixed-Media Grid / List Index -->
-            <div class="sr-grid" id="sr-project-grid">
-                <div class="sr-state-panel" role="status">
-                    <h3>Preparing Screening Room…</h3>
-                    <p>Loading curated entries from the RED SWITCH studio archive.</p>
+            <div class="sr-landing-inline-player" id="sr-landing-player" hidden>
+                <div class="sr-spotlight-player-head">
+                    <span id="sr-landing-player-label">Now Playing</span>
+                    <button type="button" class="sr-player-close" id="sr-landing-player-close" aria-label="Close video player">Close ✕</button>
                 </div>
+                <video id="sr-landing-video" controls playsinline preload="metadata"></video>
             </div>
 
             <noscript>
                 <div class="sr-state-panel" style="margin-top:24px;">
-                    <h3>JavaScript Required</h3>
-                    <p>Enable JavaScript for interactive filtering and spotlight previews, or open the visual gallery directly.</p>
-                    <a href="visual-gallery.html" class="sr-btn sr-btn-primary">Open Visual Gallery</a>
+                    <h3>Duet Saree</h3>
+                    <p>Open the master project presentation directly.</p>
+                    <a href="project.html?id=duet-saree" class="sr-btn sr-btn-red">Explore Project →</a>
                 </div>
             </noscript>
-
-        </div>
-    </section>
-
-    <!-- LIGHT NEUTRAL COMPANION BAND (#FAF6F3) -->
-    <section class="sr-companion" aria-label="Further exploration">
-        <div class="sr-container sr-companion-grid">
-            <a href="visual-gallery.html" class="sr-companion-card">
-                <div>
-                    <span class="sr-eyebrow">Complete Frame Library</span>
-                    <h3>Visual Gallery</h3>
-                    <p>Browse the complete photographic archive including all 77 frames from the Yash series.</p>
-                </div>
-                <span class="sr-companion-arrow" aria-hidden="true">↗</span>
-            </a>
-            <a href="contact.html" class="sr-companion-card">
-                <div>
-                    <span class="sr-eyebrow">Production Enquiries</span>
-                    <h3>Let’s Create</h3>
-                    <p>Share a treatment, brief, or shooting window with the RED SWITCH production desk.</p>
-                </div>
-                <span class="sr-companion-arrow" aria-hidden="true">↗</span>
-            </a>
         </div>
     </section>
 
