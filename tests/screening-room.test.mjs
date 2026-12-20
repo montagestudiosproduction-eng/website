@@ -123,7 +123,7 @@ test('work.html and project.html preserve shared navigation, SEO metadata, dark 
   const projectHtml = fs.readFileSync(path.join(ROOT, 'project.html'), 'utf8');
 
   for (const [name, html] of [['work.html', workHtml], ['project.html', projectHtml]]) {
-    assert.ok(html.includes('class="sr-page theme-dark"'), `${name} should use sr-page theme-dark`);
+    assert.ok(html.includes('class="sr-page"'), `${name} should use sr-page light-consistent theme`);
     assert.ok(html.includes('class="navbar"'), `${name} missing shared navbar`);
     assert.ok(html.includes('class="nav-toggle"'), `${name} missing mobile nav toggle`);
     assert.ok(html.includes('aria-controls="mobile-nav-drawer"'), `${name} missing drawer aria-controls`);
