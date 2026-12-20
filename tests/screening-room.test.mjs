@@ -154,12 +154,16 @@ test('work.html and project.html preserve shared navigation, SEO metadata, dark 
   assert.ok(projectHtml.includes('src="assets/js/project-view.js"'), 'project.html missing project-view.js');
 });
 
-test('screening-room CSS supports reduced motion, focus indicators, responsive scaling, and dark editorial palette', () => {
+test('screening-room CSS enforces official Canva Brand Kit palette, reduced motion, focus indicators, and responsive scaling', () => {
   const css = fs.readFileSync(path.join(ROOT, 'assets/css/screening-room.css'), 'utf8');
   assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'), 'Missing reduced-motion support');
   assert.ok(css.includes(':focus-visible'), 'Missing keyboard focus-visible indicators');
-  assert.ok(css.includes('#640508'), 'Missing RED SWITCH crimson accent #640508');
-  assert.ok(css.includes('#E9C7AF'), 'Missing RED SWITCH cream accent #E9C7AF');
+  for (const hex of ['#FFFFFF', '#000000', '#F9EFE9', '#DC0915', '#FAF6F3', '#B5B6B8']) {
+    assert.ok(css.toUpperCase().includes(hex), `Missing official brand palette color ${hex}`);
+  }
+  for (const legacyHex of ['#640508', '#E9C7AF', '#B81A22', '#110E0E', '#070606', '#0B0909']) {
+    assert.ok(!css.toUpperCase().includes(legacyHex), `Legacy bronze/maroon color ${legacyHex} must be removed`);
+  }
   assert.ok(css.includes('Cinzel'), 'Missing Cinzel display typography');
   assert.ok(css.includes('Inter'), 'Missing Inter body typography');
   assert.ok(css.includes('@media (min-width: 2200px)'), 'Missing QHD 2560px scaling rule');

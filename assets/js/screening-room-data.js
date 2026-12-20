@@ -505,7 +505,7 @@
       },
       productionDetails: [
         { label: 'Format', value: 'Looping Motion (bg.mp4) + Texture Plate' },
-        { label: 'Palette', value: '#640508 Crimson · #E9C7AF Cream' },
+        { label: 'Palette', value: '#DC0915 Red · #F9EFE9 Cream · #000000 Black' },
         { label: 'Classification', value: 'Internal Visual R&D / Experiment' }
       ],
       credits: [
